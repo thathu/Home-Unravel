@@ -72,7 +72,7 @@ h1 .l1{display:block;animation:in .9s ease-out both}
 h1 .l2{animation:in .9s .5s ease-out both}
 @keyframes in{from{opacity:0;transform:translateY(24px)}}
 @keyframes inm{from{opacity:0;transform:translateY(16px)}}
-.sub{margin:0 0 30px;max-width:520px;color:#d4cec0;font-size:18px;animation:in .9s .9s both}
+.sub{margin:0 0 30px;max-width:470px;color:#d4cec0;font-size:16px;line-height:1.6;text-wrap:pretty;animation:in .9s .9s both}
 .cta{animation:in .9s 1.1s both;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .note span{display:block}
 .note{margin:0;padding-left:18px;border-left:2px solid #e9b65c66;color:#b9b3a6;font-size:14.5px;line-height:1.55}
@@ -319,6 +319,15 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
 @media(min-width:861px){.hc{gap:0}.hero .stw{margin-left:-150px;margin-top:40px}}
 .hero h1{line-height:1.02;margin-top:6px}
 @media(max-width:600px){h1 .l1,h1 .l2{animation-name:inm!important;filter:none!important}h1 .l2{color:#ff4b3e!important;text-shadow:0 2px 12px #000,0 0 3px #000c!important;-webkit-font-smoothing:antialiased}}
+.tsoc{margin-left:auto;display:flex;gap:8px}.tsoc a{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid #ede6d644;color:var(--ink);background:rgba(8,8,10,.55);text-decoration:none;transition:border-color .2s,color .2s}.tsoc a:hover{border-color:var(--lamp);color:var(--lamp)}.tsoc .tt{width:19px;height:19px}.top span{white-space:nowrap}@media(max-width:430px){.tsoc{gap:6px}.tsoc a{width:36px;height:36px}.tsoc .tt{width:17px;height:17px}.top{gap:8px}.top b,.top span{font-size:18px;letter-spacing:.1em}}
+@media(max-width:600px){
+ .hero h1{font-size:min(13.2vw,64px)!important;line-height:.98;margin:0 0 18px;letter-spacing:0}
+ .hero h1 .l1,.hero h1 .l2{white-space:nowrap}
+ .hero .k{font-size:12.5px;letter-spacing:.2em;margin-bottom:14px}
+ .hero .sub{font-size:14px!important;line-height:1.55;margin:0 0 24px;color:#cfc8b9;max-width:34ch;text-wrap:balance}
+ .hero .btn{width:100%;justify-content:center}.hero .cta{gap:12px}
+ .hero .note{border:0;padding:0;width:100%;text-align:center;font-size:13px}
+}
 </style>
 <!-- Vercel Web Analytics: bật trong Vercel > Project > Analytics -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -327,7 +336,7 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
 <body>
 <header class="hero">
  <div class="bgw"><div class="bg"></div><div class="lit" id="lit"></div></div><div class="glow"></div><canvas id="rain" aria-hidden="true"></canvas><div class="vig"></div><div class="flash"></div>
- <div class="wrap top"><b>Unravel</b><span>· Hồ sơ mật</span><a class="topt" href="https://www.tiktok.com/@ho_so_mat_13" target="_blank" rel="noopener" aria-label="TikTok Hồ sơ mật"><svg class="tt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.8 5.8 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg><em>Theo dõi trên TikTok</em></a></div>
+ <div class="wrap top"><b>Unravel</b><span>· Hồ sơ mật</span><nav class="tsoc" aria-label="Mạng xã hội Unravel"><a href="https://www.tiktok.com/@ho_so_mat_13" target="_blank" rel="noopener" aria-label="TikTok"><svg class="tt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.2v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.6a5.8 5.8 0 1 0 5 5.8V9.1a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></svg></a><a href="https://www.instagram.com/unravel.hosomat/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="tt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></a><a href="https://www.threads.com/@unravel.hosomat" target="_blank" rel="noopener" aria-label="Threads"><svg class="tt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M16.5 11.2c-.4-2.6-2.1-3.9-4.4-3.9-2.6 0-4.4 1.9-4.4 4.7 0 3 1.9 5 4.9 5 2.3 0 4-1.3 4-3.2 0-1.8-1.5-2.8-3.5-2.8-1.6 0-2.6.8-2.6 1.9 0 1 .9 1.7 2 1.7 2.1 0 3.4-1.9 3.4-5.1"/><path d="M19.5 7.5C18.1 4.6 15.4 3 12 3 6.8 3 4 6.7 4 12s2.8 9 8 9c3.4 0 6.1-1.6 7.3-4.6"/></svg></a></nav></div>
  <div class="wrap hc">
   <div>
    <p class="k">Game phá án tiếng Việt</p>
