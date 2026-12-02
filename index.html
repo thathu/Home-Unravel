@@ -342,7 +342,7 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
    <p class="k">Game phá án tiếng Việt</p>
    <h1><span class="l1">Mở hồ sơ.</span><span class="l2">Lần ra sự thật.</span></h1>
    <p class="sub">Mỗi hồ sơ là một vụ án khác nhau, với cách phá án riêng. Nhưng vụ nào cũng có người đang nói dối, và bạn là người phải vạch trần họ.</p>
-   <div class="cta"><a class="btn" href="https://mon-no-an-tinh.vercel.app/" target="_blank" rel="noopener">Vào phá án <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="note"><span>Miễn phí, chơi ngay trên trình duyệt.</span> <span>Không cần tải app hay đăng ký.</span></p></div>
+   <div class="cta"><a class="btn" href="/mon-no-an-tinh/" target="_blank" rel="noopener">Vào phá án <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="note"><span>Miễn phí, chơi ngay trên trình duyệt.</span> <span>Không cần tải app hay đăng ký.</span></p></div>
   </div>
   <div class="stw"><img class="stamp" src="img/logo.png" alt="Con dấu Hồ sơ mật"><img class="tool" src="img/stamp-tool.webp" alt="" aria-hidden="true"></div>
  </div>
@@ -373,7 +373,7 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
   <h2>Các vụ án đa dạng</h2>
   <p class="hint">Chọn một hồ sơ để bắt đầu. Đeo tai nghe để có trải nghiệm tốt nhất.</p>
   <div class="grid">
-   <a class="fold big" href="https://mon-no-an-tinh.vercel.app/" target="_blank" rel="noopener">
+   <a class="fold big" href="/mon-no-an-tinh/" target="_blank" rel="noopener">
     <div class="body">
      <div class="ph" style="--r:-2deg"><div class="kb"><img src="img/team4.jpg" alt="Điều tra viên mặc áo mưa soi đèn pin vào một ngõ nhỏ phố cổ Hà Nội đêm mưa" loading="lazy"></div></div>
      <div class="info">
@@ -440,7 +440,7 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
    <div><b>Unravel</b><span>Hồ sơ mật</span><p>Game điều tra phá án online</p></div>
   </div>
   <div class="fcol"><h4>Các vụ án</h4>
-   <a href="https://mon-no-an-tinh.vercel.app/" target="_blank" rel="noopener">01 · Đội Điều tra tổng hợp</a>
+   <a href="/mon-no-an-tinh/" target="_blank" rel="noopener">01 · Đội Điều tra tổng hợp</a>
    <span class="dim">02 · Sau ánh hào quang (sắp ra mắt)</span>
   </div>
   <div class="fcol fsoc"><h4>Theo dõi</h4>
@@ -471,7 +471,7 @@ setTimeout(()=>{H.classList.add('hit');navigator.vibrate&&navigator.vibrate(40);
 (()=>{const g=document.querySelector('.qgrid'),r=document.getElementById('qres');if(!g)return;
 g.querySelectorAll('.sus').forEach(b=>b.addEventListener('click',()=>{if(g.classList.contains('done'))return;
  if(b.dataset.ok==='1'){b.classList.add('hit');g.classList.add('done');navigator.vibrate&&navigator.vibrate(30);
-  r.innerHTML='<span>'+b.dataset.msg+' Bạn có khiếu đấy.</span><a href="https://mon-no-an-tinh.vercel.app/" target="_blank" rel="noopener">Thử một vụ thật →</a>'}
+  r.innerHTML='<span>'+b.dataset.msg+' Bạn có khiếu đấy.</span><a href="/mon-no-an-tinh/" target="_blank" rel="noopener">Thử một vụ thật →</a>'}
  else{b.classList.remove('miss');void b.offsetWidth;b.classList.add('miss');r.innerHTML='<span>'+b.dataset.msg+'</span>'}}))})();
 (()=>{const els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(e=>e.classList.add('on'));return}
 const io=new IntersectionObserver(es=>es.forEach(e=>{const i=[...e.target.parentNode.children].indexOf(e.target);if(!e.isIntersecting)return;e.target.style.transitionDelay=(i*.15)+'s';e.target.classList.add('on');io.unobserve(e.target)}),{threshold:.12});els.forEach(e=>io.observe(e))})();
