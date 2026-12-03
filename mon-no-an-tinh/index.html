@@ -339,7 +339,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
  #view[data-step=case] .pcard span.muted{display:none}
  #view[data-step=scene] .locview{flex:none;grid-template-columns:1fr}
  #view[data-step=scene] .locview>.photo{aspect-ratio:auto;height:clamp(120px,20vh,260px)}
- #view[data-step=scene] .locview{gap:10px}#view[data-step=scene] .locside h3{font-size:21px;margin:10px 0 12px}#view[data-step=scene] .locside>p{display:none}
+ #view[data-step=scene] .locview{gap:10px}#view[data-step=scene] .locside h3{font-size:21px;margin:10px 0 12px}
  #view[data-step=talk] .interro{flex:1 1 0;min-height:0;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
  .pcol{display:none}
  .tcol .chat{flex:1 1 0;min-height:120px}
@@ -917,6 +917,10 @@ body.tut-on #tut{display:flex}
 @media(min-width:601px) and (max-width:1099px){.thead .hstep .step span{display:none!important}}
 @media(max-width:600px){.thead{flex-wrap:wrap}.thead .stepper.hstep{order:9;flex:1 0 100%;margin:2px 0 0!important}}
 @media(min-width:601px){.thead .tturns{display:inline-flex;align-items:center;gap:6px;min-height:44px;box-sizing:border-box;padding:6px 14px;border:1px solid var(--line);background:#0f1c1e}}
+.locdet>summary{list-style:none;display:flex;align-items:center;gap:8px}.locdet>summary::-webkit-details-marker{display:none}.locdet .ldchev{display:none;flex:none;color:var(--lamp);transition:transform .2s}
+@media(min-width:901px){.locdet>summary{pointer-events:none}}
+@media(max-width:900px){.locdet>summary{cursor:pointer;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px}.locdet>summary h3{margin:6px 0 0!important}.locdet .ldchev{display:block}.locdet[open] .ldchev{transform:rotate(180deg)}.locdet>p{margin:8px 0 12px!important;font-size:17px;line-height:1.5}}
+.locdet>p{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -1278,7 +1282,7 @@ function clueCard(c){const C=CLUES[c];return `<div class="cluepaper">${photo(c)}
 function viewScene(){const cur=st.loc||LOCS[0].id,L=LOCS.find(x=>x.id===cur),v=st.visited[cur]||0,found=st.clues.filter(c=>CLUES[c].loc===cur),stat=x=>({0:'Chưa khám',1:'Đã khám sơ bộ',2:'✓ Đã khám kỹ'})[st.visited[x]||0];
  return `${st.turns<=0?'<div class="banner">Đã hết lượt điều tra. Bạn vẫn xem lại được những gì đã thu thập.</div>':''}
  <div class="locs">${LOCS.map(x=>`<button class="loctab" data-loc="${x.id}" aria-pressed="${x.id===cur}"><span><b>${x.name}</b><span class="${st.visited[x.id]===2?'ok':''}">${stat(x.id)}</span></span></button>`).join('')}</div>
- <div class="locview">${photo(cur,{fit:true})}<div class="locside"><h3>${L.name}</h3><p class="muted" style="margin:6px 0 14px">${L.d}</p>
+ <div class="locview">${photo(cur,{fit:true})}<div class="locside"><details class="locdet"${(!matchMedia('(max-width:900px)').matches||window.locDetOpen)?' open':''}><summary><h3>${L.name}</h3><svg class="ldchev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><p class="muted" style="margin:6px 0 14px">${L.d}</p></details>
  ${found.length?`<div class="clist">${found.map(c=>`<button class="citem" data-zc="${c}">${photo(c,{thumb:true})}<span><b>${c} · ${esc(CLUES[c].t)}</b><em>Bấm để xem ảnh và chi tiết</em></span></button>`).join('')}</div>`:''}
  ${v===0?`<button class="btn lamp big" data-exam="${cur}" ${st.turns<=0?'disabled':''}>Khám sơ bộ <span class="cost">−1 lượt</span></button><p class="small muted">Quan sát và thu những gì hiện ra trước mắt.</p>`
  :v===1?`<button class="btn big" data-deep="${cur}" style="margin-top:12px">Khám kỹ <span class="cost free">Không tốn lượt</span></button><p class="small muted">Lục gầm tủ, ngăn kéo, thùng giấy… Có thể có thứ đã bị giấu đi, cũng có thể không.</p>`:''}</div></div>
@@ -1526,6 +1530,7 @@ document.addEventListener('click',e=>{const zz=e.target.closest('.photo[data-zoo
  }});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='askf'){const v=$('#q').value;freeAsk(v)}});
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details'))AU.sfx('paper')},true);
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('locdet')&&matchMedia('(max-width:900px)').matches)window.locDetOpen=e.target.open},true);
 document.addEventListener('change',e=>{if(e.target.id==='evAll'){document.querySelectorAll('#vf input[name=ev]').forEach(x=>x.checked=e.target.checked)}if(e.target.name==='ev'){const all=[...document.querySelectorAll('#vf input[name=ev]')],ea=$('#evAll');if(ea){ea.checked=all.every(x=>x.checked);ea.indeterminate=!ea.checked&&all.some(x=>x.checked)}}if(e.target.closest('#vf')){readDraft();const s=$('#stSub');if(s)s.hidden=st.draft.tr!=='staged'}});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#modal').classList.contains('on'))closeModal();else toggleNB(false)}});
