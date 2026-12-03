@@ -72,10 +72,10 @@ h1 .l1{display:block;animation:in .9s ease-out both}
 h1 .l2{animation:in .9s .5s ease-out both}
 @keyframes in{from{opacity:0;transform:translateY(24px)}}
 @keyframes inm{from{opacity:0;transform:translateY(16px)}}
-.sub{margin:0 0 30px;max-width:470px;color:#d4cec0;font-size:16px;line-height:1.6;text-wrap:pretty;animation:in .9s .9s both}
+.sub{margin:0 0 30px;max-width:500px;color:#d4cec0;font-size:17.5px;line-height:1.6;text-wrap:pretty;animation:in .9s .9s both}
 .cta{animation:in .9s 1.1s both;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .note span{display:block}
-.note{margin:0;padding-left:18px;border-left:2px solid #e9b65c66;color:#b9b3a6;font-size:14.5px;line-height:1.55}
+.note{margin:0;padding-left:18px;border-left:2px solid #e9b65c66;color:#9d978b;font-size:13px;line-height:1.55}
 .facts{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--mute);font-size:15px;animation:in .9s 1.3s both}
 .facts i{font-style:normal;color:var(--lamp)}
 .stw{position:relative;display:grid;place-items:center}
@@ -196,7 +196,7 @@ h1 .l2{animation:in .9s .5s ease-out both}
 .fold .ph{position:relative;margin:-2px -2px 16px;padding:8px 8px 26px;background:#f1ead9;box-shadow:0 6px 16px #0006;transform:rotate(var(--r));transition:transform .35s}
 .fold .ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:sepia(.2) contrast(1.05)}
 .fold .ph::after{content:"";position:absolute;top:-12px;left:22px;width:14px;height:40px;border:3px solid #9aa0a3;border-radius:8px;border-bottom-color:transparent}
-.fold .no{font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#5d4520}
+.fold .no{font-weight:700;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#a3281b}
 .fold h3{margin:2px 0 8px;font-weight:800;font-size:31px;line-height:1;text-transform:uppercase}
 .fold p{margin:0 0 14px;font-size:16px;line-height:1.5;color:#3a2a14}
 .fold .tag{display:inline-block;font-weight:700;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#5d4520}
@@ -241,10 +241,11 @@ a.fold.big:hover .kb img{filter:contrast(1.1) saturate(1.25) brightness(1.08)}
 @keyframes tick{from{transform:translateY(-6px);opacity:.3}}
 .fold.locked .go a.inl{font:800 17px "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7a2a1c;text-decoration:none}
 .fold.locked .go a.inl:hover{text-decoration:underline}
+.fold.locked .go a.inl{display:flex;flex:1;align-items:center;justify-content:space-between;gap:12px}.fold.locked .go a.inl .inarr{width:20px;height:20px;flex:none;transition:transform .25s}.fold.locked .go a.inl:hover .inarr{transform:translateX(5px)}
 footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradient(#0b1113,#06090a)}
 .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:36px;padding-bottom:40px;border-bottom:1px solid #1c2629}
 .fbrand{display:flex;gap:18px;align-items:center}
-.fbrand img{width:128px;height:128px;transform:rotate(-8deg);flex:none}
+.fbrand img{width:84px;height:84px;transform:rotate(-8deg);flex:none}
 .fbrand b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .fbrand span{display:block;margin-top:4px;font:600 16px "Barlow Condensed",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
 .fbrand p{margin:10px 0 0;color:#cfc8b9;font-size:16px;white-space:nowrap}
@@ -265,12 +266,12 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
 .shareBtn2{display:none}
 .fbot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-top:22px;font-size:13.5px;color:#6f7976}
 .totop{color:#8b9592;text-decoration:none}.totop:hover{color:var(--lamp)}
-@media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}.fbrand img{width:100px;height:100px}}
+@media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}.fbrand img{width:76px;height:76px}}
 @media(max-width:600px){
  footer{padding:44px 0 24px}
  .fgrid{grid-template-columns:1fr;gap:0;padding-bottom:22px}
  .fbrand{justify-content:flex-start;text-align:left;gap:14px;padding-bottom:26px}
- .fbrand img{width:84px;height:84px}
+ .fbrand img{width:64px;height:64px}
  .fbrand b{font-size:26px}
  .fcol{gap:0;padding:18px 0;border-top:1px solid #1c2629;align-items:stretch}
  .fcol h4{margin:0 0 10px}
@@ -324,10 +325,12 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
  .hero h1{font-size:min(13.2vw,64px)!important;line-height:.98;margin:0 0 18px;letter-spacing:0}
  .hero h1 .l1,.hero h1 .l2{white-space:nowrap}
  .hero .k{font-size:12.5px;letter-spacing:.2em;margin-bottom:14px}
- .hero .sub{font-size:14px!important;line-height:1.55;margin:0 0 24px;color:#cfc8b9;max-width:34ch;text-wrap:balance}
+ .hero .sub{font-size:15.5px!important;line-height:1.55;margin:0 0 56px;color:#cfc8b9;max-width:34ch;text-wrap:balance}
  .hero .btn{width:100%;justify-content:center}.hero .cta{gap:12px}
- .hero .note{border:0;padding:0;width:100%;text-align:center;font-size:13px}
+ .hero .note{border:0;padding:0;width:100%;text-align:center;font-size:12px}
 }
+.fold .info h3+.tags{margin-top:10px}
+.fold.locked .go a.inl{color:#221a0f}.fold.locked .go a.inl:hover{text-decoration:none}.fold.locked .go a.inl .inlt{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 </style>
 <!-- Vercel Web Analytics: bật trong Vercel > Project > Analytics -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
@@ -379,7 +382,7 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
      <div class="info">
       <span class="no">Hồ sơ số 01</span>
       <h3>Đội Điều tra tổng hợp</h3>
-      <span class="unit">Công an phường Hoàn Kiếm</span>
+      
       <span class="tags"><i>Hà Nội</i><i>Điều tra viên</i></span>
       <p>Ngày đầu nhận việc ở Phố Cổ, hai vụ án đã chờ sẵn, và ai bước vào phòng thẩm vấn cũng đang giấu một điều gì đó.</p>
       <ol class="vu">
@@ -399,7 +402,7 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
      <div class="cd unk" id="cd" aria-label="Ngày giải mật chưa công bố">
       <span><b data-u="d">??</b><small>Ngày</small></span><span><b data-u="h">??</b><small>Giờ</small></span><span><b data-u="m">??</b><small>Phút</small></span><span><b data-u="s">??</b><small>Giây</small></span>
      </div>
-     <span class="go"><a class="inl" href="https://www.threads.com/@unravel.hosomat" target="_blank" rel="noopener">Follow Unravel để không bỏ lỡ</a></span>
+     <span class="go"><a class="inl" href="https://www.threads.com/@unravel.hosomat" target="_blank" rel="noopener"><span class="inlt">Follow Unravel để không bỏ lỡ</span><svg class="inarr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></span>
     </div>
    </div>
   </div>
@@ -437,9 +440,9 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
  <div class="wrap fgrid">
   <div class="fbrand">
    <img src="img/logo.png" alt="">
-   <div><b>Unravel</b><span>Hồ sơ mật</span><p>Game phá án thuần Việt</p></div>
+   <div><b>Unravel</b><span>Hồ sơ mật</span></div>
   </div>
-  <div class="fcol"><h4>Các vụ án</h4>
+  <div class="fcol"><h4>Các hồ sơ phá án</h4>
    <a href="/mon-no-an-tinh/" target="_blank" rel="noopener">01 · Đội Điều tra tổng hợp</a>
    <span class="dim">02 · Sau ánh hào quang (sắp ra mắt)</span>
   </div>
