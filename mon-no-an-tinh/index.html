@@ -942,7 +942,10 @@ body.tut-on #tut{display:flex}
 #tnav,#snav{margin-top:16px}@media(max-height:680px){#tnav,#snav{margin-top:10px}}
 @media(min-width:601px){.tchips.qone .qtrack .chip{font-size:16px!important;line-height:1.2}}@media(max-width:600px){#tview .tchips .qtrack .chip{font-size:15.5px}}
 @media(min-width:901px) and (max-width:1100px){#view[data-step=case] .case1{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}#view[data-step=case] .case1 .photo{aspect-ratio:auto;height:100%}}
-@media(max-width:800px){#cover .cvfoot{display:block;text-align:center;font-size:13px;line-height:1.5}#cover .cvfoot>span{display:inline}#cover .cvfoot .fic+span::before{content:" "}}
+@media(max-width:800px){#cover .cvfoot{display:block;text-align:center;font-size:13px;line-height:1.5}#cover .cvfoot>span{display:block;text-align:center}#cover .cvfoot>span+span{margin-top:3px}}
+#office .cvfoot{align-self:stretch!important;display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;flex-wrap:wrap}#office .cvfoot .fcopy{font-style:normal;text-align:right;margin-left:auto}
+@media(max-width:600px){#office .cvfoot{display:block;text-align:center!important}#office .cvfoot .fic,#office .cvfoot .fcopy{display:block;text-align:center!important}#office .cvfoot .fcopy{margin-top:4px}}
+#cover .cvfoot,#cover .cvfoot .fic,#office .cvfoot,#office .cvfoot .fic,#office .cvfoot .fcopy{font-style:normal!important;color:#b8b1a3!important}
 </style>
 </head>
 <body>
@@ -964,7 +967,7 @@ body.tut-on #tut{display:flex}
       <div class="dfiles" id="oFiles"></div>
       <div class="omenu"><button id="oHelp">Hướng dẫn chơi</button><button id="oIntro">Xem lại đoạn mở đầu</button></div>
     </div>
-    <div class="cvfoot"><span class="fic">Unravel - Hồ sơ mật · Vụ án, nhân vật và tình tiết trong game đều là hư cấu.</span></div>
+    <div class="cvfoot"><span class="fic">Vụ án, nhân vật và tình tiết trong game đều là hư cấu.</span><span class="fcopy">© 2026 Unravel - Hồ sơ mật. All rights reserved.</span></div>
   </div>
 </section>
 <section id="cover" aria-label="Màn bìa">
@@ -988,7 +991,7 @@ body.tut-on #tut{display:flex}
       <button class="minor" id="cHelp">Hướng dẫn chơi</button>
       <button class="minor" id="cIntro">Xem lại đoạn mở đầu</button>
     </div>
-    <div class="cvfoot"><span class="fic">Unravel - Hồ sơ mật · Vụ án, nhân vật và tình tiết trong game đều là hư cấu.</span><span>Vụ án số 02 · 10 lượt · 3 nghi phạm · 15–20 phút</span></div>
+    <div class="cvfoot"><span class="fic">Vụ án, nhân vật và tình tiết trong game đều là hư cấu.</span><span>Vụ án số 02 · 10 lượt · 3 nghi phạm · 15–20 phút</span></div>
   </div>
 </section>
 <section id="intro" aria-label="Đoạn mở đầu"><div class="bg" id="introBg"></div><div class="iwrap"><div class="ipage paper-tex"><div class="mono" id="iNum"></div><p id="iText"></p><div class="row"><button class="btn ghost" id="iSkip">Bỏ qua</button><button class="btn" id="iNext">Tiếp</button></div></div></div></section>
