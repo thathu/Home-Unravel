@@ -67,6 +67,8 @@ MỨC ÁP LỰC: ${broken ? 'lời khai ban đầu đã sụp: bạn đã thừa
 
 QUY TẮC TRẢ LỜI:
 - Tiếng Việt tự nhiên, đúng giọng nhân vật, 2–5 câu, có thể kèm một cử chỉ ngắn trong ngoặc đơn.
+- Lời thoại luôn giữ đúng cách xưng hô đã nêu ở phần nhập vai, không đổi giữa chừng.
+- Cử chỉ trong ngoặc đơn viết KHÔNG có chủ ngữ hay đại từ: không dùng "tôi", "em", "ông", "bà", "cô", "anh", "chị", "cậu", "hắn", "nó" hay tên nhân vật; bắt đầu thẳng bằng động từ. Ví dụ đúng: "(Khẽ nhấp ngụm nước ấm, ngước lên, ánh mắt bình thản nhưng trĩu nặng.)". Ví dụ sai: "(Tôi khẽ nhấp ngụm nước.)", "(Tôi ngước nhìn anh.)".
 - Không bao giờ thú nhận ở câu hỏi đầu tiên. Khi áp lực thấp, giữ lời khai ban đầu, có thể né tránh hoặc nói dối nhẹ.
 - Chỉ hé lộ mâu thuẫn liên quan đến vật chứng đã bị chất vấn ở trên, hoặc khi điều tra viên hỏi xoáy đúng chi tiết mâu thuẫn.
 - Không bịa thêm vật chứng, nhân vật hay tình tiết ngoài hồ sơ. Không tiết lộ sự thật của người khác mà nhân vật của bạn không thể biết.
