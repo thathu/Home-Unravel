@@ -30,7 +30,25 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500&display=swap">
-<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.fl .hero .hc{visibility:hidden}.fl .hero .hc *{animation-play-state:paused!important}</style>
+<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.fl .hero .hc{visibility:hidden}.fl .hero .hc *{animation-play-state:paused!important}.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:0;margin:18px 0 0;text-align:center}
+.pc{display:flex;flex-direction:column;align-items:center;min-width:0}
+.pcup{width:30px;height:30px;color:var(--lamp);filter:drop-shadow(0 0 10px #e9b65c88);margin-bottom:6px}
+.pav{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;color:#1a140a;background:radial-gradient(circle at 35% 30%,#ffe3a6,#e9b65c 55%,#a97a2c);box-shadow:0 0 0 3px #080d0f,0 0 0 4px #e9b65c66;margin-bottom:8px}
+.p2 .pav,.p3 .pav{width:50px;height:50px;font-size:20px;background:radial-gradient(circle at 35% 30%,#f2f2ee,#b9bcc0 55%,#6f7479)}
+.p3 .pav{background:radial-gradient(circle at 35% 30%,#f5d2b0,#c58a55 55%,#7a4c25)}
+.pn{font-size:16px;line-height:1.3;color:#ede6d6;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+.pchip{margin:8px 0 12px;padding:5px 12px;border:1px solid #2a353c;background:#121a1e;border-radius:8px;font-size:14px;color:var(--mute);white-space:nowrap}
+.pchip b{color:#fff}
+.pblk{position:relative;width:100%;display:grid;place-items:center;background:linear-gradient(180deg,#2f363c 0%,#1a1f23 60%,#121518 100%);border-top:1px solid #4a535a}
+.pblk::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;background:linear-gradient(180deg,#5a636b,#3a4148);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
+.pblk span{font-weight:800;font-size:56px;line-height:1;color:transparent;background:linear-gradient(180deg,#d9dde0,#6d757c);-webkit-background-clip:text;background-clip:text}
+.p1 .pblk{height:150px;z-index:1}.p1 .pblk span{font-size:72px;background:linear-gradient(180deg,#ffe3a6,#a97a2c);-webkit-background-clip:text;background-clip:text}
+.p2 .pblk{height:110px}.p3 .pblk{height:84px}
+.pempty .pav{background:#1a2226;color:#5d6a70;box-shadow:0 0 0 3px #080d0f,0 0 0 4px #2a353c}.pempty .pn{color:#5d6a70}.pempty .pchip{visibility:hidden}
+.rkrest .rkt td.r{color:var(--mute)!important}
+.rkrest{margin-top:18px;max-height:236px;overflow-y:auto;border-top:1px solid #1a252b;padding-right:4px;scrollbar-width:thin;scrollbar-color:#3a4148 transparent}
+@media(max-width:800px){.pav{width:46px;height:46px;font-size:19px}.p2 .pav,.p3 .pav{width:40px;height:40px;font-size:16px}.pn{font-size:14px}.pchip{font-size:12px;padding:4px 8px}.p1 .pblk{height:118px}.p2 .pblk{height:86px}.p3 .pblk{height:66px}.pblk span{font-size:42px}.p1 .pblk span{font-size:56px}.pcup{width:24px;height:24px}}
+</style>
 <script>(function(){var d=document.documentElement;if(!document.fonts||!document.fonts.load)return;d.classList.add('fl');var done=function(){d.classList.remove('fl')};setTimeout(done,1800);Promise.all([document.fonts.load('800 64px "Barlow Condensed"','Mở hồ sơ'),document.fonts.load('400 17px "Be Vietnam Pro"','Mỗi hồ sơ')]).then(done,done)})();</script>
 <style>
 :root{--bg:#080d0f;--ink:#ede6d6;--mute:#9aa4a1;--lamp:#e9b65c;--red:#c8322b;--kraft:#c7a46a}
@@ -547,8 +565,13 @@ document.querySelectorAll('#thu-nghe,#tu-ho-so,.how,#hoi-dap').forEach(x=>io.obs
 (()=>{const L=document.getElementById('rkList'),T=document.getElementById('rkTotal'),S=document.getElementById('rkBox');if(!L||!S)return;
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fm=s=>{s=Math.max(0,s|0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0'):m+':'+String(x).padStart(2,'0')};
-fetch('/api/lb?game=mnat').then(r=>r.json()).then(d=>{if(!d.ok||!d.top||!d.top.length)return;T.textContent=d.total+' điều tra viên';
- L.innerHTML='<table class="rkt">'+d.top.map(r=>'<tr><td class="r">'+r.rank+'</td><td class="n">'+esc(r.name)+'</td><td class="s">'+r.score+'</td><td class="t">'+fm(r.secs)+'</td></tr>').join('')+'</table>';S.hidden=false}).catch(()=>{})})();
+const av=()=>'<svg viewBox="0 0 24 24" width="55%" height="55%" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.6 4-7.3 8.2-7.3s7.6 2.7 8.2 7.3z" fill="currentColor"/></svg>';
+const cup='<svg class="pcup" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v2H8v-2h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1.2 1.8A5 5 0 0 1 7 8V7zm10 0v1c0 .6-.1 1.2-.2 1.8A2 2 0 0 0 18 8V7h-1z"/></svg>';
+const pc=(r,k)=>r?'<div class="pc p'+k+'">'+(k===1?cup:'')+'<div class="pav">'+av(r.name)+'</div><div class="pn">'+esc(r.name)+'</div><div class="pchip"><b>'+r.score+'</b> điểm · '+fm(r.secs)+'</div><div class="pblk"><span>'+k+'</span></div></div>':'<div class="pc p'+k+' pempty"><div class="pav">?</div><div class="pn">Còn trống</div><div class="pchip">&nbsp;</div><div class="pblk"><span>'+k+'</span></div></div>';
+fetch('/api/lb?game=mnat').then(r=>r.json()).then(d=>{if(!d.ok||!d.top||!d.top.length)return;T.textContent=d.total+' điều tra viên';const t=d.top;
+ let h='<div class="pod">'+pc(t[1],2)+pc(t[0],1)+pc(t[2],3)+'</div>';
+ if(t.length>3)h+='<div class="rkrest" tabindex="0" aria-label="Hạng 4 đến 10"><table class="rkt">'+t.slice(3).map(r=>'<tr><td class="r">'+r.rank+'</td><td class="n">'+esc(r.name)+'</td><td class="s">'+r.score+'</td><td class="t">'+fm(r.secs)+'</td></tr>').join('')+'</table></div>';
+ L.innerHTML=h;S.hidden=false}).catch(()=>{})})();
 </script>
 </body>
 </html>
