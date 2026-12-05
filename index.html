@@ -30,24 +30,25 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500&display=swap">
-<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.fl .hero .hc{visibility:hidden}.fl .hero .hc *{animation-play-state:paused!important}.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:0;margin:18px 0 0;text-align:center}
+<style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}.fl .hero .hc{visibility:hidden}.fl .hero .hc *{animation-play-state:paused!important}.pod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:6px;max-width:500px;margin:22px auto 0;text-align:center}
 .pc{display:flex;flex-direction:column;align-items:center;min-width:0}
-.pcup{width:30px;height:30px;color:var(--lamp);filter:drop-shadow(0 0 10px #e9b65c88);margin-bottom:6px}
-.pav{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:24px;color:#1a140a;background:radial-gradient(circle at 35% 30%,#ffe3a6,#e9b65c 55%,#a97a2c);box-shadow:0 0 0 3px #080d0f,0 0 0 4px #e9b65c66;margin-bottom:8px}
-.p2 .pav,.p3 .pav{width:50px;height:50px;font-size:20px;background:radial-gradient(circle at 35% 30%,#f2f2ee,#b9bcc0 55%,#6f7479)}
+.pcup{width:20px;height:20px;color:var(--lamp);filter:drop-shadow(0 0 8px #e9b65c66);margin-bottom:6px}
+.pav{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#1a140a;background:radial-gradient(circle at 35% 30%,#ffe3a6,#e9b65c 55%,#a97a2c);box-shadow:0 0 0 2px #080d0f,0 0 0 3px #e9b65c55;margin-bottom:8px}.pav svg{width:46%;height:46%}
+.p2 .pav,.p3 .pav{width:38px;height:38px;font-size:15px;background:radial-gradient(circle at 35% 30%,#f2f2ee,#b9bcc0 55%,#6f7479)}
 .p3 .pav{background:radial-gradient(circle at 35% 30%,#f5d2b0,#c58a55 55%,#7a4c25)}
-.pn{font-size:16px;line-height:1.3;color:#ede6d6;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
-.pchip{margin:8px 0 12px;padding:5px 12px;border:1px solid #2a353c;background:#121a1e;border-radius:8px;font-size:14px;color:var(--mute);white-space:nowrap}
-.pchip b{color:#fff}
-.pblk{position:relative;width:100%;display:grid;place-items:center;background:linear-gradient(180deg,#2f363c 0%,#1a1f23 60%,#121518 100%);border-top:1px solid #4a535a}
-.pblk::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;background:linear-gradient(180deg,#5a636b,#3a4148);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
-.pblk span{font-weight:800;font-size:56px;line-height:1;color:transparent;background:linear-gradient(180deg,#d9dde0,#6d757c);-webkit-background-clip:text;background-clip:text}
-.p1 .pblk{height:150px;z-index:1}.p1 .pblk span{font-size:72px;background:linear-gradient(180deg,#ffe3a6,#a97a2c);-webkit-background-clip:text;background-clip:text}
-.p2 .pblk{height:110px}.p3 .pblk{height:84px}
-.pempty .pav{background:#1a2226;color:#5d6a70;box-shadow:0 0 0 3px #080d0f,0 0 0 4px #2a353c}.pempty .pn{color:#5d6a70}.pempty .pchip{visibility:hidden}
+.pn{font-size:15px;line-height:1.3;color:#ede6d6;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+.pchip{margin:4px 0 10px;padding:0;border:0;background:none;font-size:13px;color:var(--mute);white-space:nowrap}
+.pchip b{color:#ede6d6;font-weight:600}
+.pblk{position:relative;width:100%;display:grid;place-items:center;background:linear-gradient(180deg,#1c2327 0%,#12181b 100%);border:1px solid #273138;border-bottom:0;border-radius:6px 6px 0 0}
+.pblk::before{content:none}
+.pblk span{font-weight:700;font-size:26px;line-height:1;color:transparent;background:linear-gradient(180deg,#d9dde0,#6d757c);-webkit-background-clip:text;background-clip:text}
+.p1 .pblk{height:92px;z-index:1;border-color:#e9b65c55;background:linear-gradient(180deg,#2a2418 0%,#14171a 100%)}.p1 .pblk span{font-size:32px;background:linear-gradient(180deg,#ffe3a6,#a97a2c);-webkit-background-clip:text;background-clip:text}
+.p2 .pblk{height:66px}.p3 .pblk{height:50px}
+.pempty .pav{background:#1a2226;color:#5d6a70;box-shadow:0 0 0 2px #080d0f,0 0 0 3px #2a353c}.pempty .pn{color:#5d6a70}.pempty .pchip{visibility:hidden}
 .rkrest .rkt td.r{color:var(--mute)!important}
+.rkrest{max-width:500px;margin-left:auto;margin-right:auto}.pn{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .rkrest{margin-top:18px;max-height:236px;overflow-y:auto;border-top:1px solid #1a252b;padding-right:4px;scrollbar-width:thin;scrollbar-color:#3a4148 transparent}
-@media(max-width:800px){.pav{width:46px;height:46px;font-size:19px}.p2 .pav,.p3 .pav{width:40px;height:40px;font-size:16px}.pn{font-size:14px}.pchip{font-size:12px;padding:4px 8px}.p1 .pblk{height:118px}.p2 .pblk{height:86px}.p3 .pblk{height:66px}.pblk span{font-size:42px}.p1 .pblk span{font-size:56px}.pcup{width:24px;height:24px}}
+@media(max-width:800px){.pav{width:40px;height:40px}.p2 .pav,.p3 .pav{width:34px;height:34px}.pn{font-size:14px}.pchip{font-size:12px}.p1 .pblk{height:80px}.p2 .pblk{height:58px}.p3 .pblk{height:44px}.pblk span{font-size:22px}.p1 .pblk span{font-size:28px}}
 </style>
 <script>(function(){var d=document.documentElement;if(!document.fonts||!document.fonts.load)return;d.classList.add('fl');var done=function(){d.classList.remove('fl')};setTimeout(done,1800);Promise.all([document.fonts.load('800 64px "Barlow Condensed"','Mở hồ sơ'),document.fonts.load('400 17px "Be Vietnam Pro"','Mỗi hồ sơ')]).then(done,done)})();</script>
 <style>
@@ -356,21 +357,21 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
 .rank::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0b111399 0%,#0b1113b3 60%,#0b1113e0 100%)}
 .rank h2{text-wrap:balance;margin:0 0 16px;font-weight:800;font-size:clamp(38px,4.6vw,60px);text-transform:uppercase;line-height:1}
 .rkw{display:flex;flex-direction:column;align-items:center;text-align:center}
-.rank .hint{color:var(--mute);margin:0 auto 32px;max-width:560px;text-wrap:balance}
+.rank .hint{color:var(--mute);margin:0 auto 32px;max-width:760px;text-wrap:balance}
 .rkw .rkbox{width:100%;max-width:720px;box-sizing:border-box;text-align:left;margin-bottom:32px}
 .rkbox{border:1px solid #22303a;background:#080d0f;padding:22px 24px}
 .rkhd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:10px;color:var(--lamp);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
 .rkhd span+span{color:var(--mute);letter-spacing:0;text-transform:none;font-weight:500}
-.rkt{width:100%;border-collapse:collapse;font-size:18px}
-.rkt td{padding:11px 6px;border-top:1px solid #1a252b}
+.rkt{width:100%;border-collapse:collapse;font-size:15px}
+.rkt td{padding:9px 6px;border-top:1px solid #1a252b}
 .rkt tr:first-child td{border-top:0}
 .rkt td.r{width:44px;color:var(--mute);font-variant-numeric:tabular-nums;font-weight:700}
 .rkt tr:nth-child(-n+3) td.r{color:var(--lamp)}
 .rkt td.n{overflow-wrap:anywhere}
-.rkt td.s{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.rkt td.s{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .rkt td.t{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;width:76px}
 .rkmsg{margin:6px 0;color:var(--mute)}
-@media(max-width:800px){.rank{padding:64px 0}.rkbox{padding:16px}.rkt{font-size:16px}.rkbtn{width:100%;justify-content:center;box-sizing:border-box}}
+@media(max-width:800px){.rank{padding:64px 0}.rkbox{padding:16px}.rkt{font-size:14px}.rkbtn{width:100%;justify-content:center;box-sizing:border-box}}
 </style>
 <!-- Vercel Web Analytics: bật trong Vercel > Project > Analytics -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
