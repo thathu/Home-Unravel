@@ -946,6 +946,56 @@ body.tut-on #tut{display:flex}
 #office .cvfoot{align-self:stretch!important;display:flex;justify-content:space-between;align-items:baseline;gap:4px 24px;flex-wrap:wrap}#office .cvfoot .fcopy{font-style:normal;text-align:right;margin-left:auto}
 @media(max-width:600px){#office .cvfoot{display:block;text-align:center!important}#office .cvfoot .fic,#office .cvfoot .fcopy{display:block;text-align:center!important}#office .cvfoot .fcopy{margin-top:4px}}
 #cover .cvfoot,#cover .cvfoot .fic,#office .cvfoot,#office .cvfoot .fic,#office .cvfoot .fcopy{font-style:normal!important;color:#b8b1a3!important}
+
+/* ---- bảng xếp hạng ---- */
+.pform{max-width:520px;margin:0 auto}
+.pform h2{margin:0 0 8px;font-size:28px;line-height:1.1}
+.pform>p{margin:0 0 14px;color:var(--ink);line-height:1.55}
+.lbf{display:flex;flex-direction:column;gap:12px}
+.lbf label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.lbf label small{font-weight:400;color:var(--mute)}
+.lbf input{min-height:46px;padding:10px 12px;border:1px solid var(--line);background:#0b1416;color:var(--ink);font:inherit;font-size:16px;border-radius:0}
+.lbf input:focus{outline:2px solid var(--lamp);outline-offset:1px}
+.lbf .note{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}
+.lbf .err{margin:0;color:#ff8f86;font-size:14px;min-height:0}
+.lbf .pbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.lbf .pbtns .btn{min-height:48px;padding:10px 20px;font-size:16px}
+.lbf .pbtns .btn.primary{flex:1 1 auto}
+.lbbox{margin:18px 0 6px;border:1px solid var(--line);background:#0b1416cc;padding:14px 16px}
+.lbbox h3{margin:0 0 10px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--lamp);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.lbbox h3 small{font:400 13px/1.3 inherit;letter-spacing:0;text-transform:none;color:var(--mute)}
+.lbt{width:100%;border-collapse:collapse;font-size:15px}
+.lbt td{padding:7px 6px;border-top:1px solid #ffffff12}
+.lbt tr:first-child td{border-top:0}
+.lbt td:first-child{width:34px;color:var(--mute);font-variant-numeric:tabular-nums}
+.lbt td.n{overflow-wrap:anywhere}
+.lbt td.s{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lbt td.t{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap;width:64px}
+.lbt tr.me td{background:#e9b65c1f;color:#fff}
+.lbt tr.gap td{color:var(--mute);text-align:center;padding:2px}
+.lbmsg{margin:6px 0 0;font-size:14px;color:var(--mute);line-height:1.5}
+.lbbox{text-align:left}
+.lbbox .lbf{margin-top:12px}
+.lbbox .lbf .pbtns .btn.primary{flex:0 0 auto}
+.lblink{background:none;border:0;padding:4px 0;color:var(--lamp);text-decoration:underline;text-underline-offset:4px;font:inherit;font-size:14px;cursor:pointer}
+.endmin h2.lbh{color:var(--lamp);text-transform:uppercase;letter-spacing:.04em}
+.omenu .obr{flex-basis:100%;height:0}
+.omenu{row-gap:4px}
+.endmin h2.lbh{display:flex;align-items:center;justify-content:center;gap:12px}.lbh .lbs{width:.8em;height:.8em;flex:none;filter:drop-shadow(0 0 6px #e9b65c88)}
+.lbfield{display:flex;flex-direction:column;gap:6px}
+.lbfield>label{display:block;font-weight:600;font-size:15px}
+.lbfield>label small{font-weight:400;color:var(--mute)}
+.lbin{display:flex}
+.lbin input{flex:1;min-width:0}
+.lbin input[readonly]{background:#0e1a1c;color:#cfd6d3;border-color:#1e2f32;cursor:default}
+.lbpen{flex:none;width:48px;min-height:46px;border:1px solid var(--line);border-left:0;background:#16262a;color:var(--lamp);display:grid;place-items:center;cursor:pointer}
+.lbpen:hover,.lbpen.on{background:#1d3237}
+.lbpen.on{color:#fff}
+.lbp .lbsv[hidden],.lbp .lbtop[hidden]{display:none}
+.lbp .pbtns .lbtop{margin-left:auto}
+.lbf .pbtns .lbtop{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;font-size:16px;text-decoration:none;color:var(--ink)}
+.lbbox .lbf .pbtns .btn.primary{flex:1 1 auto}
+.desk .dkick{margin-bottom:0}.desk .dkick+.dhint{margin-top:-16px}
 </style>
 </head>
 <body>
@@ -965,7 +1015,7 @@ body.tut-on #tut{display:flex}
       <div class="dkick">Hồ sơ số 01</div>
       <div class="dhint" id="oHint">Chọn một vụ án để mở</div>
       <div class="dfiles" id="oFiles"></div>
-      <div class="omenu"><button id="oHelp">Hướng dẫn chơi</button><button id="oIntro">Xem lại đoạn mở đầu</button></div>
+      <div class="omenu"><button id="oHelp">Hướng dẫn chơi</button><button id="oIntro">Xem lại đoạn mở đầu</button><button id="oLB">Bảng xếp hạng</button></div>
     </div>
     <div class="cvfoot"><span class="fic">Vụ án, nhân vật và tình tiết trong game đều là hư cấu.</span><span class="fcopy">© 2026 Unravel - Hồ sơ mật. All rights reserved.</span></div>
   </div>
@@ -1229,6 +1279,58 @@ document.addEventListener('click',e=>{const b=e.target.closest('#bMute,#cSnd,#oS
  const go=()=>{if(shown||!document.body.classList.contains('office-on'))return;shown=true;try{localStorage.setItem('unr-hometip','1')}catch(e){}setTimeout(()=>{h.classList.add('tipon');setTimeout(()=>h.classList.remove('tipon'),4500)},1200)};
  new MutationObserver(go).observe(document.body,{attributes:true,attributeFilter:['class']});go()})();
 document.addEventListener('click',e=>{const a=e.target.closest('[data-home]');if(a)track('home_click',{from:a.dataset.home})});
+/* ---------- bảng xếp hạng ---------- */
+const LB_API='/api/lb',LB_GAME='mnat';
+function lbPlayer(){let p=store.get('unr-player');if(!p||typeof p!=='object')p={};if(!p.pid||!/^[a-z0-9]{8,40}$/.test(p.pid)){p.pid=(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/[^a-z0-9]/g,'');store.set('unr-player',p)}return p}
+function lbSaveP(p){store.set('unr-player',p)}
+const fmtT=s=>{s=Math.max(0,s|0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h?`${h}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`:`${m}:${String(x).padStart(2,'0')}`};
+function lbFormHTML(p,mode){const hd=mode==='gate';return `<form class="lbf" data-lbf="${mode}" novalidate>
+ <label><span>Tên hiển thị trên bảng xếp hạng</span><input name="name" maxlength="24" autocomplete="nickname" value="${esc(p.name||'')}" placeholder="Ví dụ: Thám tử Mèo Đen"></label>
+ ${hd||!p.email?`<label><span>Email <small>(không bắt buộc)</small></span><input name="email" type="email" inputmode="email" autocomplete="email" value="${esc(p.email||'')}" placeholder="ban@email.com"></label>
+ <p class="note">Để lại email nếu bạn muốn nhận tin khi Hồ sơ 02 · Sau ánh hào quang ra mắt (dự kiến tháng 12/2026). Email chỉ dùng để báo tin, không chia sẻ cho ai.</p>`:''}
+ <p class="err" aria-live="polite"></p>
+ <div class="pbtns"><button class="btn primary" type="submit">${hd?'Vào điều tra':'Ghi danh'}</button>${hd?'<button class="btn ghost" type="button" data-lbskip>Bỏ qua</button>':'<a class="btn ghost lbtop" href="/#bang-xep-hang" target="_blank" rel="noopener">Xem Top 10</a>'}</div></form>`}
+let lbThen=null;
+function askPlayer(then){const p=lbPlayer();if(p.asked){then();return}lbThen=then;openModal(`<div class="pform"><p class="ekick">Trước khi điều tra</p><h2>Ghi danh điều tra viên</h2><p>Kết quả lượt phá án đầu tiên sẽ lên Bảng xếp hạng: điểm cao xếp trên, bằng điểm thì ai nhanh hơn xếp trên. Không muốn ghi danh thì bấm Bỏ qua.</p>${lbFormHTML(p,'gate')}</div>`);setTimeout(()=>{const i=document.querySelector('.lbf input[name=name]');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},80)}
+async function lbCall(body){const opt=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined;const p=lbPlayer();const r=await fetch(body?LB_API:`${LB_API}?game=${LB_GAME}&pid=${p.pid}`,opt);const j=await r.json();if(!j.ok)throw new Error(j.error||'err');return j}
+function lbTable(d){const rows=d.top||[];if(!rows.length)return '<p class="lbmsg">Chưa có ai trên bảng. Phá án xong, bạn sẽ là người đầu tiên.</p>';
+ let h='<table class="lbt">'+rows.map(r=>`<tr${r.me?' class="me"':''}><td>${r.rank}</td><td class="n">${esc(r.name)}${r.me?' (bạn)':''}</td><td class="s">${r.score}</td><td class="t">${fmtT(r.secs)}</td></tr>`).join('');
+ if(d.me&&d.me.rank>rows.length)h+=`<tr class="gap"><td colspan="4">···</td></tr><tr class="me"><td>${d.me.rank}</td><td class="n">${esc(d.me.name||'')} (bạn)</td><td class="s">${d.me.score}</td><td class="t">${fmtT(d.me.secs)}</td></tr>`;
+ return h+'</table>'}
+function lbProfileHTML(p,ctx){return `<form class="lbf lbp" data-lbf="${ctx==='end'?'end':'edit'}" novalidate>
+ <div class="lbfield"><label for="lbN">Tên hiển thị trên bảng xếp hạng</label><div class="lbin"><input id="lbN" name="name" maxlength="24" autocomplete="nickname" value="${esc(p.name||'')}" readonly><button type="button" class="lbpen" data-lbunlock="lbN" aria-label="Sửa tên"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div></div>
+ <div class="lbfield"><label for="lbE">Email <small>(không bắt buộc)</small></label><div class="lbin"><input id="lbE" name="email" type="email" inputmode="email" autocomplete="email" value="${esc(p.email||'')}" placeholder="Chưa có email" readonly><button type="button" class="lbpen" data-lbunlock="lbE" aria-label="Sửa email"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div></div>
+ <p class="err" aria-live="polite"></p>
+ <div class="pbtns"><button class="btn primary lbsv" type="submit" hidden>Lưu thay đổi</button><button class="btn ghost lbsv" type="button" data-lbcancel hidden>Huỷ</button><a class="btn ghost lbtop" href="/#bang-xep-hang" target="_blank" rel="noopener">Xem Top 10</a></div></form>`}
+function lbBoxHTML(d,err,ctx){const p=lbPlayer();let h=ctx==='end'?`<h3>Bảng xếp hạng<small>${d&&d.total?d.total+' điều tra viên':''}</small></h3>`:'';
+ if(err){if(err!=='not_configured'&&err!=='net')h+='<p class="lbmsg">Chưa tải được bảng xếp hạng, thử lại sau nhé.</p>'}
+ else if(!d)h+='<p class="lbmsg">Đang tải…</p>';
+ else{h+=lbTable(d);if(d.held)h+='<p class="lbmsg">Kết quả lượt này đang chờ kiểm tra trước khi lên bảng.</p>';if(d.me)h+=`<p class="lbmsg">Bạn đang đứng hạng <b>${d.me.rank}</b>${d.total?'/'+d.total:''}.</p>`}
+ if(ctx==='end'&&st.ended&&!st.firstRun)h+='<p class="lbmsg">Lượt chơi lại không tính vào bảng xếp hạng. Chỉ lượt phá án đầu tiên được ghi.</p>';
+ if(!p.name)h+=(ctx==='end'&&st.firstRun?'<p class="lbmsg">Ghi tên để lưu kết quả lượt này lên bảng.</p>':'')+lbFormHTML(p,ctx==='end'?'end':'edit');
+ else h+=lbProfileHTML(p,ctx);
+ return h}
+function lbPaint(d,err,ctx){const b=$('#lbBox');if(b)b.innerHTML=lbBoxHTML(d,err,ctx||b.dataset.ctx)}
+async function lbLoad(ctx){lbPaint(null,null,ctx);try{lbPaint(await lbCall(),null,ctx)}catch(e){lbPaint(null,e.message==='not_configured'?e.message:'net',ctx)}}
+async function lbSubmit(extra){const p=lbPlayer();const body={game:LB_GAME,pid:p.pid,name:p.name||''};if(p.email&&!p.emailSent)body.email=p.email;
+ if(st.ended&&st.score&&!st.lbSent&&st.firstRun&&p.name){body.score=st.score.tot;body.secs=Math.max(30,Math.round(st.play||0))}
+ Object.assign(body,extra||{});const d=await lbCall(body);if(body.email){p.emailSent=1;lbSaveP(p)}if(body.score!==undefined){st.lbSent=true;track('lb_submit',{score:body.score})}return d}
+function lbAfterEnd(){const b=$('#lbBox');if(!b)return;b.dataset.ctx='end';const p=lbPlayer();if(st.ended&&!st.lbChk){st.lbChk=1;st.firstRun=!p.endedOnce;p.endedOnce=1;lbSaveP(p)}if(!p.name&&!(p.email&&!p.emailSent)){lbLoad('end');return}lbPaint(null,null,'end');lbSubmit().then(d=>lbPaint(d,null,'end')).catch(e=>lbPaint(null,e.message==='not_configured'?e.message:'net','end'))}
+let lbOpening=false;
+async function openLB(){if(lbOpening)return;lbOpening=true;let d=null,err=null;try{d=await Promise.race([lbCall(),new Promise((_,r)=>setTimeout(()=>r(new Error('net')),1500))])}catch(e){err=e.message==='not_configured'?e.message:'net'}lbOpening=false;openModal(`<div class="endmin"><h2 class="lbh"><svg class="lbs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg><span>Bảng xếp hạng</span><svg class="lbs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg></h2><p class="ep">Top 10 điều tra viên có số điểm ấn tượng và tốc độ phá án nhanh nhất ở lần chơi đầu tiên</p><div class="lbbox" id="lbBox" data-ctx="edit">${lbBoxHTML(d,err,'edit')}</div></div>`)}
+document.addEventListener('submit',e=>{const f=e.target.closest('.lbf');if(!f)return;e.preventDefault();const mode=f.dataset.lbf;const fN=f.querySelector('[name=name]'),fE=f.querySelector('[name=email]');const name=(fN.value||'').replace(/\s+/g,' ').trim();const em=fE?(fE.value||'').trim():null;const er=f.querySelector('.err');
+ if(name.length<2){er.textContent='Tên cần ít nhất 2 ký tự.';fN.focus();return}
+ if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){er.textContent='Email chưa đúng định dạng.';fE.focus();return}
+ const p=lbPlayer();p.name=name.slice(0,24);if(em!==null&&em!==(p.email||'')){p.email=em;p.emailSent=0}p.asked=1;lbSaveP(p);track('lb_name',{email:!!p.email,mode});
+ if(mode==='gate'){closeModal();const t=lbThen;lbThen=null;if(t)t();if(p.email)lbCall({game:LB_GAME,pid:p.pid,name:p.name,email:p.email}).then(()=>{p.emailSent=1;lbSaveP(p)}).catch(()=>{});return}
+ const ctx=mode==='end'?'end':'edit';lbPaint(null,null,ctx);lbSubmit().then(d=>lbPaint(d,null,ctx)).catch(e=>lbPaint(null,e.message==='not_configured'?e.message:'net',ctx))},true);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-lbskip],[data-lbedit],[data-lbunlock],[data-lbcancel],#oLB');if(!t)return;e.preventDefault();e.stopPropagation();
+ if(t.id==='oLB'){openLB();return}
+ if(t.hasAttribute('data-lbskip')){const p=lbPlayer();p.asked=1;lbSaveP(p);track('lb_skip');closeModal();const f=lbThen;lbThen=null;if(f)f();return}
+ if(t.hasAttribute('data-lbunlock')){const f=t.closest('form'),i=document.getElementById(t.dataset.lbunlock);if(!i)return;i.readOnly=false;i.focus();const v=i.value;i.value='';i.value=v;t.classList.add('on');f.querySelectorAll('.lbsv').forEach(x=>x.hidden=false);const tp=f.querySelector('.lbtop');if(tp)tp.hidden=true;return}
+ if(t.hasAttribute('data-lbcancel')){const b=$('#lbBox');if(b){const p=lbPlayer();const f=t.closest('form');f.outerHTML=lbProfileHTML(p,b.dataset.ctx)}return}
+ if(t.hasAttribute('data-lbedit')){const b=$('#lbBox');if(!b)return;const p=lbPlayer();const old=b.querySelector('.lbmsg:last-child');if(old)old.outerHTML=lbFormHTML(p,'edit')}},true);
+setInterval(()=>{if(gameActive&&!st.ended&&!document.hidden)st.play=(st.play||0)+5},5000);
 function track(name,data){try{if(window.va)window.va('event',{name,data})}catch(e){}try{if(window.gtag)window.gtag('event',name,data||{})}catch(e){}}
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 function spend(){if(st.turns<=0){toast('Đã hết lượt điều tra. Hãy đưa ra kết luận cuối cùng.');return false}st.turns--;if(st.turns===0)setTimeout(()=>toast('Hết lượt điều tra — bạn vẫn có thể đưa ra kết luận.'),500);return true}
@@ -1402,7 +1504,7 @@ function check(){readDraft();const d=st.draft;const box=$('#vres');
  const ok=g1&&g3;st.attempts++;st.full=ok&&g2&&g4;st.grp={g1,g2,g3,g4};
  setTimeout(()=>track('verdict_attempt',{attempt:st.attempts,ok,full:st.full,g1,g2,g3,g4,turnsLeft:st.turns}),0);
  if(!ok){AU.sfx('fail');
-  if(st.attempts>=3){st.ended=true;st.solved=false;st.ending=d.k==='ong_vu'?'wrong_vu':d.k==='minh_quan'?'wrong_quan':'wrong_na';track('case_closed',{ending:st.ending,clues:st.clues.length,confessions:Object.keys(st.broken).length});st.score=computeScore();setTimeout(()=>AU.sfx('end'),600);render();openModal(endingHTML());paintCard();return}
+  if(st.attempts>=3){st.ended=true;st.solved=false;st.ending=d.k==='ong_vu'?'wrong_vu':d.k==='minh_quan'?'wrong_quan':'wrong_na';track('case_closed',{ending:st.ending,clues:st.clues.length,confessions:Object.keys(st.broken).length});st.score=computeScore();setTimeout(()=>AU.sfx('end'),600);render();openModal(endingHTML());paintCard();lbAfterEnd();return}
   const bad=[];if(!g1)bad.push('Phần <b>người gây án và bản chất hành vi</b> chưa đúng.');if(!g3)bad.push('Phần <b>ai đã dựng lại hiện trường</b> (chiếc bật lửa) chưa đúng.');
   const hints=[];if(LOCS.some(L=>(st.visited[L.id]||0)<2))hints.push('Có nơi bạn chưa khám kỹ.');hints.push('Đặt lời khai của từng người cạnh mốc giờ trên camera: ai đã quay lại, và quay lại để làm gì?');
   const rem=3-st.attempts;box.innerHTML=`<div class="result bad"><b>Kết luận chưa khớp với hồ sơ.</b> ${rem===1?'Bạn còn 1 lần kết luận cuối cùng.':'Bạn còn '+rem+' lần kết luận.'}<br>${bad.join('<br>')}<br><span class="muted">${hints.join(' ')}</span></div>`;
@@ -1433,11 +1535,12 @@ function computeScore(){const ev=st.draft.ev||[];const tries=st.attempts;const r
  const tot=r.reduce((a,x)=>a+x[1],0);const rank=!ok?'Hồ sơ khép sai':st.full&&tot>=85?'Điều tra viên lão luyện':tot>=65?'Điều tra viên sắc sảo':tot>=45?'Điều tra viên tập sự':'Điều tra viên gặp may';return {rows:r,tot,rank}}
 const ENDINGS={"truth": {"t": "Nói ra tất cả", "p": ["Ngọc Anh tự đến cơ quan điều tra. Hồ sơ đề nghị xem xét phòng vệ chính đáng.", "Ông Vũ nói hết điều đã giấu hai mươi năm. Cô đáp: \"Bác đã trả bằng hai mươi năm rồi. Đừng trả thêm bằng một lời nói dối nữa.\""]}, "wrong_vu": {"bad": 1, "t": "Hồ sơ khép sai: ông Vũ", "p": ["Mọi chứng cứ chỉ về ông Vũ, và ông không cãi. Trước tòa, ông chỉ nói: \"Tôi nợ.\"", "Món nợ được trả đúng như người trả muốn. Còn bạn đã không nhìn thấy nó."]}, "wrong_quan": {"bad": 1, "t": "Hồ sơ khép sai: Minh Quân", "p": ["Đôi giày dính máu đủ để khép hồ sơ quanh Minh Quân. Cậu im lặng, không khai ra Ngọc Anh.", "Một tuần sau, ông Vũ tự nộp bản tường trình. Hồ sơ mở lại, và không còn là của bạn."]}, "wrong_na": {"bad": 1, "t": "Hồ sơ khép sai: đúng người, sai câu chuyện", "p": ["Bạn tìm đúng người cầm dao, nhưng vết bầm trên cổ cô chỉ còn là một dòng chú thích.", "Hồ sơ đúng tên người, nhưng sai về con người."]}, "silent": {"t": "Để hồ sơ khép như nó đang là", "p": ["Ông Vũ nhận án, tay trái vẫn quấn băng. Ngọc Anh giữ hiệu sách, nhưng không bao giờ bước vào kho nữa.", "Bé Su lớn lên bình yên. Còn bạn mang theo một hồ sơ thứ hai, chỉ tồn tại trong đầu mình."]}}
 function closeCase(v){if(!v)return;track('case_closed',{ending:v,clues:st.clues.length,confessions:Object.keys(st.broken).length});
- st.ending=v;st.ended=true;st.score=computeScore();AU.sfx('end');render();openModal(endingHTML());paintCard()}
+ st.ending=v;st.ended=true;st.score=computeScore();AU.sfx('end');render();openModal(endingHTML());paintCard();lbAfterEnd()}
 let CARDF=null;async function paintCard(){try{const b=await makeCard();if(b)CARDF=new File([b],'mon-no-an-tinh-ket-qua.jpg',{type:'image/jpeg'});const el=$('#cardPrev');if(b&&el)el.src=URL.createObjectURL(b)}catch(e){}}
 function endingHTML(){const E=ENDINGS[st.ending],s=st.score;return `<div class="endmin"><p class="ekick">${E.bad?'Kết thúc · Kết luận sai':'Kết thúc'}</p><h2>${E.t}</h2>${E.p.map(x=>`<p class="ep">${esc(x)}</p>`).join('')}
  <div class="eres"><img id="cardPrev" alt="Ảnh kết quả để chia sẻ"><div class="escore"><div><b>${s.tot}</b><small>/100</small></div><span>${s.rank}</span><button type="button" class="edbtn" aria-expanded="false" onclick="const d=document.querySelector('.edet');d.open=!d.open;this.setAttribute('aria-expanded',d.open)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Chi tiết điểm<svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
  <details class="fold edet"><summary hidden></summary><table class="score">${s.rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}/${r[2]}</td></tr>`).join('')}</table></details>
+ <div class="lbbox" id="lbBox" data-ctx="end"></div>
  <p class="sharetxt" id="shareTxt" hidden>${esc(shareText())}${shareUrl()?' '+esc(shareUrl()):''}</p>
  <div class="ebtns" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn primary ibtn" id="bShare"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>Chia sẻ kết quả</span></button><button class="btn ibtn" id="bCopyLink"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Sao chép link</span></button>${st.early?'<button class="btn lamp" data-reset>Điều tra lại từ đầu</button>':'<button class="btn lamp" id="bTruth2">Mở Hồ sơ sự thật</button><button class="btn" data-reset>Chơi lại</button>'}</div><a class="morecase" href="https://unravel-hosomat.vercel.app/#tu-ho-so" data-home="ending">Khám phá các vụ án khác của Unravel <span aria-hidden="true">→</span></a></div>${st.early?'<p class="small muted" style="margin-top:12px">Hồ sơ sự thật vẫn niêm phong. Bạn đã ký theo lời tự thú mà chưa tự kiểm chứng. Muốn biết đêm đó thật sự đã xảy ra chuyện gì, hãy điều tra lại từ đầu.</p>':''}`}
 const GAME_URL='https://unravel-hosomat.vercel.app/mon-no-an-tinh/'; // điền link web chính thức (vd https://mon-no-an-tinh.vercel.app) để link chia sẻ luôn đúng
@@ -1544,7 +1647,7 @@ document.addEventListener('click',e=>{const zz=e.target.closest('.photo[data-zoo
   case 'bConclude':st.maxStep=3;toggleNB(false);go('verdict');break;
   case 'bShare':doShare();break;
   case 'bCopyLink':copyLink();break;
-  case 'bEnd':AU.sfx('paper');openModal(endingHTML());paintCard();break;
+  case 'bEnd':AU.sfx('paper');openModal(endingHTML());paintCard();lbAfterEnd();break;
   case 'bReset2':$('#bReset').click();break;
   case 'bCheck':e.preventDefault();check();break;
   case 'bGiveUp':st.ended=true;st.ending=null;render();openModal(truthHTML(),'truth');break;
@@ -1596,7 +1699,7 @@ function endIntro(){const pro=introKind==='pro';track((pro?'prologue_':'intro_')
 function enterGame(){gameActive=true;document.body.classList.remove('cover-on','intro-on','office-on');render()}
 const HELP=`<h2>Hướng dẫn chơi</h2><p style="margin:0 0 10px">Bạn là điều tra viên. Có <b>10 lượt</b> để tìm ra sự thật.</p><ol style="padding-left:20px;line-height:1.7;margin:0 0 10px"><li><b>Hồ sơ</b>: đọc vụ án.</li><li><b>Hiện trường</b>: khám tìm vật chứng. Khám sơ bộ tốn 1 lượt, khám kỹ thì không.</li><li><b>Thẩm vấn</b>: hỏi hoặc đưa vật chứng ra chất vấn. Mỗi lần tốn 1 lượt.</li><li><b>Kết luận</b>: chỉ ra chuyện gì đã xảy ra. Bạn có 3 lần ký.</li></ol><p class="small muted" style="margin:0 0 14px">Mọi manh mối và lời khai tự lưu trong mục Ghi chú (nút Kết luận ở góc trên). Lần đầu chơi? Bắt đầu từ <b>Vụ án 01</b> ở phòng làm việc.</p><button class="btn lamp" data-close>Đã hiểu</button>`;
 $('#cResume').addEventListener('click',()=>{AU.init();const o=loadSave();if(o){st=Object.assign(fresh(),o);Object.values(st.log).forEach(l=>l.forEach(m=>m.fresh=false));st.calmShown={};track('resume',{step:st.tab,turns:st.turns})}enterGame()});
-$('#cStart').addEventListener('click',()=>{AU.init();if(loadSave()){st=fresh();clearSave()}track('game_start');if(store.get('mnat-introSeen'))enterGame();else showIntro(enterGame)});
+$('#cStart').addEventListener('click',()=>{AU.init();if(loadSave()){st=fresh();clearSave()}track('game_start');askPlayer(()=>{if(store.get('mnat-introSeen'))enterGame();else showIntro(enterGame)})});
 $('#cIntro').addEventListener('click',()=>{AU.init();showIntro(showCover)});
 $('#cHelp').addEventListener('click',()=>{AU.init();openModal(HELP)});
 $('#cBack').addEventListener('click',()=>{AU.init();AU.sfx('paper');document.body.classList.remove('cover-on');showOffice()});
@@ -1706,7 +1809,7 @@ function tShare(){const url=shareUrl()||GAME_URL,text=`Mình vừa phá vụ án
  copied.then(ok=>toast(ok?'Đã sao chép lời thách đố kèm link — dán vào Messenger, Zalo hay Facebook là xong.':'Trình duyệt chặn sao chép.'))}
 function tNB(){AU.sfx('paper');const K={st:'Lời khai',ct:'Đổi lời khai',ad:'Thừa nhận'};openModal(`<h2>Ghi chú</h2><h3 style="margin:8px 0">Vật chứng (${ts.clues.length}/4)</h3>${ts.clues.length?'<div class="tnbm">'+ts.clues.map(c=>`<div class="mini">${photo(c,{thumb:true})}<div><b>${c} · ${esc(TCL[c].t)}</b><details><summary>Chi tiết</summary><p style="margin:4px 0">${esc(TCL[c].d)}</p></details></div></div>`).join('')+'</div>':'<p class="muted">Chưa có. Khám hiện trường để thu thập.</p>'}<h3 style="margin:14px 0 8px">Lời khai (${ts.notes.length})</h3>${ts.notes.length?ts.notes.map(n=>`<p style="margin:0 0 8px"><span style="font-size:13px;text-transform:uppercase;color:var(--lamp)">${K[n.k]}</span> <b>${TSUS[n.sus].name}:</b> ${esc(n.t)}</p>`).join(''):'<p class="muted">Lời khai sẽ tự ghi lại khi bạn thẩm vấn.</p>'}`)}
 function startTut(){ts=tFresh();lastCoach='';track('tut_start');document.body.classList.remove('cover-on','intro-on','office-on');document.body.classList.add('tut-on');tRender();paintSnd()}
-function endTut(toMain){document.body.classList.remove('tut-on');if(!toMain){track('tut_exit');showOffice();return}store.set('mnat-tutDone',true);track(ts&&ts.done?'tut_done':'tut_skip');if(loadSave()){st=fresh();clearSave()}track('game_start');showIntro(enterGame)}
+function endTut(toMain){document.body.classList.remove('tut-on');if(!toMain){track('tut_exit');showOffice();return}store.set('mnat-tutDone',true);track(ts&&ts.done?'tut_done':'tut_skip');if(loadSave()){st=fresh();clearSave()}track('game_start');askPlayer(()=>showIntro(enterGame))}
 $('#dlg').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||$('#dlg').dataset.kind!=='tcase')return;const d=t.dataset;
  if(d.tmain){$('#modal').classList.remove('on','mid');endTut(true)}else if(d.tagain){$('#modal').classList.remove('on','mid');startTut()}else if(d.tshare)tShare();else if(d.tcopy){const u=shareUrl()||GAME_URL;track('copy_link',{from:'tut'});copyText(u).then(ok=>toast(ok?'Đã sao chép link game.':'Link: '+u))}});
 $('#tut').addEventListener('click',e=>{const zz=e.target.closest('[data-tzc]');if(zz){AU.sfx('paper');openModal(tClueHTML(zz.dataset.tzc),'wide');zoomPan($('#dlg .zbox'));e.stopPropagation();return}
@@ -1742,7 +1845,7 @@ function showVuEvent(){if(st.ended||st.solved)return;if($('#modal').classList.co
  <div class="vbtn"><button class="btn" data-vu="close">Khép hồ sơ theo lời tự thú</button><button class="btn lamp" data-vu="go">Điều tra tiếp →</button></div>
  <p class="small muted vnote" style="margin:10px 0 0">Khép hồ sơ lúc này sẽ kết thúc vụ án ngay, không thể điều tra thêm.</p></div>`,'vuev');$('#dlg .x')?.remove();setTimeout(()=>$('[data-vu=go]')?.focus(),50)}
 function vuChoose(c){if(st.vuConf)return;st.vuConf=true;track('vu_confession',{choice:c,turnsLeft:st.turns,clues:st.clues.length});
- if(c==='close'){$('#modal').classList.remove('on');AU.sfx('stamp');st.ended=true;st.solved=false;st.early=true;st.ending='wrong_vu';track('case_closed',{ending:st.ending,clues:st.clues.length,confessions:Object.keys(st.broken).length,early:true});st.score=computeScore();setTimeout(()=>AU.sfx('end'),700);render();openModal(endingHTML());paintCard();return}
+ if(c==='close'){$('#modal').classList.remove('on');AU.sfx('stamp');st.ended=true;st.solved=false;st.early=true;st.ending='wrong_vu';track('case_closed',{ending:st.ending,clues:st.clues.length,confessions:Object.keys(st.broken).length,early:true});st.score=computeScore();setTimeout(()=>AU.sfx('end'),700);render();openModal(endingHTML());paintCard();lbAfterEnd();return}
  $('#modal').classList.remove('on');AU.sfx('paper');addNote('ong_vu',['ad','Tự đến đồn nhận đã giết Bảo, ký bản tự khai. Không giải thích chi tiết diễn biến.']);
  if(st.log.ong_vu.length){say('ong_vu','sys','Sau khi tự thú');say('ong_vu','them',VU_OPEN2)}
  toast('Ông Vũ đã tự thú. Lời khai mới đã vào Ghi chú.');render()}
