@@ -136,7 +136,9 @@ h1 .l2{animation:in .9s .5s ease-out both}
 .clue b{font:700 21px/1.2 "Barlow Condensed",sans-serif}
 .clue em{margin-top:auto;font-size:13px;color:#6b5a3f}
 .sus{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;flex-direction:column;gap:14px;padding:20px 20px 62px;background:#121a1d;border:1px solid #24313a;transition:transform .2s,border-color .2s,background .2s;overflow:hidden}
-.sus:hover,.sus:focus-visible{transform:translateY(-4px);border-color:#e9b65c88;background:#151f23}
+.sus{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.sus:hover{transform:translateY(-4px);border-color:#e9b65c88;background:#151f23}}
+.sus:focus-visible{transform:translateY(-4px);border-color:#e9b65c88;background:#151f23}
 .sus .who{display:flex;align-items:center;gap:12px}
 .sus .who i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#24313a;font:800 20px "Barlow Condensed",sans-serif;font-style:normal;color:var(--lamp);flex:none}
 .sus .who b{display:block;font:700 20px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.04em}
