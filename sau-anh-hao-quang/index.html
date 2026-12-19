@@ -1463,7 +1463,7 @@ body.as-on{overflow:hidden}
 
 #actsc.film{position:fixed;inset:0;z-index:95;background:#000;overflow:hidden;opacity:0;transition:opacity .6s}
 #actsc.film.in{opacity:1}#actsc.film.out{opacity:0;transition:opacity .6s}
-#actsc.film .asbg{position:absolute;inset:0;opacity:0;transition:opacity .7s ease-out}#actsc.film.vplay .asbg{opacity:1}
+#actsc.film .asbg{position:absolute;inset:0;opacity:0;transition:opacity .7s ease-out}#actsc.film.vrun .asbg{opacity:1}
 #actsc.film .asbg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter 1.6s,transform 8s ease-out,object-position .9s ease-in-out}
 #actsc.film .asbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#0000 40%,#0009 100%);opacity:1;transition:background 1.4s}
 #actsc.film.ttl .asbg video{filter:brightness(.6) saturate(.9);transform:scale(1.04)}#actsc.film .asbg::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 45% at 50% 50%,#000a,#0000 100%);opacity:0;transition:opacity 1.2s}#actsc.film.ttl .asbg::before{opacity:1}
@@ -2820,7 +2820,7 @@ function render(){if(S.ch1==='give')S.ch1='leak';if(S.solved&&S.solved[1]&&!S.ch
  if(n>2&&n<S.act&&!h.includes('data-go="'+(n+1)+'"'))h+=`<div class="nextrow"><button class="btn primary" data-go="${n+1}">Quay lại Phần ${n+1} →</button></div>`;
  $('#view').innerHTML=h;
  $$('#view [data-role]').forEach(b=>b.onclick=()=>{S.role=b.dataset.role;save();sfx.click();render();window.scrollTo({top:0,behavior:'smooth'})});
- $$('[data-go]').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(b.dataset.go==='3'&&S.solved[2]&&!S.ch2&&(solo()||S.role==='tl')){ch2Modal();return}S.view=+b.dataset.go;save();sfx.click();render();window.scrollTo({top:0})});
+ $$('[data-go]').forEach(b=>b.onclick=()=>{if(b.disabled)return;goPart(+b.dataset.go)});
  $$('[data-clue]:not(.pc)').forEach(b=>b.onclick=()=>openClue(b.dataset.clue));
  bindBoard();bindStage();bindLock();bindAct3();$$('#view .a3tabs [data-hlt]').forEach(b=>b.onclick=e=>{e.stopPropagation();sfx.click();openHL2()});paintScore();
  $$('[data-cast]').forEach(b=>b.onclick=()=>{const B=BIO[b.dataset.cast];openModal(`<div class="evx"><img src="img/${b.dataset.cast}.jpg" alt=""><div><h2>${B[0]}</h2><p class="dsub">${B[1]}</p><p>${B[2]}</p></div></div>`)});
@@ -2831,7 +2831,7 @@ function render(){if(S.ch1==='give')S.ch1='leak';if(S.solved&&S.solved[1]&&!S.ch
 }
 function actScene(n){if(ACTS[n].vid)return filmScene(n);const A=ACTS[n];let ov=document.getElementById('actsc');if(ov)ov.remove();ov=document.createElement('div');ov.id='actsc';ov.dataset.act=n;ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Phần '+n+' · '+A.name);
  const paras=(A.sc||A.brief).slice();
- ov.innerHTML=`<div class="asbg">${A.vid?`<video src="img/${A.vid}" poster="img/${A.poster||A.img}" playsinline preload="auto"></video>`:`<img src="img/${A.img}" alt=""${A.pos?` style="object-position:${A.pos}"`:''}>`}</div><div class="asin"><p class="askick">Phần ${n} · ${A.when}</p><h2 class="asttl">${A.name}</h2><p class="aslbl">${A.lbl}</p><div class="astx">${paras.map(()=>'<p></p>').join('')}<p class="asq"></p></div><div class="asgo"><button class="btn primary" id="aiGo">Vào điều tra →</button></div></div><button class="asskip" type="button">Bỏ qua</button>`;
+ ov.innerHTML=`<div class="asbg">${A.vid?`<video src="img/${A.vid}" poster="img/${A.poster||A.img}" playsinline webkit-playsinline muted preload="auto"></video>`:`<img src="img/${A.img}" alt=""${A.pos?` style="object-position:${A.pos}"`:''}>`}</div><div class="asin"><p class="askick">Phần ${n} · ${A.when}</p><h2 class="asttl">${A.name}</h2><p class="aslbl">${A.lbl}</p><div class="astx">${paras.map(()=>'<p></p>').join('')}<p class="asq"></p></div><div class="asgo"><button class="btn primary" id="aiGo">Vào điều tra →</button></div></div><button class="asskip" type="button">Bỏ qua</button>`;
  document.body.appendChild(ov);document.body.classList.add('as-on');try{sfx.click()}catch(e){}
  const ps=[...ov.querySelectorAll('.astx p')],texts=paras.concat([A.q]);let done=false,tm=null;
  ps.forEach((p,i)=>{p.innerHTML=texts[i].replace(/(<[^>]+>)|([^<\s]+)/g,(m,tag,w)=>tag?tag:`<span class="w">${w}</span>`)});
@@ -2843,10 +2843,10 @@ function actScene(n){if(ACTS[n].vid)return filmScene(n);const A=ACTS[n];let ov=d
  const close=()=>{ov.classList.add('out');document.body.classList.remove('as-on');if(mu){const m=mu;let v=m.volume;const f=setInterval(()=>{v=Math.max(0,v-.08);m.volume=v;if(v<=0){clearInterval(f);m.pause()}},50);try{bgmDuck(1)}catch(e){}}if(vd){try{vd.pause()}catch(e){}try{bgmDuck(1)}catch(e){}}setTimeout(()=>ov.remove(),450)};
  ov.addEventListener('click',e=>{if(e.target.closest('#aiGo')||e.target.closest('.asskip')){finish();close();return}if(!done)finish()});
  const kd=e=>{if(!document.body.contains(ov)){removeEventListener('keydown',kd);return}if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();if(!done&&e.key==='Enter')finish();else{finish();close()}}};addEventListener('keydown',kd)}
-function preFilm(n){const A=ACTS[n];if(!A||!A.vid)return;const P=window._pf=window._pf||{};if(P[n])return;const v=document.createElement('video');v.src='img/'+A.vid;v.preload='auto';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');if(A.poster)v.poster='img/'+A.poster;try{v.load()}catch(e){}P[n]=v}
+function preFilm(n){const A=ACTS[n];if(!A||!A.vid)return;const P=window._pf=window._pf||{};if(P[n])return;const v=document.createElement('video');v.src='img/'+A.vid;v.preload='auto';v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');if(A.poster)v.poster='img/'+A.poster;try{v.load()}catch(e){}P[n]=v}
 function filmScene(n){const A=ACTS[n];let ov=document.getElementById('actsc');if(ov)ov.remove();ov=document.createElement('div');ov.id='actsc';ov.className='film';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Phần '+n+' · '+A.name);
  const subs=A.film||A.sc||A.brief;
- ov.innerHTML=`<div class="asbg"><video src="img/${A.vid}" poster="img/${A.poster||A.img}" playsinline preload="auto"></video></div><i class="fbar t"></i><i class="fbar b"></i>
+ ov.innerHTML=`<div class="asbg"><video src="img/${A.vid}" poster="img/${A.poster||A.img}" playsinline webkit-playsinline muted preload="auto"></video></div><i class="fbar t"></i><i class="fbar b"></i>
  <div class="fsub" aria-live="polite"></div>
  <div class="ftitle"><small class="fk">Phần ${n}</small><h2 class="fh">${A.name}</h2><div class="fgo"><button class="btn primary" id="aiGo">Vào điều tra →</button></div></div>
  <button class="asskip" type="button">Bỏ qua</button>`;
@@ -2854,7 +2854,7 @@ function filmScene(n){const A=ACTS[n];let ov=document.getElementById('actsc');if
  document.body.appendChild(ov);document.body.classList.add('as-on');
  const vd=ov.querySelector('video'),sub=ov.querySelector('.fsub'),T=[];let done=false;const at=(ms,f)=>T.push(setTimeout(f,ms));
  if(A.eyePos&&innerWidth<innerHeight){vd.style.objectPosition=A.eyePos;const tu=()=>{if(vd.currentTime>=3.3){vd.style.objectPosition='50% 50%';vd.removeEventListener('timeupdate',tu)}};vd.addEventListener('timeupdate',tu)}
- vd.muted=true;try{bgmDuck(0)}catch(e){}const vin=()=>ov.classList.add('vplay');vd.addEventListener('playing',vin,{once:true});setTimeout(vin,1500);const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{});
+ vd.muted=true;try{bgmDuck(0)}catch(e){}const vin=()=>ov.classList.add('vrun');vd.addEventListener('playing',vin,{once:true});setTimeout(vin,1500);const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{});
   const show=t=>{sub.innerHTML=`<p>${t.split(' ').map((w,i)=>`<span style="--d:${i*90}ms">${w}</span>`).join(' ')}</p>`;requestAnimationFrame(()=>sub.firstChild&&sub.firstChild.classList.add('on'))};
  const showLoc=(a,b)=>{sub.innerHTML=`<p class="loc"><b>${a.split(' ').map((w,i)=>`<span style="--d:${i*110}ms">${w}</span>`).join(' ')}</b><small>${b.split(' ').map((w,i)=>`<span style="--d:${600+i*110}ms">${w}</span>`).join(' ')}</small></p>`;requestAnimationFrame(()=>sub.firstChild&&sub.firstChild.classList.add('on'))};
  const hide=()=>{const p=sub.firstChild;if(p){p.classList.remove('on');p.classList.add('off')}};
@@ -3419,7 +3419,7 @@ async function rmTick(){if(!rmOn()||RM.busy)return;RM.busy=true;
   if(!d.ok){RM.err=(RM.err||0)+1;rmPill()}
   if(d.ok){RM.err=0;fresh_.forEach(x=>S.rsent.push(x[0]));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
    RM.mate=d.mem&&d.mem[rmMate()];{const on=!!(RM.mate&&Date.now()-RM.mate.at<20000);if(on&&!RM.wasOn){const w=ROLE[rmMate()].name+(rmMate()==='tt'?' tư':'');toast(RM.first?`${w} đang ở trong phòng`:`${w} đã vào phòng`);try{sfx.notif()}catch(e){}}RM.wasOn=on}if(S.role==='tt'&&RM.mate){let ch=false;if(RM.mate.ch1&&S.ch1!==RM.mate.ch1){S.ch1=RM.mate.ch1;ch=true}if(RM.mate.ch2&&S.ch2!==RM.mate.ch2){S.ch2=RM.mate.ch2;ch=true}if(ch)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-   const theirs=(d.ev||[]).filter(e=>e.role!==S.role);
+   const theirs=(d.ev||[]).filter(e=>e.role!==S.role);rmUnlock(theirs);if(RM.mate){const mp=+RM.mate.part||1;if(!RM.first&&RM.lastPart&&mp>RM.lastPart&&mp<=3)toast(`${rmWho()} đã sang Phần ${mp}`);RM.lastPart=mp}rmWaitSync();
    if(!RM.first&&theirs.length){const last=theirs[theirs.length-1];toast(`${ROLE[last.role].name}${last.role==='tt'?' tư':''} ${last.t}`);try{sfx.notif()}catch(e){}}
    RM.n=d.n||RM.n;RM.first=false;rmSugSync();
    if(d.ending&&!S.ending&&d.ending.by!==S.role&&!RM.endAsk)rmEndAsk(d.ending);
@@ -3428,6 +3428,20 @@ async function rmTick(){if(!rmOn()||RM.busy)return;RM.busy=true;
 function rmEndAsk(en){RM.endAsk=true;const who=ROLE[en.by].name+(en.by==='tt'?' tư':'');
  const go=()=>{if(S.ending)return;S.ending=en.e;S.solved[3]=true;if(en.ch1&&!S.ch1)S.ch1=en.ch1;if(en.ch2&&!S.ch2)S.ch2=en.ch2;if(en.bribe&&(!S.bribe||S.bribe==='open'))S.bribe=en.bribe;if(en.signedHN)S.signedHN=true;if(!S.secs&&S.t0)S.secs=Math.round((Date.now()-S.t0)/1000);S.endShared=1;save();closeModal();render();setTimeout(()=>endScene(showEnding),300)};
  const show=()=>{if(document.querySelector('#modal.on')){setTimeout(show,1500);return}openModal(`<h2>${esc(who)} đã ký biên bản</h2><p class="dsub">Vụ án đã khép lại phía đồng đội của bạn. Xem kết thúc chung của hai người, hoặc ở lại xem nốt hồ sơ rồi xem sau.</p><div class="nextrow"><button class="btn ghost" id="rmLater">Để sau</button><button class="btn primary" id="rmSee">Xem kết thúc chung →</button></div>`,'narrow');$('#rmSee').onclick=go;$('#rmLater').onclick=()=>{closeModal();RM.later=en;rmPill()}};show()}
+function goPart(n,force){if(!force&&rmWaitAsk(n))return;if(n===3&&S.solved[2]&&!S.ch2&&(solo()||S.role==='tl')){ch2Modal();return}S.view=n;save();sfx.click();render();window.scrollTo({top:0})}
+/* 2 người: đi cùng tiến độ. Đồng đội mở khoá thì mình cũng được mở; ai sang phần mới trước thì thấy màn chờ (vẫn vào trước được) */
+const rmWho=()=>ROLE[rmMate()].name+(rmMate()==='tt'?' tư':'');
+const rmMateOn=()=>!!(RM.mate&&Date.now()-RM.mate.at<20000);
+function rmWaitAsk(n){if(!rmOn()||n<=S.view||!rmMateOn()||S.ending)return false;const mp=+RM.mate.part||1;if(mp>=n||(RM.waitOk||{})[n])return false;
+ sfx.notif();openModal(`<div class="rmwait" data-n="${n}"><p class="kick" style="color:var(--neon)">Phần ${n} đã mở</p><h2>${esc(rmWho())} vẫn đang ở Phần ${mp}</h2><p class="dsub">${esc(RM.mate.step||'')}</p><p>Hai người cùng sang sẽ dễ ghép manh mối hơn. Bạn có thể chờ đồng đội, hoặc vào trước.</p><div class="nextrow"><button class="btn ghost" id="rwStay">Chờ đồng đội</button><button class="btn primary" id="rwGo">Vào trước →</button></div></div>`,'narrow');
+ $('#rwStay').onclick=closeModal;$('#rwGo').onclick=()=>{RM.waitOk=RM.waitOk||{};RM.waitOk[n]=1;closeModal();goPart(n,true)};return true}
+function rmWaitSync(){const w=document.querySelector('#dlg .rmwait');if(!w||!RM.mate)return;const n=+w.dataset.n;if((+RM.mate.part||1)<n)return;
+ w.innerHTML=`<p class="kick" style="color:var(--neon)">Phần ${n}</p><h2>${esc(rmWho())} đã sang Phần ${n}</h2><p class="dsub">${esc(RM.mate.step||'')}</p><div class="nextrow"><button class="btn primary" id="rwGo">Vào Phần ${n} →</button></div>`;sfx.notif();$('#rwGo').onclick=()=>{closeModal();goPart(n,true)}}
+function rmUnlock(evs){let got=0;evs.forEach(e=>{if(e.k==='s1'&&!S.solved[1]){S.solved[1]=true;S.act=Math.max(S.act,2);got=Math.max(got,2)}if(e.k==='s2'&&!S.solved[2]){S.solved[1]=true;S.solved[2]=true;S.act=Math.max(S.act,3);if(!S.clkEnd)S.clkEnd=CLK0+(S.clk||0);got=Math.max(got,3)}});
+ if(!got)return;S.byMate=S.byMate||{};S.byMate[got-1]=1;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render();
+ const msg=got===2?'đã giải mật mã Phần 1':'đã gỡ thiết bị lạ ở Phần 2';
+ const show=()=>{if(S.view>=got)return;if(document.querySelector('#modal.on')){setTimeout(show,1500);return}sfx.ok();openModal(`<div class="rmunl"><p class="kick" style="color:var(--neon)">Phần ${got} đã mở cho cả hai</p><h2>${esc(rmWho())} ${msg}</h2><p class="dsub">Bạn không cần giải lại. Sang Phần ${got} cùng đồng đội, hoặc ở lại xem nốt hồ sơ.</p><div class="nextrow"><button class="btn ghost" id="ruStay">Ở lại</button><button class="btn primary" id="ruGo">Sang Phần ${got} →</button></div></div>`,'narrow');$('#ruStay').onclick=closeModal;$('#ruGo').onclick=()=>{closeModal();goPart(got,true)}};
+ setTimeout(show,S.role==='tl'&&got===2&&!S.ch1?2600:300)}
 function rmStart(){if(!rmOn())return;rmPill();rmTick();clearInterval(RM.t);RM.t=setInterval(()=>{if(!document.hidden)rmTick()},3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rmTick()})}
 /* ---- bảng xếp hạng ---- */
 const LB_API='/api/lb',LB_GAME='sahq';
