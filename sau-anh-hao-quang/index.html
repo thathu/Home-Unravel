@@ -1212,7 +1212,7 @@ footer.gf a{color:inherit}
 .scoreb b{font-size:20px;color:var(--ink)}.scoreb small{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
 .scoreb.low b{color:#ff6b5e}.scoreb.hit{animation:schit .6s ease}
 @keyframes schit{0%{transform:scale(1)}30%{transform:scale(1.15);border-color:#ff5a4e;background:#ff5a4e22}100%{transform:scale(1)}}
-@media(max-width:700px){.scoreb{position:static;flex:none;flex-direction:column;justify-content:center;height:40px;padding:0 7px;margin:0 0 0 auto;gap:0;line-height:1;font-size:12px;pointer-events:none}.scoreb svg{width:12px;height:12px}.scoreb b{font-size:14px}.scoreb small{display:block;font-size:9px;letter-spacing:.08em}}
+@media(max-width:700px){.scoreb{position:static;flex:none;flex-direction:column;justify-content:center;height:40px;padding:0 7px;margin:0 0 0 auto;gap:0;line-height:1;font-size:12px;pointer-events:none}.scoreb svg{width:12px;height:12px}.scoreb b{font-size:14px}.scoreb small{display:block;font-size:10px;letter-spacing:.08em}}
 .dedq.mate{opacity:.75}.dedq small.dm{color:var(--mute)!important}
 .escore{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:18px 0;padding:14px 16px;border:1px solid var(--line);background:#0b1315}
 .escore small{display:block;font:700 11px "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--lamp)}
@@ -1463,7 +1463,7 @@ body.as-on{overflow:hidden}
 
 #actsc.film{position:fixed;inset:0;z-index:95;background:#000;overflow:hidden;opacity:0;transition:opacity .6s}
 #actsc.film.in{opacity:1}#actsc.film.out{opacity:0;transition:opacity .6s}
-#actsc.film .asbg{position:absolute;inset:0;opacity:1}
+#actsc.film .asbg{position:absolute;inset:0;opacity:0;transition:opacity .7s ease-out}#actsc.film.vplay .asbg{opacity:1}
 #actsc.film .asbg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter 1.6s,transform 8s ease-out,object-position .9s ease-in-out}
 #actsc.film .asbg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#0000 40%,#0009 100%);opacity:1;transition:background 1.4s}
 #actsc.film.ttl .asbg video{filter:brightness(.6) saturate(.9);transform:scale(1.04)}#actsc.film .asbg::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 45% at 50% 50%,#000a,#0000 100%);opacity:0;transition:opacity 1.2s}#actsc.film.ttl .asbg::before{opacity:1}
@@ -1496,7 +1496,7 @@ body.as-on{overflow:hidden}
 #actsc.film .fk,#actsc.film .fh,#actsc.film .fl,#actsc.film .fq{text-shadow:0 0 2px #000,0 0 3px #000,0 1px 4px #000d,0 2px 18px #000b}#actsc.film .fl{margin-top:16px;color:#e8e1d4}
 @media(max-width:640px){#actsc.film .fl span{display:block}#actsc.film .fl span+span::before{content:none}}
 @media(prefers-reduced-motion:reduce){#actsc.film *{transition:none!important}}
-.a3tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 22px;border:1px solid var(--line);background:#0b1315}
+.a3tabs{display:grid;grid-template-columns:1fr 1fr auto auto;gap:0;margin:0 0 22px;border:1px solid var(--line);background:#0b1315}
 .a3tabs button{display:flex;align-items:center;gap:12px;padding:12px 16px;border:0;background:none;color:var(--mute);cursor:pointer;text-align:left;border-bottom:3px solid transparent;font:inherit}
 .a3tabs button+button{border-left:1px solid var(--line)}
 .a3tabs button b{font:800 26px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
@@ -1896,7 +1896,9 @@ html body .torn.knote .tp::after{height:7px!important;background:linear-gradient
 html body .itemv .ivi .torn.knote.flip .tp,html body .itemv .ivi .torn.knote .tp{transform:none!important}
 #lk2 .pin{display:flex;flex-wrap:nowrap;width:100%}#lk2 .pin input{flex:1 1 0;width:auto;min-width:0}#lk2 .pin select{flex:1.3 1 0;min-width:0}#lk2 .pin .btn{flex:none}
 @media(max-width:699px){#lk2 .pin{flex-wrap:wrap}#lk2 .pin input,#lk2 .pin select,#lk2 .pin .btn{flex:1 1 100%;width:100%}}
-.a3tabs button.lk{opacity:.45;cursor:not-allowed}.a3tabs button.lk span::after{content:" · khóa";font-size:.85em}
+.a3tabs button.lk{opacity:.45;cursor:not-allowed}
+.a3tabs :is(.a3hl,.a3ctx){flex-direction:row!important;align-items:center!important;justify-content:center;gap:7px!important;padding:0 18px!important;border-left:1px solid var(--line);border-bottom:3px solid transparent;color:var(--mute);font:700 14px "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase}.a3tabs :is(.a3hl,.a3ctx):hover{color:var(--ink)}.a3tabs .a3hl.hlon{color:#ffe066}.a3tabs :is(.a3hl,.a3ctx) svg{width:18px;height:18px;flex:none}.a3tabs .a3hl span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.a3tabs .a3hl em{font-style:normal;min-width:18px;height:18px;padding:0 5px;display:grid;place-items:center;background:#ffe066;color:#14101a;font-size:12px}
+@media(max-width:640px){.a3tabs :is(.a3hl,.a3ctx){padding:0 11px!important}.a3tabs :is(.a3hl,.a3ctx) span{display:none}}.a3tabs .a3ctx~.a3hl{margin-left:0!important}.a3tabs .a3ctx span{font-size:14px!important}.a3tabs button.lk span::after{content:" · khóa";font-size:.85em}
 .room.locked .rnote{margin:12px 0 0;font-size:13.5px;color:var(--mute)}
 .brdoc .bdt{display:block;text-align:center;letter-spacing:.12em;margin-bottom:8px}.brdoc p{margin:0 0 6px}.brdoc ol{margin:0 0 10px;padding-left:20px}.brdoc li{margin:3px 0}
 .brdoc .bdsg{display:flex;justify-content:space-between;gap:16px;margin-top:8px;font-size:12.5px;text-align:center}.brdoc .bdsg span{flex:1}.brdoc .bdsg i{display:block;font-style:normal;opacity:.75}.brdoc .bdsg u{display:block;height:26px;margin-top:6px;border-bottom:1px dashed currentColor;text-decoration:none}.brdoc .bdsg u.sg{font:28px/26px "Herr Von Muellerhoff",cursive;color:#1f2f73}
@@ -1964,10 +1966,10 @@ html body .dlg .x,html body .dlg.docv .x{background:#3a3440;border:1px solid #ff
 .fbrec button:hover{border-color:var(--lamp)}.fbrec button.on{background:var(--lamp);border-color:var(--lamp);color:#14101a}
 .fbrec>span{text-wrap:balance}
 #matePill{display:flex;align-items:center;gap:8px;max-width:300px;min-height:40px;padding:6px 12px;border:1px solid var(--line);background:#0b1315;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden}
-#matePill span{overflow:hidden;text-overflow:ellipsis}#matePill i,#mMate i{flex:none;width:8px;height:8px;background:#5b6468;display:inline-block}
+#matePill span{overflow:hidden;text-overflow:ellipsis;min-width:0}#matePill b{font-weight:600}#matePill small{font-size:inherit}#matePill small::before{content:" · "}#matePill.err i,#mMate.err i{background:#e5484d}#matePill.err{color:#ffb4b4}#matePill i,#mMate i{flex:none;width:8px;height:8px;background:#5b6468;display:inline-block}
 #matePill.on{color:var(--ink)}#matePill.on i,#mMate.on i{background:#6fcf97;box-shadow:0 0 8px #6fcf97}
 #mMate{padding:12px 16px;border-bottom:1px solid var(--line)}#mMate small{display:block;color:var(--mute);font-size:12px;margin-bottom:4px}#mMate span{display:flex;align-items:center;gap:8px;font-size:14px}
-@media(max-width:699px){#matePill{display:none!important}}
+@media(max-width:699px){#matePill:not([hidden]){display:flex!important;flex:0 1 auto;min-width:0;max-width:none;min-height:36px;height:36px;padding:3px 8px;gap:7px;font-size:12px;line-height:1.2;order:0}#matePill span{display:flex;flex-direction:column;overflow:hidden}#matePill b,#matePill small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#matePill small{font-size:11px;color:var(--mute)}#matePill small::before{content:none}#matePill .rmlater{display:none}body.game-on .top .brand{min-width:0;flex:0 1 auto;overflow:hidden}body.game-on .top .brand{white-space:nowrap;text-overflow:ellipsis}body:has(#matePill:not([hidden])) .top .sp{display:none}body:has(#matePill:not([hidden])) .top #matePill{margin-left:auto}}
 .rmlater{margin-left:8px;flex:none;background:var(--lamp);color:#14101a;border:0;padding:3px 8px;font:700 12px "Barlow Condensed",sans-serif;letter-spacing:.06em;cursor:pointer}#mMate .rmlater{margin:8px 0 0}
 .sugctx{margin:10px 0 12px;padding:12px 14px;border-left:3px solid var(--lamp);background:#ffffff08}.sugctx b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--lamp);margin-bottom:6px}.sugctx p{margin:4px 0;font-size:14.5px}
 .sugopts{display:flex;flex-direction:column;gap:8px;margin-top:10px}.sugopts button{display:flex;align-items:center;gap:12px;justify-content:space-between;text-align:left;padding:10px 12px;background:#05090a;border:1px solid var(--line);color:var(--ink);font:500 14.5px inherit;cursor:pointer;border-radius:0}
@@ -2034,6 +2036,21 @@ html body .top #roleCtl .roles button.on{background:var(--panel2);color:var(--in
 .eblist.mid li{border-left-color:#9fb4d9}.eblist.mid li b,#endsc .eblist.mid li b,#endsc .eblist.mid li b span{color:#9fb4d9}
 #dlg .docp:not(.x2del){cursor:zoom-in}#dlg .zbox.zoomed .docp{cursor:inherit}.pdfv .pdfc>.docp{margin:0!important;box-shadow:0 10px 40px #000c;cursor:zoom-in;max-height:none!important;overflow:visible!important}.pdfv.zoomed .pdfc>.docp{cursor:zoom-out}
 #dlg .docp:has(.vmemo,button){cursor:auto}
+.ctxtabs{display:flex;margin:4px 34px 16px 0;border-bottom:1px solid var(--line)}
+.ctxtabs button{margin-bottom:-1px;padding:9px 16px;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);cursor:pointer;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.ctxtabs button.on{color:var(--ink);border-bottom-color:var(--neon)}
+.ctxtabs button:hover{color:var(--ink)}
+.a3tabs .a3ctx~.a3hl{margin-left:6px}
+
+/* mobile: rà soát cỡ chữ và ảnh */
+@media(max-width:640px){
+ .sthd{text-align:left;margin-bottom:20px}.sthd h2{font-size:24px;line-height:1.08}.sthd p{font-size:15px;line-height:1.55;text-wrap:pretty}
+ .a3tabs button[data-a3t="taxi"]{padding-right:48px!important}.a3tabs button span{font-size:12.5px!important;line-height:1.25}
+ #view .sgrid.a3grid{flex-wrap:wrap;gap:24px 14px;justify-content:space-between}#view .sgrid.a3grid .pc.part{width:calc(50% - 7px)}#view .sgrid.a3grid .pc.part .pv{height:205px}#view .sgrid.a3grid .pc.part .pvi{transform:scale(.31)}
+ #dlg .lvadm b{font-size:11px}#dlg .lvadm span,#dlg .lvadm em{font-size:11.5px}#dlg .lvcm p b{font-size:11px}#dlg .host small{font-size:11px}
+ #dlg .tkc,#dlg .tkd,#dlg .tkl{font-size:10.5px}#dlg .tkhl small{font-size:11px}
+ #dlg td small,#dlg .vtag{font-size:11.5px}
+}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2167,7 +2184,7 @@ const ACTS={
  'Trợ lý có quyền quản trị kênh, nhưng hệ thống đòi xác nhận mới gỡ được thiết bị lạ. Thám tử đã có mặt ở căn hộ.'],
  sc:['06:02, một thiết bị lạ đăng nhập kênh của Đan và phát live ngay trong căn hộ của cô. Trên sóng, "Đan" tuyên bố tạm dừng hợp tác với Aurel.','Aurel họp khẩn lúc 9 giờ. Nếu đó không phải ý của Đan, phải gỡ live và đưa bằng chứng trước giờ đó.'],
  q:'Ai đang phát live bằng kênh của Đan? Gỡ nó và gửi bằng chứng cho Anna trước 9 giờ.'},
-3:{name:'Hạ Màn',img:'a3.jpg',vid:'taxi.mp4?v=5',music:'man3_sound.mp3',titleAt:15200,poster:'taxi_pov.jpg',lbl:'Taxi · đường Lê Thánh Tôn, Q.1',when:'14:40 · Chủ nhật 22/11',
+3:{name:'Hạ Màn',img:'a3.jpg',vid:'taxi.mp4?v=5',music:'man3_sound.mp3',titleAt:15200,poster:'taxi_f0.jpg',lbl:'Taxi · đường Lê Thánh Tôn, Q.1',when:'14:40 · Chủ nhật 22/11',
  brief:['15:00, Hoàng Nam triệu tập "họp khủng hoảng" ở Starline. Anh ta muốn trợ lý ký xác nhận Linh Đan "tự ý bỏ hợp đồng" để Starline tiếp quản kênh trước sáng thứ Hai. Minh Anh cũng có mặt.',
  'Còn 20 phút. Trong túi bạn: chiếc máy tính bảng STL-0347 thu từ căn hộ, vẫn đăng nhập hộp thư Starline, và tờ giấy note Đan để lại với hai dòng số chưa ai giải.'],
  film:[[500,3900,'14:40 · Chủ nhật 22/11','Đường Lê Thánh Tôn, Q.1'],[4400,7100,'Bạn đang trên taxi đến trụ sở Starline.'],[7600,11600,'Trong túi là vật chứng: chiếc máy tính bảng STL-0347 và tờ giấy note Đan để lại.'],[12100,14800,'Điều gì sẽ xảy ra ở cuộc họp khẩn lúc 15:00?']],
@@ -2262,7 +2279,7 @@ add({id:'d1',act:1,role:'tt',code:'D1',title:'Camera Sky Lounge',sub:'Ảnh sự
   <tr><td>15</td><td><img src="img/vy_t.jpg" alt="" class="far"></td><td class="vt">23:20:05</td><td>CAM 01<br><small>Sảnh chính</small></td><td class="camtxt"><b>23:20</b>Anna Nguyễn lên xe công ty, có tài xế đón, đi một mình.<i class="vtag">Ra</i></td></tr>
   <tr><td>18</td><td><img src="img/hoangnam_t.jpg" alt=""></td><td class="vt">23:38:47</td><td>CAM 09<br><small>Cửa VIP 3</small></td><td class="camtxt"><b>23:38</b>Hoàng Nam vào phòng VIP 3, gọi phục vụ. Ra lúc 23:52.<i class="vtag">Vào</i><i class="vtag">Ra 23:52</i></td></tr>
   <tr><td>19</td><td><img src="img/bartender_t.jpg" alt=""></td><td class="vt">23:40:02</td><td>CAM 09<br><small>Cửa VIP 3</small></td><td class="camtxt"><b>23:40</b>Bartender phòng VIP 3 mang máy POS và xô đá vào phòng. Ra lúc 23:41.<i class="vtag">Vào</i><i class="vtag">Ra 23:41</i></td></tr>
-  <tr><td>23</td><td><img src="img/cam_cap_t.jpg" alt=""></td><td class="vt">00:05:13</td><td>CAM 09<br><small>Cửa VIP 3</small></td><td class="camtxt"><b>00:05</b>Một người đội mũ lưỡi trai đen, đeo chéo túi máy ảnh, vào phòng VIP 3. Lúc 00:31 người đó ra, tay cầm một chiếc điện thoại ốp hồng. Camera quay từ trên xuống, không thấy mặt. Đỉnh mũ chỉ tới vạch 1m60 trên khung cửa.<i class="vtag">Vào</i><i class="vtag">Ra 00:31</i></td></tr>
+  <tr><td>23</td><td><img src="img/cam_cap_t.jpg" alt=""></td><td class="vt">00:05:13</td><td>CAM 09<br><small>Cửa VIP 3</small></td><td class="camtxt"><b>00:05</b>Một người đội mũ lưỡi trai đen, đeo chéo túi máy ảnh, vào phòng VIP 3. Lúc 00:31 người đó ra, tay cầm một chiếc điện thoại ốp hồng. Camera quay từ trên xuống, không thấy mặt. Áng chừng chiều cao khoảng 1m60.<i class="vtag">Vào</i><i class="vtag">Ra 00:31</i></td></tr>
   </table><div class="vmft">5 / 27 sự kiện · trang 1</div></div>
  </div>`});
 add({id:'d2',act:1,role:'tt',code:'D2',title:'Dấu vết đường đi',sub:'Chuyến xe từ hầm B2 và tiệm photocopy 24h',img:'photocopy',render:()=>`
@@ -2499,7 +2516,16 @@ const H=location.hash.replace('#','');
 let AC=null,muted=false,musicOff=false,bgmVol=.8,sfxVol=.8;try{muted=localStorage.getItem('sahq-mute')==='1';musicOff=localStorage.getItem('sahq-bgm')==='0';const v1=localStorage.getItem('sahq-vbgm'),v2=localStorage.getItem('sahq-vsfx');if(v1!=null)bgmVol=+v1;if(v2!=null)sfxVol=+v2}catch(e){}
 function sfxOut(a){if(!a._sfx){a._sfx=a.createGain();a._sfx.connect(a.destination)}a._sfx.gain.value=sfxVol;return a._sfx}
 function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
-function tone(f,d,type='sine',v=.15,f2){if(muted)return;const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+d);g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(sfxOut(a));o.start();o.stop(a.currentTime+d+.02)}
+/* điện thoại: mở khoá âm thanh ở mỗi lần chạm, và trên iPhone cho hiệu ứng kêu cả khi gạt chế độ im lặng */
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);let _silA=null;
+function silentWav(){const n=800,b=new ArrayBuffer(44+n),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return 'data:audio/wav;base64,'+btoa(s)}
+function audUnlock(){if(muted)return;const a=ac();if(!a)return;try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+ if(a.state!=='running'){try{const r=a.resume();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
+ if(!a._ul){a._ul=1;try{const bf=a.createBuffer(1,1,22050),sr=a.createBufferSource();sr.buffer=bf;sr.connect(a.destination);sr.start(0)}catch(e){}}
+ if(IOS&&!navigator.audioSession&&!_silA){try{_silA=new Audio(silentWav());_silA.loop=true;_silA.setAttribute('playsinline','');_silA.volume=.01;const r=_silA.play();if(r&&r.catch)r.catch(()=>{_silA=null})}catch(e){_silA=null}}}
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,audUnlock,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running'&&AC._ul){try{AC.resume().catch(()=>{})}catch(e){}}});
+function tone(f,d,type='sine',v=.15,f2){if(muted)return;const a=ac();if(!a)return;if(a.state!=='running'){try{a.resume().catch(()=>{})}catch(e){}}const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+d);g.gain.setValueAtTime(v,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(g).connect(sfxOut(a));o.start();o.stop(a.currentTime+d+.02)}
 function ringback(){if(muted)return 900;const a=ac();if(!a)return 900;if(a.state==='suspended')a.resume();const t0=a.currentTime+.15;[0,2].forEach(dt=>{const t=t0+dt,o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain();o.frequency.value=425;o2.frequency.value=440;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.09,t+.03);g.gain.setValueAtTime(.09,t+1.05);g.gain.linearRampToValueAtTime(.0001,t+1.1);o.connect(g);o2.connect(g);g.connect(sfxOut(a));o.start(t);o2.start(t);o.stop(t+1.15);o2.stop(t+1.15)});return 3600}
 const sfx={click:()=>tone(900,.05,'square',.04),open:()=>tone(520,.12,'sine',.08,760),bad:()=>{tone(180,.2,'sawtooth',.14);setTimeout(()=>tone(130,.28,'sawtooth',.14),140)},ok:()=>{tone(660,.14,'sine',.22);setTimeout(()=>tone(880,.16,'sine',.22),120);setTimeout(()=>tone(1320,.35,'sine',.2),250);setTimeout(()=>tone(1760,.4,'triangle',.08),250)},stamp:()=>tone(130,.3,'sine',.5,40),notif:()=>{tone(1200,.08,'sine',.1);setTimeout(()=>tone(1600,.1,'sine',.1),90)}};
 const SPK_ON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',SPK_OFF='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
@@ -2796,10 +2822,10 @@ function render(){if(S.ch1==='give')S.ch1='leak';if(S.solved&&S.solved[1]&&!S.ch
  $$('#view [data-role]').forEach(b=>b.onclick=()=>{S.role=b.dataset.role;save();sfx.click();render();window.scrollTo({top:0,behavior:'smooth'})});
  $$('[data-go]').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(b.dataset.go==='3'&&S.solved[2]&&!S.ch2&&(solo()||S.role==='tl')){ch2Modal();return}S.view=+b.dataset.go;save();sfx.click();render();window.scrollTo({top:0})});
  $$('[data-clue]:not(.pc)').forEach(b=>b.onclick=()=>openClue(b.dataset.clue));
- bindBoard();bindStage();bindLock();bindAct3();paintScore();
+ bindBoard();bindStage();bindLock();bindAct3();$$('#view .a3tabs [data-hlt]').forEach(b=>b.onclick=e=>{e.stopPropagation();sfx.click();openHL2()});paintScore();
  $$('[data-cast]').forEach(b=>b.onclick=()=>{const B=BIO[b.dataset.cast];openModal(`<div class="evx"><img src="img/${b.dataset.cast}.jpg" alt=""><div><h2>${B[0]}</h2><p class="dsub">${B[1]}</p><p>${B[2]}</p></div></div>`)});
- if(n>1&&(!S.intro[n]||(window.__lastAct!=null&&window.__lastAct!==n))){S.intro[n]=1;save();actScene(n)}window.__lastAct=n;try{tourAuto()}catch(e){}
- $$('[data-brief]').forEach(b=>b.onclick=()=>actIntro(+b.dataset.brief));$$('[data-castm]').forEach(b=>b.onclick=openCast);
+ if(n>1&&(!S.intro[n]||(window.__lastAct!=null&&window.__lastAct!==n))){S.intro[n]=1;save();actScene(n)}window.__lastAct=n;try{preFilm(n+1)}catch(e){}try{tourAuto()}catch(e){}
+ $$('[data-brief]').forEach(b=>b.onclick=()=>actIntro(+b.dataset.brief));$$('[data-castm]').forEach(b=>b.onclick=openCast);$$('[data-ctx]').forEach(b=>b.onclick=e=>{e.stopPropagation();sfx.click();openCtx(+b.dataset.ctx)});
  $$('details[data-acc]').forEach(d=>d.ontoggle=()=>{ACC[d.dataset.acc]=d.open?1:0});
  $$('#view [data-ded]').forEach(b=>b.onclick=()=>openDed(b.dataset.ded));
 }
@@ -2817,16 +2843,18 @@ function actScene(n){if(ACTS[n].vid)return filmScene(n);const A=ACTS[n];let ov=d
  const close=()=>{ov.classList.add('out');document.body.classList.remove('as-on');if(mu){const m=mu;let v=m.volume;const f=setInterval(()=>{v=Math.max(0,v-.08);m.volume=v;if(v<=0){clearInterval(f);m.pause()}},50);try{bgmDuck(1)}catch(e){}}if(vd){try{vd.pause()}catch(e){}try{bgmDuck(1)}catch(e){}}setTimeout(()=>ov.remove(),450)};
  ov.addEventListener('click',e=>{if(e.target.closest('#aiGo')||e.target.closest('.asskip')){finish();close();return}if(!done)finish()});
  const kd=e=>{if(!document.body.contains(ov)){removeEventListener('keydown',kd);return}if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();if(!done&&e.key==='Enter')finish();else{finish();close()}}};addEventListener('keydown',kd)}
+function preFilm(n){const A=ACTS[n];if(!A||!A.vid)return;const P=window._pf=window._pf||{};if(P[n])return;const v=document.createElement('video');v.src='img/'+A.vid;v.preload='auto';v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');if(A.poster)v.poster='img/'+A.poster;try{v.load()}catch(e){}P[n]=v}
 function filmScene(n){const A=ACTS[n];let ov=document.getElementById('actsc');if(ov)ov.remove();ov=document.createElement('div');ov.id='actsc';ov.className='film';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Phần '+n+' · '+A.name);
  const subs=A.film||A.sc||A.brief;
  ov.innerHTML=`<div class="asbg"><video src="img/${A.vid}" poster="img/${A.poster||A.img}" playsinline preload="auto"></video></div><i class="fbar t"></i><i class="fbar b"></i>
  <div class="fsub" aria-live="polite"></div>
  <div class="ftitle"><small class="fk">Phần ${n}</small><h2 class="fh">${A.name}</h2><div class="fgo"><button class="btn primary" id="aiGo">Vào điều tra →</button></div></div>
  <button class="asskip" type="button">Bỏ qua</button>`;
+ {const P=window._pf,pv=P&&P[n],old=ov.querySelector('.asbg video');if(pv&&old){pv.poster=old.poster;pv.preload='auto';old.replaceWith(pv);delete P[n]}}
  document.body.appendChild(ov);document.body.classList.add('as-on');
  const vd=ov.querySelector('video'),sub=ov.querySelector('.fsub'),T=[];let done=false;const at=(ms,f)=>T.push(setTimeout(f,ms));
  if(A.eyePos&&innerWidth<innerHeight){vd.style.objectPosition=A.eyePos;const tu=()=>{if(vd.currentTime>=3.3){vd.style.objectPosition='50% 50%';vd.removeEventListener('timeupdate',tu)}};vd.addEventListener('timeupdate',tu)}
- vd.muted=true;try{bgmDuck(0)}catch(e){}const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{});
+ vd.muted=true;try{bgmDuck(0)}catch(e){}const vin=()=>ov.classList.add('vplay');vd.addEventListener('playing',vin,{once:true});setTimeout(vin,1500);const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{});
   const show=t=>{sub.innerHTML=`<p>${t.split(' ').map((w,i)=>`<span style="--d:${i*90}ms">${w}</span>`).join(' ')}</p>`;requestAnimationFrame(()=>sub.firstChild&&sub.firstChild.classList.add('on'))};
  const showLoc=(a,b)=>{sub.innerHTML=`<p class="loc"><b>${a.split(' ').map((w,i)=>`<span style="--d:${i*110}ms">${w}</span>`).join(' ')}</b><small>${b.split(' ').map((w,i)=>`<span style="--d:${600+i*110}ms">${w}</span>`).join(' ')}</small></p>`;requestAnimationFrame(()=>sub.firstChild&&sub.firstChild.classList.add('on'))};
  const hide=()=>{const p=sub.firstChild;if(p){p.classList.remove('on');p.classList.add('off')}};
@@ -3068,6 +3096,10 @@ let ACC={task:1,lock:1,hl:0,recap:0,lctx:0,lppl:0,ldoc:1,ded:1,tline:0};
 function acc(k,t,body,extra=''){return `<details class="acc" data-acc="${k}" ${ACC[k]?'open':''}><summary><span>${t}</span>${extra}<i></i></summary><div class="accb">${body}</div></details>`}
 function actbar(n){const A=ACTS[n],R=ROLE[S.role];return `<div class="actbar"><img src="img/${A.img}" alt=""><div class="abt"><small>Phần ${n} · ${A.when}</small><h2>${A.name}</h2></div><div class="abtn"><button data-brief="${n}">${IC.doc}Bối cảnh</button><button data-castm>${IC_PPL}Nhân vật</button></div></div>`}
 const IC_PPL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.2 5 2.6 5 5.8"/></svg>';
+function openCtx(n,t){const A=ACTS[n];t=t||'bc';
+ openModal(`<p class="kick" style="color:var(--neon)">Phần ${n} · ${A.when}</p><h2>${A.name}</h2><div class="ctxtabs" role="tablist"><button type="button" role="tab" data-ctxt="bc">Bối cảnh</button><button type="button" role="tab" data-ctxt="nv">Nhân vật</button></div><div data-ctxp="bc"><p style="font-size:17px"><b>${A.q}</b></p>${A.brief.map(p=>`<p>${p}</p>`).join('')}</div><div data-ctxp="nv"><div class="castl castg">${CAST.map(c=>{const B=BIO[c[0]];return `<div class="cpro"><img src="img/${c[0]}_t.jpg" alt="" data-zoom="img/${c[0]}.jpg" style="cursor:zoom-in"><div><b>${B[0]}</b><small>${B[1]}</small><p>${B[2]}</p></div></div>`}).join('')}</div></div>`,'castm');
+ const sw=k=>{$$('#dlg [data-ctxt]').forEach(b=>{const on=b.dataset.ctxt===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$$('#dlg [data-ctxp]').forEach(p=>p.hidden=p.dataset.ctxp!==k)};
+ $$('#dlg [data-ctxt]').forEach(b=>b.onclick=()=>{sfx.click();sw(b.dataset.ctxt)});sw(t)}
 function openCast(){openModal(`<h2>Người liên quan</h2><div class="castl castg">${CAST.map(c=>{const B=BIO[c[0]];return `<div class="cpro"><img src="img/${c[0]}_t.jpg" alt="" data-zoom="img/${c[0]}.jpg" style="cursor:zoom-in"><div><b>${B[0]}</b><small>${B[1]}</small><p>${B[2]}</p></div></div>`}).join('')}</div>`,'castm')}
 function hlPanel(ids){const hls=ids.flatMap(id=>(S.hl[id]||[]).map((t,j)=>({id,t,j})));
  return hls.length?hls.map(h=>`<div class="hli"><button data-hlo="${h.id}"><span class="id">${plabel(h.id)}</span><mark>${esc(h.t)}</mark></button><button class="hlx" data-hlx="${h.id}:${h.j}" aria-label="Xóa">×</button></div>`).join(''):`<p class="muted" style="margin:0;font-size:13.5px">Chưa có đoạn nào được tô.</p>`}
@@ -3135,7 +3167,7 @@ function act2(){S.st2=S.st2||{};const st=steps2(),r=S.role;HLON=!S.hl2off;
  {const ms=$('#mSteps');if(ms)ms.innerHTML=`<small>Phần 2 · Các bước</small>${st.map((x,j)=>`<button data-stp="${j}" class="${j===cur?'on':''} ${sdone(x)?'ok':''}"><i>${sdone(x)&&j!==cur?'✓':j+1}</i>${x.t}</button>`).join('')}`}
  const bar=`<div class="stgbar"><div class="stgact">${clkHTML()}</div><div class="stgrole" data-stgrole></div>
   <ol class="steps">${st.map((x,j)=>`<li><button data-stp="${j}" class="${j===cur?'on':''} ${sdone(x)?'ok':''}"><i>${sdone(x)&&j!==cur?'✓':j+1}</i><span>${x.t}</span></button></li>`).join('')}</ol>
-  <div class="stgtools"><button data-go="1" title="Quay lại Phần 1">←<span>Phần 1</span></button><button data-brief="2" title="Bối cảnh">${IC.doc}<span>Bối cảnh</span></button><button data-castm title="Nhân vật">${IC_PPL}<span>Nhân vật</span></button><button data-hlt class="${HLON?'on':''}" title="Xem những chỗ đã bôi">${IC_HL}<span>Bút dạ${nhl?' · '+nhl:''}</span></button></div></div>`;
+  <div class="stgtools"><button data-go="1" title="Quay lại Phần 1">←<span>Phần 1</span></button><button data-ctx="2" title="Bối cảnh & nhân vật">${IC.doc}<span>Bối cảnh & nhân vật</span></button><button data-hlt class="${HLON?'on':''}" title="Xem những chỗ đã bôi">${IC_HL}<span>Bút dạ${nhl?' · '+nhl:''}</span></button></div></div>`;
  const nav=(extra='')=>`<div class="stgnav">${cur>0?`<button class="btn ghost" data-stp="${cur-1}">← ${st[cur-1].t}</button>`:`<button class="btn ghost" data-go="1">← Xem lại Phần 1</button>`}${extra}${cur<st.length-1?`<button class="btn primary" data-stp="${cur+1}">${st[cur+1].t} →</button>`:''}</div>`;
  const grid=ids=>`<div class="sgrid">${ids.map((id,i)=>partNote(id,i)).join('')}</div>`;
  let body='';
@@ -3253,7 +3285,8 @@ function ch1Modal(){sfx.notif();
 function ch2Try(){if(S.ch2||S.view!==3||S.ending||!S.solved[2]||!(solo()||S.role==='tl'))return;if(document.getElementById('actsc')||document.querySelector('#modal.on')||!document.body.classList.contains('game-on')){setTimeout(ch2Try,700);return}ch2Modal()}
 function act3(){let h='';if(!meetOK()&&S.a3t==='meet')S.a3t='taxi';if(!S.ch2&&!S.ending)setTimeout(ch2Try,500);if(S.bribe==='open'&&!S.ending)setTimeout(bribeTry,600);
  const rooms=solo()?['ma','hn']:[S.role==='tl'?'ma':'hn'];const tab=S.a3t||'taxi';
- h+=`<div class="a3tabs" role="tablist"><button role="tab" data-a3t="taxi" class="${tab==='taxi'?'on':''}" aria-selected="${tab==='taxi'}"><b>14:40</b><span>Trên taxi tới Starline</span><i class="a3play" data-replay role="button" aria-label="Xem lại đoạn taxi" title="Xem lại đoạn taxi"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i></button><button role="tab" data-a3t="meet" class="${tab==='meet'?'on':''} ${meetOK()?'':'lk'}" ${meetOK()?'':'aria-disabled="true" title="Giải mật thư của Đan trước"'} aria-selected="${tab==='meet'}"><b>15:00</b><span>Phòng họp Starline</span></button></div>`;
+ HLON=!S.hl2off;window.HL2IDS=Object.keys(S.hl||{}).filter(k=>(S.hl[k]||[]).length);const nhl=HL2IDS.reduce((a,id)=>a+S.hl[id].length,0);
+ h+=`<div class="a3tabs" role="tablist"><button role="tab" data-a3t="taxi" class="${tab==='taxi'?'on':''}" aria-selected="${tab==='taxi'}"><b>14:40</b><span>Trên taxi tới Starline</span><i class="a3play" data-replay role="button" aria-label="Xem lại đoạn taxi" title="Xem lại đoạn taxi"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i></button><button role="tab" data-a3t="meet" class="${tab==='meet'?'on':''} ${meetOK()?'':'lk'}" ${meetOK()?'':'aria-disabled="true" title="Giải mật thư của Đan trước"'} aria-selected="${tab==='meet'}"><b>15:00</b><span>Phòng họp Starline</span></button><button type="button" class="a3hl a3ctx" data-ctx="3" title="Bối cảnh & nhân vật" aria-label="Bối cảnh & nhân vật">${IC.doc.replace('<svg ','<svg width="16" height="16" ')}<span>Bối cảnh</span></button><button type="button" class="a3hl ${HLON?'hlon':''}" data-hlt title="Bút dạ: xem chỗ đã bôi, bật/tắt" aria-label="Bút dạ${nhl?', '+nhl+' chỗ đã bôi':''}">${IC_HL}<span>Bút dạ</span>${nhl?`<em>${nhl}</em>`:''}</button></div>`;
  if(tab==='taxi'){
  h+=`<div class="a3beat"><div class="a3lead"><p>Còn 20 phút trước cuộc họp. Đan đang ở đâu, và đã dặn bạn điều gì?</p></div>
  <p class="secttl">Máy tính bảng STL-0347</p><p class="muted" style="margin:-6px 0 16px">Thu từ căn hộ của Đan. Máy vẫn đăng nhập sẵn Drive và hộp thư công ty Starline.</p><div class="sgrid a3grid">${PARTS.x2.map((_,j)=>partNote('x2-'+(j+1),j)).join('')}</div>
@@ -3371,10 +3404,10 @@ function rmSugAsk(k){if(document.querySelector('#dlg .brb,#dlg .sugm')||document
  const ctx=k==='c1'?`<div class="sugctx"><b>Anh Nam nhắn Trợ lý, 07:05</b><p>"Đan đâu em? Anh gọi không được."</p><p>"Có gì báo anh trước tiên. Đừng để báo chí hay bên Aurel biết, em hiểu hợp đồng mà."</p><p>"À, máy chính của Đan đang ở chỗ Khoa. Sáng em qua lấy rồi mang lên anh giữ cho an toàn."</p></div>`:k==='c3'?`<div class="sugctx"><b>Phòng họp Starline · 15:40</b><p>Hoàng Nam đẩy phong bì dày và tờ giấy đánh máy sẵn về phía Trợ lý. Minh Anh ngồi cạnh: "Ký đi."</p></div>`:`<div class="sugctx"><p>Trợ lý đang cân nhắc có nhắn cho Minh Anh không. Nhắn lúc này có thể giúp cô ấy quay đầu, nhưng cũng có thể đến tai Hoàng Nam trước buổi họp chiều mai.</p></div>`;
  openModal(`<div class="sugm" data-k="${k}"><h2>${k==='c1'?'Trợ lý đang cân nhắc trả lời anh Nam':k==='c2'?'Nhắn cho Minh Anh?':'Hoàng Nam đang đưa phong bì cho Trợ lý'}</h2>${ctx}<p class="dsub">Trợ lý là người chọn cuối cùng. Bàn với nhau, rồi gợi ý phương án bạn thấy đúng.</p><div class="sugopts">${Object.entries(O).map(([v,t])=>`<button type="button" class="${RM.sug[k]===v?'on':''}" data-sug="${v}"><span>${esc(t)}</span><em>${RM.sug[k]===v?'✓ Đã gợi ý':'Gợi ý'}</em></button>`).join('')}</div><p class="chwarn">Lựa chọn này sẽ ảnh hưởng tới kết thúc của cả hai</p></div>`,'narrow');
  $$('#dlg [data-sug]').forEach(b=>b.onclick=()=>{RM.sug[k]=b.dataset.sug;sfx.click();$$('#dlg [data-sug]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.querySelector('em').textContent=on?'✓ Đã gợi ý':'Gợi ý'});rmKick()})}
-function rmPill(){const m=RM.mate,on=m&&Date.now()-m.at<20000,txt=m?`${ROLE[rmMate()].name}${rmMate()==='tt'?' tư':''} · ${m.step||'đang vào'}`:`Chờ ${ROLE[rmMate()].name}${rmMate()==='tt'?' tư':''} vào phòng`;
- let p=document.getElementById('matePill');if(!p){p=document.createElement('div');p.id='matePill';p.setAttribute('role','status');const rc=document.getElementById('roleCtl');if(rc&&rc.parentNode)rc.parentNode.insertBefore(p,rc.nextSibling)}
- const lt=RM.later&&!S.ending?'<button type="button" class="rmlater">Xem kết thúc chung</button>':'';p.className=on?'on':'';p.innerHTML=`<i></i><span>${esc(txt)}</span>${lt}`;p.hidden=!rmOn();
- const mm=document.getElementById('mMate');if(mm){mm.hidden=!rmOn();mm.className=on?'on':'';mm.innerHTML=`<small>Đồng đội</small><span><i></i>${esc(txt)}</span>${lt}`}
+function rmPill(){const m=RM.mate,on=m&&Date.now()-m.at<20000,who=`${ROLE[rmMate()].name}${rmMate()==='tt'?' tư':''}`,err=RM.err>=2,nm=err?'Mất kết nối phòng chơi':m?who:`Chờ ${who} vào phòng`,stp=err?(RM.errc?'Lỗi '+RM.errc+' · đang thử lại':'Đang thử lại'):m?(m.step||'đang vào'):'Gửi link mời cho đồng đội',txt=nm+' · '+stp;
+ let p=document.getElementById('matePill');if(!p){p=document.createElement('div');p.id='matePill';p.setAttribute('role','status');const rc=document.getElementById('roleCtl');const sb=document.getElementById('scoreB');if(sb&&sb.parentNode)sb.parentNode.insertBefore(p,sb);else if(rc&&rc.parentNode)rc.parentNode.insertBefore(p,rc.nextSibling)}
+ const lt=RM.later&&!S.ending?'<button type="button" class="rmlater">Xem kết thúc chung</button>':'';p.className=err?'err':on?'on':'';p.title=txt;p.innerHTML=`<i></i><span><b>${esc(nm)}</b><small>${esc(stp)}</small></span>${lt}`;p.hidden=!rmOn();
+ const mm=document.getElementById('mMate');if(mm){mm.hidden=!rmOn();mm.className=err?'err':on?'on':'';mm.innerHTML=`<small>Đồng đội</small><span><i></i>${esc(txt)}</span>${lt}`}
  $$('.rmlater').forEach(b=>b.onclick=()=>{const en=RM.later;RM.later=null;RM.endAsk=false;try{$('#mn').classList.remove('open')}catch(e){}rmEndAsk(en)})}
 function rmKick(){if(!rmOn())return;clearTimeout(RM.kick);RM.kick=setTimeout(rmTick,350)}
 async function rmTick(){if(!rmOn()||RM.busy)return;RM.busy=true;
@@ -3382,15 +3415,16 @@ async function rmTick(){if(!rmOn()||RM.busy)return;RM.busy=true;
   const ev=RM.first&&!S.rsent.length?[]:fresh_.map(x=>({k:x[0],t:x[1]}));
   const body={room:S.room,role:S.role,st:{part:S.ending?4:(S.view||1),step:rmStep(),ch1:S.role==='tl'?(S.ch1||''):'',ch2:S.role==='tl'?(S.ch2||''):'',pend:S.role==='tl'?rmPend():'',sug1:S.role==='tt'?(RM.sug.c1||''):'',sug2:S.role==='tt'?(RM.sug.c2||''):'',ch3:S.role==='tl'&&['took','no','call'].includes(S.bribe)?S.bribe:'',sug3:S.role==='tt'?(RM.sug.c3||''):''},ev,since:RM.n};
   if(S.ending)body.ending={e:S.ending,ch1:S.ch1||'',ch2:S.ch2||'',bribe:S.bribe||'',signedHN:!!S.signedHN};
-  const r=await fetch(RM_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();
-  if(d.ok){fresh_.forEach(x=>S.rsent.push(x[0]));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-   RM.mate=d.mem&&d.mem[rmMate()];if(S.role==='tt'&&RM.mate){let ch=false;if(RM.mate.ch1&&S.ch1!==RM.mate.ch1){S.ch1=RM.mate.ch1;ch=true}if(RM.mate.ch2&&S.ch2!==RM.mate.ch2){S.ch2=RM.mate.ch2;ch=true}if(ch)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  const r=await fetch(RM_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});RM.errc=r.ok?0:r.status;const d=await r.json().catch(()=>({}));
+  if(!d.ok){RM.err=(RM.err||0)+1;rmPill()}
+  if(d.ok){RM.err=0;fresh_.forEach(x=>S.rsent.push(x[0]));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+   RM.mate=d.mem&&d.mem[rmMate()];{const on=!!(RM.mate&&Date.now()-RM.mate.at<20000);if(on&&!RM.wasOn){const w=ROLE[rmMate()].name+(rmMate()==='tt'?' tư':'');toast(RM.first?`${w} đang ở trong phòng`:`${w} đã vào phòng`);try{sfx.notif()}catch(e){}}RM.wasOn=on}if(S.role==='tt'&&RM.mate){let ch=false;if(RM.mate.ch1&&S.ch1!==RM.mate.ch1){S.ch1=RM.mate.ch1;ch=true}if(RM.mate.ch2&&S.ch2!==RM.mate.ch2){S.ch2=RM.mate.ch2;ch=true}if(ch)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
    const theirs=(d.ev||[]).filter(e=>e.role!==S.role);
    if(!RM.first&&theirs.length){const last=theirs[theirs.length-1];toast(`${ROLE[last.role].name}${last.role==='tt'?' tư':''} ${last.t}`);try{sfx.notif()}catch(e){}}
    RM.n=d.n||RM.n;RM.first=false;rmSugSync();
    if(d.ending&&!S.ending&&d.ending.by!==S.role&&!RM.endAsk)rmEndAsk(d.ending);
    rmPill()}}
- catch(e){}finally{RM.busy=false}}
+ catch(e){RM.err=(RM.err||0)+1;RM.errc=RM.errc||0;rmPill()}finally{RM.busy=false}}
 function rmEndAsk(en){RM.endAsk=true;const who=ROLE[en.by].name+(en.by==='tt'?' tư':'');
  const go=()=>{if(S.ending)return;S.ending=en.e;S.solved[3]=true;if(en.ch1&&!S.ch1)S.ch1=en.ch1;if(en.ch2&&!S.ch2)S.ch2=en.ch2;if(en.bribe&&(!S.bribe||S.bribe==='open'))S.bribe=en.bribe;if(en.signedHN)S.signedHN=true;if(!S.secs&&S.t0)S.secs=Math.round((Date.now()-S.t0)/1000);S.endShared=1;save();closeModal();render();setTimeout(()=>endScene(showEnding),300)};
  const show=()=>{if(document.querySelector('#modal.on')){setTimeout(show,1500);return}openModal(`<h2>${esc(who)} đã ký biên bản</h2><p class="dsub">Vụ án đã khép lại phía đồng đội của bạn. Xem kết thúc chung của hai người, hoặc ở lại xem nốt hồ sơ rồi xem sau.</p><div class="nextrow"><button class="btn ghost" id="rmLater">Để sau</button><button class="btn primary" id="rmSee">Xem kết thúc chung →</button></div>`,'narrow');$('#rmSee').onclick=go;$('#rmLater').onclick=()=>{closeModal();RM.later=en;rmPill()}};show()}
