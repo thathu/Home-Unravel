@@ -863,7 +863,7 @@ body.pro-on #pro{display:block}
 .pdf .sg{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:calc(var(--pw,154px)*3.1/100);margin-top:calc(var(--pw,154px)*3/100);min-height:calc(var(--pw,154px)*20/100)}
 .pdf .sg>div{position:relative}.pdf .sgnm{display:block;font:700 calc(var(--pw,154px)*3/100) Tinos,serif;font-style:normal;margin-top:calc(var(--pw,154px)*.5/100)}
 .pdf .sig{position:relative;z-index:1;display:block;width:calc(var(--pw,154px)*40/100);max-width:230px;margin:calc(var(--pw,154px)*1/100) auto 0;color:#1f4f5c;transform:rotate(-3deg)}.pdf .sig svg{display:block;width:100%;height:auto}
-.pdf .stp{position:absolute;left:50%;top:calc(var(--pw,154px)*3/100);width:calc(var(--pw,154px)*22/100);margin-left:-calc(var(--pw,154px)*15/100);color:#cc0f1c;opacity:.95;transform:rotate(-12deg);mix-blend-mode:multiply;pointer-events:none}.pdf .stp svg{display:block;width:100%;height:auto}
+.pdf .stp{position:absolute;left:50%;top:calc(var(--pw,154px)*3/100);width:calc(var(--pw,154px)*22/100);margin-left:calc(var(--pw,154px)*-15/100);color:#cc0f1c;opacity:.95;transform:rotate(-12deg);mix-blend-mode:multiply;pointer-events:none}.pdf .stp svg{display:block;width:100%;height:auto}
 .pdf .pno{text-align:center!important;font-size:calc(var(--pw,154px)*2.8/100);color:#8a8275;margin:calc(var(--pw,154px)*2/100) 0 0!important}
 .pdf .anno{position:absolute;right:10px;bottom:16px;width:52%;padding:7px 9px;background:#fff3a8;color:#3b2f00;font:500 10.5px/1.4 "Be Vietnam Pro",sans-serif;box-shadow:0 6px 14px #0007;transform:rotate(2deg)}
 .pdf.on .anno{animation:pop .5s 4.4s both}
@@ -2136,6 +2136,9 @@ html body select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w
 /* màn rất hẹp: tiêu đề popup chừa chỗ cho nút × */
 @media(max-width:420px){#dlg .kick+h2,#dlg>.fbm>h2{padding-right:44px}}
 @media(max-width:360px){#pro .pnav .btn{font-size:15px;padding:8px 6px}}
+
+/* máy tính: dấu chấm tiến trình đã ẩn, đẩy cụm nút Trước/Tiếp về lại mép phải */
+@media(min-width:761px){#pro .pnav>div:last-child{margin-left:auto}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2725,7 +2728,7 @@ function zoomable(box,el,opt={}){if(!box||!el||el._zm)return;const Z=el._zm={z:1
  document.addEventListener('click',e=>{let pg=e.target.closest&&e.target.closest('#ph .pdf .pg');if(!pg){const d=e.target.closest&&e.target.closest('#dlg .docp');if(d&&!(typeof HLON!=='undefined'&&HLON)&&!d.classList.contains('x2del')&&!d.querySelector('audio,input,textarea,.vmemo,button')&&!e.target.closest('a,button,input,label,mark,audio,.torn,[role=button],[data-zoom]')&&!(window.getSelection&&String(getSelection()).trim())&&!(d.closest('.zbox.zoomed')))pg=d}if(!pg)return;e.preventDefault();e.stopPropagation();
   c.innerHTML='';const cl=pg.cloneNode(true);c.appendChild(cl);if(!ready){zoomable(v,c,{wheel:true,smooth:true,skip:()=>true});ready=true}else c._zmReset();
   v.scrollTop=0;v.classList.add('on');fit()},true);
- function fit(){if(!v.classList.contains('on'))return;if(c._zmReset)c._zmReset();c.style.width='';const avail=innerHeight-72;for(let k=0;k<3;k++){const h=c.offsetHeight,w=c.offsetWidth;if(h>avail+1&&w>0)c.style.width=Math.floor(w*avail/h)+'px';else break}c.style.marginTop=Math.max(56,(innerHeight-c.offsetHeight)/2)+'px'}
+ function fit(){if(!v.classList.contains('on'))return;if(c._zmReset)c._zmReset();c.style.width='';const pw=()=>c.style.setProperty('--pw',c.offsetWidth+'px');pw();const avail=innerHeight-72;for(let k=0;k<3;k++){const h=c.offsetHeight,w=c.offsetWidth;if(h>avail+1&&w>0){c.style.width=Math.max(280,Math.floor(w*avail/h))+'px';pw()}else break}c.style.marginTop=Math.max(56,(innerHeight-c.offsetHeight)/2)+'px'}
  addEventListener('resize',fit);
  v.querySelector('.zvx').onclick=e=>{e.stopPropagation();close()};
  v.addEventListener('click',e=>{if(v._moved){v._moved=false;return}if(e.target.closest('.zvx'))return;
