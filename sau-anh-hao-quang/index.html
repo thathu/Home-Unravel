@@ -2153,6 +2153,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 /* mobile: thanh hướng dẫn hiện trường nằm trên ảnh, không che các điểm đánh số */
 @media(max-width:760px){.scnhud .scdesk{display:none}.scnhud{box-sizing:border-box;width:calc(100cqw - 16px)!important;max-width:none!important;justify-content:space-between;background:#0b1315}.scn .scnf{top:var(--hudh,72px)!important;height:calc(100cqh - var(--hudh,72px))!important}}
+
+/* Cách chơi: ảnh vai bên trái, chữ bên phải, không chèn lên nhau */
+.hrole>div{display:flex!important;align-items:flex-start;gap:14px}
+.hrole>div>img{float:none!important;margin:0!important;flex:none}
+.hrole>div>span{flex:1;min-width:0}
+.hrole>div b{padding-top:4px;margin-bottom:6px}
+@media(max-width:420px){.hrole>div>img{width:52px!important;height:52px!important}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2187,7 +2194,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp" id="cHelp"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>Cách chơi</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 23.12d</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 23.12e</span></span></div>
  </div>
 </section>
 
