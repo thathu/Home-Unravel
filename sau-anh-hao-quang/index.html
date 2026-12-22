@@ -2115,6 +2115,27 @@ html body select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w
 .lbf .pbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 .lbf .pbtns .btn{min-height:48px;padding:10px 20px;font-size:16px}
 .lbf .pbtns .btn.primary{flex:1 1 auto}
+
+/* điện thoại: đoạn mở đầu xếp dọc theo flex, không có gì bị thanh nút che; khung chữ cuộn được */
+@media(max-width:760px){
+ #pro{overflow:hidden}
+ #pro .pw{display:flex!important;flex-direction:column;align-items:stretch;gap:10px;height:100svh;height:100dvh;min-height:0;box-sizing:border-box;padding:10px 14px 0!important}
+ #pro .ptop,#pro .phw{flex:none}
+ #pro .phw{display:flex;justify-content:center}
+ #pro .ph{width:min(230px,62vw,27dvh)}
+ #pro .cap{flex:1 1 auto;min-height:0;height:auto;overflow-y:auto;padding-bottom:12px;-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+ #pro .pnav{position:static!important;flex:none;margin:0 -14px;width:auto;padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+ #dlg .cards{grid-template-columns:1fr!important;gap:10px}
+ #dlg .cards .card{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 14px}
+ #dlg .cards .card .rav{width:64px;height:64px;flex:none;margin:0}
+ #dlg .cards .card b{font-size:20px}#dlg .cards .card small{font-size:14px;line-height:1.45}
+}
+/* hợp đồng trong khung điện thoại: bỏ căn đều hai bên (khung hẹp tạo khoảng trắng lớn giữa các chữ) */
+.pdf .pgi,.pdf .pgi *{text-align:left!important}
+
+/* màn rất hẹp: tiêu đề popup chừa chỗ cho nút × */
+@media(max-width:420px){#dlg .kick+h2,#dlg>.fbm>h2{padding-right:44px}}
+@media(max-width:360px){#pro .pnav .btn{font-size:15px;padding:8px 6px}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2981,7 +3002,7 @@ function partHTML(pid){const P=PART[pid],c=CC(P.cid);const tmp=document.createEl
  const html=P.q.flatMap(pick).map(e=>e.outerHTML).join('');return P.w?`<div class="${P.w}">${html}</div>`:html}
 let ZFULL=false;
 function zoomDoc(){const r=$('#dlg .hlroot');if(!r)return;const box=r.parentNode;box.classList.add('zbox');zoomable(box,r,{noPan:()=>HLON,skip:()=>HLON&&getSelection&&String(getSelection()).trim().length>0})}
-function fitDlg(){zoomDoc();$$('#dlg .zl>.zbody').forEach(b=>{if(!b._sb){b._sb=1;b.scrollTop=b.scrollHeight}});const r=$('#dlg .hlroot'),d=$('#dlg');if(!r||!d)return;$$('#dlg img').forEach(i=>{if(!i.complete&&!i._fl){i._fl=1;i.addEventListener('load',()=>{if($('#modal.on'))fitDlg()},{once:true})}});r.style.zoom=1;r.style.removeProperty('width');let kw=1;if(mob()&&!r.querySelector('.st')){const cl=d.classList,has=s=>r.querySelector(s),av=r.offsetWidth,Wd=has('.livefr')?440:cl.contains('dshot')?(has('.app,.zl,.pnote,.bnk')?372:470):(has('.ctr')?480:760),W=Wd-(d.offsetWidth-av);if(W>av+4){r.style.setProperty('width',W+'px','important');kw=av/W;r.style.zoom=kw}}if(r.querySelector('.evx'))return;const over=d.offsetHeight-(innerHeight-72); ZFULL=false;if(over<=4)return;
+function fitDlg(){zoomDoc();$$('#dlg .zl>.zbody').forEach(b=>{if(!b._sb){b._sb=1;b.scrollTop=b.scrollHeight}});const r=$('#dlg .hlroot'),d=$('#dlg');if(!r||!d)return;$$('#dlg img').forEach(i=>{if(!i.complete&&!i._fl){i._fl=1;i.addEventListener('load',()=>{if($('#modal.on'))fitDlg()},{once:true})}});r.style.zoom=1;r.style.removeProperty('width');let kw=1;if(mob()&&!r.querySelector('.st')){const cl=d.classList,has=s=>r.querySelector(s),av=r.offsetWidth,Wd=has('.livefr')?440:cl.contains('dshot')?(has('.app,.zl,.pnote,.bnk')?372:470):(has('.ctr')?480:has('.vms,.reg')?560:430),W=Wd-(d.offsetWidth-av);if(W>av+4){r.style.setProperty('width',W+'px','important');kw=av/W;r.style.zoom=kw}}if(r.querySelector('.evx'))return;const over=d.offsetHeight-(innerHeight-72); ZFULL=false;if(over<=4)return;
  if(ZFULL)r.style.zoom=kw;else{let z=kw;for(let i=0;i<4;i++){const o=d.offsetHeight-(innerHeight-76);if(o<=0)break;const h=r.getBoundingClientRect().height;z=Math.max(Math.min(kw,r.dataset.multi?(mob()?.6:.62):.35),z*(h-o)/h);r.style.zoom=z}}}
 addEventListener('resize',()=>{if($('#modal.on'))fitDlg()});
 document.addEventListener('toggle',e=>{if(e.target&&e.target.closest&&e.target.closest('#dlg'))requestAnimationFrame(fitDlg)},true);
