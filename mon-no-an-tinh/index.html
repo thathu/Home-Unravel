@@ -999,6 +999,29 @@ body.tut-on #tut{display:flex}
 .lbbox .lbf .pbtns .btn.primary{flex:1 1 auto}
 .desk .dkick{margin-bottom:0}.desk .dkick+.dhint{margin-top:-16px}
 .lbend{display:flex;justify-content:flex-end;margin-top:12px}.lbend .lbtop{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;font-size:16px;text-decoration:none;color:var(--ink)}
+
+/* đánh giá cuối game */
+.dlg.fb{max-width:520px}
+.fbm h2{margin:6px 0 14px;padding-right:44px}
+.fbm .ekick{font:600 13px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--lamp);margin:0}
+.fbstars{display:flex;gap:8px;margin:6px 0 16px -4px}
+.fbstars button{background:none;border:0;padding:2px 4px;font-size:40px;line-height:1;color:#3a4a4c;cursor:pointer;transition:transform .12s,color .12s;min-height:0}
+.fbstars button.on{color:#ffd97a;text-shadow:0 0 14px #ffd97a66}
+.fbstars button:hover{transform:scale(1.12)}
+.fbrec{margin:0 0 14px}
+.fbrec>span{display:block;margin-bottom:8px;font-size:15px}
+.fbrec div{display:flex;gap:8px}
+.fbrec button{flex:1;max-width:120px;padding:9px 10px;background:#081012;border:1px solid var(--line);color:var(--ink);font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.06em;cursor:pointer;border-radius:0}
+.fbrec button:hover{border-color:var(--lamp)}
+.fbrec button.on{background:var(--lamp);border-color:var(--lamp);color:#14101a}
+.fbtx{display:block}
+.fbtx span{display:block;margin-bottom:6px;font-size:15px}
+.fbtx small{color:var(--mute)}
+.fbtx textarea{width:100%;box-sizing:border-box;padding:10px 12px;background:#081012;border:1px solid var(--line);color:var(--ink);font:15px/1.5 inherit;resize:vertical;border-radius:0}
+.fbtx textarea:focus{outline:2px solid var(--lamp)}
+.fberr{min-height:1em;margin:8px 0 0;font-size:14px;color:var(--lamp)}
+.fbrow{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.fbrow .btn{min-height:46px}
 </style>
 </head>
 <body>
@@ -1486,7 +1509,7 @@ function render(){if(st.ended&&st.tab!=='verdict')toVerdict();renderTop();render
 const KL={ngoc_anh:'Ngọc Anh',minh_quan:'Minh Quân',ong_vu:'Ông Vũ'};
 const TR={nat:'Các dấu vết hình thành tự nhiên theo diễn biến vụ việc',staged:'Một phần dấu vết đã bị can thiệp hoặc sắp đặt sau khi sự việc xảy ra',unk:'Chưa đủ cơ sở để nhận định về các dấu vết'};
 const NAT=[['plan','Sát hại có chủ đích (hẹn nạn nhân tới để ra tay)'],['self','Tự vệ khi bị tấn công, đe dọa tính mạng'],['acc','Cãi vã, xô xát rồi lỡ tay']];
-function openModal(h,cls=''){$('#modal').classList.toggle('mid',cls==='tcase');if(cls!=='vuev')$('#modal').classList.remove('vu');$('#toast').classList.remove('on');$('#dlg').className='dlg '+cls;$('#dlg').dataset.kind=cls;$('#dlg').innerHTML='<button class="x" data-close aria-label="Đóng">×</button>'+h;$('#modal').classList.add('on');$('#dlg').scrollTop=0}
+function openModal(h,cls=''){if(typeof h==='string'&&h.indexOf('class="endmin"')>=0)window._fbP=1;$('#modal').classList.toggle('mid',cls==='tcase');if(cls!=='vuev')$('#modal').classList.remove('vu');$('#toast').classList.remove('on');$('#dlg').className='dlg '+cls;$('#dlg').dataset.kind=cls;$('#dlg').innerHTML='<button class="x" data-close aria-label="Đóng">×</button>'+h;$('#modal').classList.add('on');$('#dlg').scrollTop=0}
 function closeModal(){const k=$('#dlg').dataset.kind;if(k==='vuev'&&!st.vuConf)return;$('#modal').classList.remove('on','vu','mid');if(k==='truth'&&st.solved&&!st.ended){pickEnd=null;setTimeout(()=>{AU.sad(true);openModal(choiceHTML(),'choice');AU.sfx('present')},180)}}
 function verdictHTML(){const d=st.draft;const rad=(name,val,label)=>`<label class="opt"><input type="radio" name="${name}" value="${val}" ${d[name]===val?'checked':''}><span>${label}</span></label>`;const chk=(name,val,label)=>`<label class="opt"><input type="checkbox" name="${name}" value="${val}" ${(d[name]||[]).includes(val)?'checked':''}><span>${label}</span></label>`;
  const MAXV=3,left=MAXV-st.attempts;
@@ -1640,7 +1663,7 @@ document.addEventListener('click',e=>{const zz=e.target.closest('.photo[data-zoo
  if(t.dataset.ask){askTopic(t.dataset.ask);return}
  if(t.dataset.present){present(t.dataset.present);return}
  if(t.hasAttribute('data-close')){closeModal();return}
- if(t.hasAttribute('data-reset')){AU.sad(false);gameActive=false;st=fresh();clearSave();closeModal();render();showOffice();return}
+ if(t.hasAttribute('data-reset')){const go=()=>{AU.sad(false);gameActive=false;st=fresh();clearSave();closeModal();render();showOffice()};if(fbWant()){fbModal(go);return}go();return}
  switch(t.id){
   case 'bNB':toggleNB();break;
   case 'nbClose':toggleNB(false);break;
@@ -1899,6 +1922,24 @@ $('#office').addEventListener('click',e=>{const t=e.target.closest('button');if(
 try{console.log('%cMón nợ ân tình%c\n© 2026 Unravel - Hồ sơ mật — mọi quyền được bảo lưu.\nBản gốc: https://unravel-hosomat.vercel.app/mon-no-an-tinh/','font:700 22px sans-serif;color:#e9b65c','font:14px sans-serif;color:#9db0ad')}catch(e){}
 AU.muted=muted;render();const FIRST=!store.get('mnat-prologue')&&!store.get('mnat-introSeen');if(FIRST){showOffice();document.body.classList.remove('office-on');$('#pChat').innerHTML='';$('#pFoot').innerHTML='';document.body.classList.add('pro-on')}else showOffice();
 {const g=$('#gate');const open=()=>{if(g.classList.contains('off'))return;track('gate_open');unlockAudio();AU.sfx('paper');g.classList.add('off');fitTitle();if(FIRST)showPro();setTimeout(()=>{g.style.display='none';fitTitle();if(/^#(bxh|bang-xep-hang)$/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}track('lb_from_home');openLB()}if(FIRST)return;const f=$('#oF2:not([aria-disabled])')||$('#oF1');f&&f.focus()},650)};g.addEventListener('click',open);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});setTimeout(()=>g.focus(),50)}
+/* ---------- đánh giá cuối game (lưu vào /api/fb, game=mnat) ---------- */
+function fbWant(){return !!window._fbP&&!store.get('mnat-fb')}
+{const _cm=closeModal;closeModal=function(){const d=$('#dlg'),wasEnd=!!d.querySelector('.endmin')||(d.dataset.kind==='truth'&&st.ended);const r=_cm.apply(this,arguments);if(wasEnd&&fbWant())setTimeout(()=>{if(!$('#modal').classList.contains('on')&&fbWant())fbModal()},350);return r}}
+function fbModal(then){let sv=0,rec='';
+ openModal(`<div class="fbm"><p class="ekick">Hồ sơ đã khép lại</p><h2>Bạn thấy vụ án này thế nào?</h2><div class="fbstars" role="radiogroup" aria-label="Chấm sao">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="false" aria-label="${n} sao" data-star="${n}">★</button>`).join('')}</div><div class="fbrec"><span>Bạn có giới thiệu game này cho bạn bè không?</span><div role="radiogroup" aria-label="Giới thiệu cho bạn bè">${[['yes','Có'],['maybe','Có thể'],['no','Không']].map(([v,t])=>`<button type="button" role="radio" aria-checked="false" data-rec="${v}">${t}</button>`).join('')}</div></div><label class="fbtx"><span>Góp ý thêm <small>(không bắt buộc)</small></span><textarea maxlength="1000" rows="4" placeholder="Đoạn nào hay, đoạn nào khó hiểu, chỗ nào bị kẹt…"></textarea></label><p class="fberr" aria-live="polite"></p><div class="fbrow"><button class="btn ghost" type="button" id="fbSkip">Để sau</button><button class="btn primary" type="button" id="fbSend" disabled>Gửi đánh giá</button></div></div>`,'fb');
+ const D=$('#dlg'),q=x=>[...D.querySelectorAll(x)],clk=()=>{try{AU.sfx('paper')}catch(e){}};
+ const done=()=>{store.set('mnat-fb',store.get('mnat-fb')||'skip');closeModal();if(then)then()};
+ const paint=n=>q('[data-star]').forEach(b=>{b.classList.toggle('on',+b.dataset.star<=n);b.setAttribute('aria-checked',+b.dataset.star===sv)});
+ const ready=()=>{$('#fbSend').disabled=!(sv&&rec);D.querySelector('.fberr').textContent=sv&&!rec?'Chọn thêm: có giới thiệu cho bạn bè không?':''};
+ q('[data-star]').forEach(b=>{b.onmouseenter=()=>paint(+b.dataset.star);b.onmouseleave=()=>paint(sv);b.onclick=()=>{sv=+b.dataset.star;paint(sv);clk();ready()}});
+ q('[data-rec]').forEach(b=>b.onclick=()=>{rec=b.dataset.rec;q('[data-rec]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});clk();ready()});
+ const skip=e=>{if(e){e.preventDefault();e.stopPropagation()}store.set('mnat-fb','skip');track('feedback_skip',{});done()};
+ $('#fbSkip').onclick=skip;const x=D.querySelector('.x');if(x){x.removeAttribute('data-close');x.onclick=skip}
+ $('#fbSend').onclick=async()=>{if(!sv||!rec)return;const tx=D.querySelector('textarea').value.trim().slice(0,1000),b=$('#fbSend');b.disabled=true;b.textContent='Đang gửi…';
+  track('feedback',{stars:sv,recommend:rec,ending:st.ending||'',has_text:tx?1:0});
+  try{await fetch('/api/fb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({game:LB_GAME,pid:lbPlayer().pid,stars:sv,rec,text:tx,ending:st.ending||'',score:(st.score&&st.score.tot)||0,mode:'solo'})})}catch(e){}
+  store.set('mnat-fb',sv);D.querySelector('.fbm').innerHTML='<p class="ekick">Đã nhận</p><h2>Cảm ơn bạn!</h2><p>Góp ý của bạn sẽ là động lực để Unravel làm game hay hơn nữa.</p><div class="fbrow"><button class="btn primary" type="button" id="fbOk">Đóng</button></div>';$('#fbOk').onclick=done;if(x)x.onclick=done}}
+
 }
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
