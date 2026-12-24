@@ -54,6 +54,8 @@
 .rkrest{margin-top:18px;max-height:236px;overflow-y:auto;border-top:1px solid #1a252b;padding-right:4px;scrollbar-width:thin;scrollbar-color:#3a4148 transparent}
 @media(max-width:800px){.pav{width:40px;height:40px}.p2 .pav,.p3 .pav{width:34px;height:34px}.pn{font-size:14px}.pchip{font-size:12px}.p1 .pblk{height:80px}.p2 .pblk{height:58px}.p3 .pblk{height:44px}.pblk span{font-size:22px}.p1 .pblk span{font-size:28px}}
 .pav .pavimg{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;border-radius:inherit}
+.duo{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid #e9b65c66;color:#e9b65c;font:600 10.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;font-style:normal;vertical-align:2px;white-space:nowrap}
+.pn .duo{display:table;margin:4px auto 0}
 </style>
 <script>(function(){var d=document.documentElement;if(!document.fonts||!document.fonts.load)return;d.classList.add('fl');var done=function(){d.classList.remove('fl')};setTimeout(done,1800);Promise.all([document.fonts.load('800 64px "Barlow Condensed"','Mở hồ sơ'),document.fonts.load('400 17px "Be Vietnam Pro"','Mỗi hồ sơ')]).then(done,done)})();</script>
 <style>
@@ -768,12 +770,12 @@ const fm=s=>{s=Math.max(0,s|0);const h=Math.floor(s/3600),m=Math.floor(s%3600/60
 const av=()=>'<svg viewBox="0 0 24 24" width="55%" height="55%" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2" fill="currentColor"/><path d="M3.8 21c.6-4.6 4-7.3 8.2-7.3s7.6 2.7 8.2 7.3z" fill="currentColor"/></svg>';
 const av1='<img src="img/top1.jpg" alt="" class="pavimg">';
 const cup='<svg class="pcup" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v2H8v-2h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1.2 1.8A5 5 0 0 1 7 8V7zm10 0v1c0 .6-.1 1.2-.2 1.8A2 2 0 0 0 18 8V7h-1z"/></svg>';
-const pc=(r,k)=>r?'<div class="pc p'+k+'">'+(k===1?cup:'')+'<div class="pav">'+(k===1?av1:av(r.name))+'</div><div class="pn">'+esc(r.name)+'</div><div class="pchip"><b>'+r.score+'</b> điểm · '+fm(r.secs)+'</div><div class="pblk"><span>'+k+'</span></div></div>':'<div class="pc p'+k+' pempty"><div class="pav">?</div><div class="pn">Còn trống</div><div class="pchip">&nbsp;</div><div class="pblk"><span>'+k+'</span></div></div>';
+const pc=(r,k)=>r?'<div class="pc p'+k+'">'+(k===1?cup:'')+'<div class="pav">'+(k===1?av1:av(r.name))+'</div><div class="pn">'+esc(r.name)+(r.duo?'<em class="duo" title="Chơi 2 người">2 người</em>':'')+'</div><div class="pchip"><b>'+r.score+'</b> điểm · '+fm(r.secs)+'</div><div class="pblk"><span>'+k+'</span></div></div>':'<div class="pc p'+k+' pempty"><div class="pav">?</div><div class="pn">Còn trống</div><div class="pchip">&nbsp;</div><div class="pblk"><span>'+k+'</span></div></div>';
 const G={mnat:{go:'/mon-no-an-tinh/#bxh'},sahq:{go:'/sau-anh-hao-quang/'}},C={},B=document.getElementById('rkGo');
 const paint=(g,d)=>{if(!d||!d.ok){L.innerHTML='<p class="rkmsg">Chưa tải được bảng xếp hạng. Thử lại sau nhé.</p>';T.textContent='';return}
  T.textContent=d.total?d.total+' người tham gia':'';const t=d.top||[];if(!t.length){L.innerHTML='<p class="rkmsg">Chưa có ai trên bảng. Phá án xong, bạn sẽ là người đầu tiên.</p>';return}
  let h='<div class="pod">'+pc(t[1],2)+pc(t[0],1)+pc(t[2],3)+'</div>';
- if(t.length>3)h+='<div class="rkrest" tabindex="0" aria-label="Hạng 4 đến 10"><table class="rkt">'+t.slice(3).map(r=>'<tr><td class="r">'+r.rank+'</td><td class="n">'+esc(r.name)+'</td><td class="s">'+r.score+'</td><td class="t">'+fm(r.secs)+'</td></tr>').join('')+'</table></div>';
+ if(t.length>3)h+='<div class="rkrest" tabindex="0" aria-label="Hạng 4 đến 10"><table class="rkt">'+t.slice(3).map(r=>'<tr><td class="r">'+r.rank+'</td><td class="n">'+esc(r.name)+(r.duo?'<em class="duo" title="Chơi 2 người">2 người</em>':'')+'</td><td class="s">'+r.score+'</td><td class="t">'+fm(r.secs)+'</td></tr>').join('')+'</table></div>';
  L.innerHTML=h};
 const load=g=>{if(B)B.href=G[g].go;if(C[g]){paint(g,C[g]);return}L.innerHTML='<p class="rkmsg">Đang tải bảng xếp hạng…</p>';T.textContent='';
  fetch('/api/lb?game='+g).then(r=>r.json()).then(d=>{C[g]=d;if(cur===g)paint(g,d)}).catch(()=>{if(cur===g)paint(g,null)})};
