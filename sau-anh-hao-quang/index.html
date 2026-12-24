@@ -2231,7 +2231,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 24.12r</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 24.12s</span></span></div>
  </div>
 </section>
 
@@ -2935,6 +2935,7 @@ function lbGate(next){const p=lbP();if(p.g_sahq||p.name||window._lbSkip||(p.skip
  <div class="pbtns"><button class="btn primary" type="submit">Vào điều tra</button><a class="btn ghost" href="${URL_HOME}#bang-xep-hang-02" target="_blank" rel="noopener">Xem Top 10</a></div></form></div>`,'narrow');
  const f=document.querySelector('#dlg .lbf'),m=f.querySelector('.err');setTimeout(()=>{const i=f.querySelector('[name=name]');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},80);
  const go=()=>{closeModal();setTimeout(next,60)};
+ {const x=document.querySelector('#dlg .x');if(x){x.setAttribute('aria-label','Bỏ qua, chơi ngay');x.onclick=e=>{e.preventDefault();e.stopPropagation();window._lbSkip=1;const q=lbP();q.skipN=(q.skipN||0)+1;lbSet(q);track('signup_skip',{n:q.skipN});go()}}}
  (f.querySelector('[data-lbskip]')||{}).onclick=()=>{window._lbSkip=1;const q=lbP();q.skipN=(q.skipN||0)+1;lbSet(q);track('signup_skip',{n:q.skipN});go()};
  f.onsubmit=e=>{e.preventDefault();const iN=f.querySelector('[name=name]'),iE=f.querySelector('[name=email]'),n=iN.value.trim(),em=iE.value.trim().toLowerCase();
   if(n.length<2){m.textContent='Tên cần ít nhất 2 ký tự.';iN.focus();return}
