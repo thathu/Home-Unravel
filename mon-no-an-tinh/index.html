@@ -33,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: lặng, buồn, chín chắn — đọc hồ sơ trong đêm mưa, không giật gân.
    IDEA: một tập hồ sơ vụ án mở trên bàn: ảnh hiện trường kẹp ghim, phiếu giấy, sổ tay thám tử.
@@ -1108,6 +1108,18 @@ body.tut-on #tut{display:flex}
 @media(max-width:760px){.nxb{grid-template-columns:1fr;gap:26px}.nxbd{max-width:440px}.nxt{text-align:left}}
 @media(max-width:600px){.nxb .nxh2,.nxb.inview .nxh2{font-size:34px}.nxb .nxr li,.nxb.inview .nxr li{font-size:14px}}
 @media(max-width:560px){.nxe{padding:3px 3px 0}.nxe figcaption{font-size:9.5px;letter-spacing:.03em;padding:3px 1px 4px}.nxph{padding:4px 4px 20px}.nxst{font-size:12px;right:8px}.nxr li{font-size:15px;padding:10px 12px}}
+.dlg.gate{width:min(560px,100%)}
+.dlg.gate .pform h2{margin:0 0 8px;font:800 28px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--lamp)}
+.dlg.gate .pform>p{margin:0 0 14px;color:var(--mute);font:400 14px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+.dlg.gate .lbf{font-family:"Be Vietnam Pro",system-ui,sans-serif}
+.dlg.gate .lbf label{font:600 15px/1.4 "Be Vietnam Pro",system-ui,sans-serif}
+.dlg.gate .lbf label small{font-weight:400;font-size:13px;color:var(--mute)}
+.dlg.gate .lbf input{font:400 15px "Be Vietnam Pro",system-ui,sans-serif}
+.dlg.gate .lbf input::placeholder{font-weight:400;font-size:14px}
+.dlg.gate .lbf .note{margin:4px 0 0;padding:0;border:0;background:none;font:400 12.5px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:var(--mute)}
+.dlg.gate .lbf .pbtns .btn{min-height:48px;padding:10px 20px;font:700 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.dlg.gate .lbf .pbtns .btn.primary{flex:1 1 auto;background:var(--lamp);border-color:var(--lamp);color:#1d1407}
+.dlg.gate .lbf .pbtns .btn.primary:hover{background:#ffd27a}
 </style>
 </head>
 <body>
@@ -1402,9 +1414,9 @@ function lbFormHTML(p,mode){const hd=mode==='gate';return `<form class="lbf" dat
  ${hd||!p.email?`<label><span>Email <small>(không bắt buộc)</small></span><input name="email" type="email" inputmode="email" autocomplete="email" value="${esc(p.email||'')}" placeholder="ban@email.com"></label>
  <p class="note">Để lại email nếu bạn muốn nhận tin khi Unravel có hồ sơ mới. Email chỉ dùng để báo tin, không chia sẻ cho ai.</p>`:''}
  <p class="err" aria-live="polite"></p>
- <div class="pbtns"><button class="btn primary" type="submit">${hd?'Vào điều tra':'Ghi danh'}</button>${hd?'<button class="btn ghost" type="button" data-lbskip>Bỏ qua</button>':'<a class="btn ghost lbtop" href="/#bang-xep-hang" target="_blank" rel="noopener">Xem Top 10</a>'}</div></form>`}
+ <div class="pbtns"><button class="btn primary" type="submit">${hd?'Vào điều tra':'Ghi danh'}</button><a class="btn ghost lbtop" href="https://unravel-hosomat.vercel.app/#bang-xep-hang-01" target="_blank" rel="noopener">Xem Top 10</a></div></form>`}
 let lbThen=null;
-function askPlayer(then){const p=lbPlayer();if(p.name||window._lbSkip||(p.skipN||0)>=3){then();return}lbThen=then;openModal(`<div class="pform"><p class="ekick">Trước khi điều tra</p><h2>Ghi danh điều tra viên</h2><p>Kết quả lượt phá án đầu tiên sẽ lên Bảng xếp hạng: điểm cao xếp trên, bằng điểm thì ai nhanh hơn xếp trên. Không muốn ghi danh thì bấm Bỏ qua.</p>${lbFormHTML(p,'gate')}</div>`);setTimeout(()=>{const i=document.querySelector('.lbf input[name=name]');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},80)}
+function askPlayer(then){const p=lbPlayer();if(p.name||window._lbSkip||(p.skipN||0)>=3){then();return}lbThen=then;openModal(`<div class="pform"><h2>Ghi danh điều tra viên</h2><p>Kết quả lượt phá án đầu tiên sẽ lên Bảng xếp hạng: điểm cao xếp trên, bằng điểm thì ai nhanh hơn xếp trên.</p>${lbFormHTML(p,'gate')}</div>`,'gate');setTimeout(()=>{const i=document.querySelector('.lbf input[name=name]');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},80)}
 async function lbCall(body){const opt=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined;const p=lbPlayer();const r=await fetch(body?LB_API:`${LB_API}?game=${LB_GAME}&pid=${p.pid}`,opt);const j=await r.json();if(!j.ok)throw new Error(j.error||'err');return j}
 function lbTable(d){const rows=d.top||[];if(!rows.length)return '<p class="lbmsg">Chưa có ai trên bảng. Phá án xong, bạn sẽ là người đầu tiên.</p>';
  let h='<table class="lbt">'+rows.map(r=>`<tr${r.me?' class="me"':''}><td>${r.rank}</td><td class="n">${esc(r.name)}${r.me?' (bạn)':''}</td><td class="s">${r.score}</td><td class="t">${fmtT(r.secs)}</td></tr>`).join('');
