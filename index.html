@@ -407,6 +407,7 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
 .rktabs button{background:none;border:1px solid #22303a;color:var(--mute);padding:5px 10px;cursor:pointer;font:inherit;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;line-height:1.2;border-radius:0;transition:color .2s,border-color .2s,background .2s}
 .rktabs button:hover{color:#fff;border-color:#3a4a52}
 .rktabs button.on{color:var(--lamp);border-color:var(--lamp);background:#e9b65c14}
+@media(max-width:600px){.rkhd{gap:8px;align-items:center}.rktabs{gap:4px}.rktabs button{padding:4px 7px;font-size:11px;letter-spacing:.06em}.rkhd span+span{font-size:12px;white-space:nowrap}}@media(max-width:400px){.rkbox{padding:14px 12px}}
 .rktabs button:disabled,.rktabs button:disabled:hover{color:var(--mute);border-color:#22303a;background:none;opacity:.45;cursor:not-allowed}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fold .body{display:flex;flex-direction:column}
@@ -444,13 +445,13 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
 .feat .hint{margin:0 0 24px;color:var(--mute);max-width:520px;font-size:16px}
 .ftr{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:1fr;gap:10px;max-width:520px}
 .ftr li{display:flex;align-items:center;gap:12px;padding:8px;background:#121a1d;border:1px solid #24313a;min-width:0}
-.ftr li{align-items:center;padding:12px;background:linear-gradient(90deg,#121a1d 0%,#121a1d 35%,#121a1d00 100%);border:1px solid;border-image:linear-gradient(90deg,#24313a 0%,#24313a 35%,#24313a00 100%) 1}.ftr .ck{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid #e9b65c66;background:#e9b65c14;color:var(--lamp)}.ftr .ck svg{width:15px;height:15px}
+.ftr li{align-items:center;padding:12px;background:linear-gradient(90deg,#121a1d00 0%,#121a1d 16%,#121a1d 40%,#121a1d00 100%);border:1px solid;border-image:linear-gradient(90deg,#24313a00 0%,#24313a 16%,#24313a 40%,#24313a00 100%) 1}.ftr .ck{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid #e9b65c66;background:#e9b65c14;color:var(--lamp)}.ftr .ck svg{width:15px;height:15px}
 .ftr b{display:block;font:500 16px/1.4 "Be Vietnam Pro",sans-serif;color:var(--ink)}
 .ftr em{display:block;margin-top:4px;font:400 13px/1.45 "Be Vietnam Pro",sans-serif;font-style:normal;color:var(--mute)}
 @media(max-width:900px){.feat{padding:64px 0}.ftg{grid-template-columns:1fr;gap:40px}.ftph{max-width:560px}}
 @media(max-width:560px){.feat .btn{width:100%;justify-content:center}}
 @media(max-width:420px){.ftr{grid-template-columns:1fr}}
-.feat .k{margin-bottom:14px}.feat h2{margin:0 0 34px;font-size:clamp(38px,4.6vw,60px);text-wrap:balance}.ftr{gap:12px;margin-bottom:40px}.ftr li{gap:14px;padding:14px 16px}.ftr b{font:500 16px/1.4 "Be Vietnam Pro",sans-serif;text-transform:none;letter-spacing:0}
+.feat .k{margin-bottom:14px}.feat h2{margin:0 0 34px;font-size:clamp(38px,4.6vw,60px);text-wrap:balance}.ftr{gap:6px;margin-bottom:40px}.ftr li{gap:14px;padding:14px 16px}.ftr b{font:500 16px/1.4 "Be Vietnam Pro",sans-serif;text-transform:none;letter-spacing:0}
 .ftb{position:relative;width:100%;max-width:620px;aspect-ratio:5/4}
 .ftb .str{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:visible}
 .ftb .str path{fill:none;stroke:#c8322b;stroke-width:2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 2px 1.5px #000a)}
@@ -489,7 +490,7 @@ footer{padding:64px 0 28px;color:#8b9592;font-size:15px;background:linear-gradie
 @media(max-width:900px){.dmp{grid-template-columns:1fr}.dmts{grid-auto-flow:column;grid-auto-columns:minmax(220px,70%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.dmt{scroll-snap-align:start}}
 @media(max-width:560px){.demo{padding:52px 0}.dmtabs button{flex:1 1 100%;text-align:left}.dmt{grid-template-columns:80px 1fr}.dmt img{width:80px}}
 
-.hero .hs[aria-label="Hồ sơ số 01"] .st{line-height:1.22}
+.hero .hs[aria-label="Hồ sơ số 01"] .st{line-height:1.36}
 .fold{padding-top:0;color:var(--ink)}
 .fold::before{content:none}
 .fold .body,.fold.big .body{background:#121a1d;border:1px solid #24313a;border-radius:0;box-shadow:none;padding:14px 18px 20px;transition:border-color .25s,background .25s}
@@ -511,6 +512,7 @@ a.fold:hover .body{border-color:#e9b65c88;background:#151f23}
 .fold .go{border-top:1px solid #24313a;color:var(--lamp)}
 .fold p{margin-bottom:26px;font-size:16px;line-height:1.55}@media(max-width:600px){.fold p{font-size:15px}}
 @media(max-width:600px){.quiz .hint,.how .hint,.cases .hint,.rank .hint,.faq .hint,.feat .hint{font-size:15px}}
+@media(max-width:600px){.tnav{display:none}}
 .tags i.lvl{display:inline-flex;align-items:center;gap:6px}.tags i.lvl b{display:inline-flex;gap:3px}.tags i.lvl u{width:7px;height:7px;border:1px solid currentColor;display:block;opacity:.5}.tags i.lvl u.on{background:#7a2a1c;border-color:#7a2a1c;opacity:1}
 </style>
 <!-- Vercel Web Analytics: bật trong Vercel > Project > Analytics -->
@@ -580,7 +582,7 @@ a.fold:hover .body{border-color:#e9b65c88;background:#151f23}
  <div class="wrap">
   <p class="k">Thử nghề 1 phút</p>
   <h2>Ai đang nói dối?</h2>
-  <p class="hint">Đêm qua, két tiền của tiệm tạp hóa trong khu tập thể bị cạy lúc khoảng 21 giờ. Đối chiếu ba manh mối với lời khai để tìm ra người nói dối.</p>
+  <p class="hint">Đêm qua, két tiền của tiệm tạp hóa trong khu tập thể bị cạy lúc khoảng 21 giờ. Đối chiếu ba manh mối với lời khai và chọn ra người nói dối.</p>
   <div class="clues">
    <div class="clue rv" style="--r:-2deg"><span class="pin"></span><small>Manh mối 1 · Điện lực</small><b>Cả khu tập thể, kể cả chốt bảo vệ, mất điện từ 20:30 đến 22:00.</b></div>
    <div class="clue rv" style="--r:1.5deg"><span class="pin"></span><small>Manh mối 2 · Camera đầu ngõ</small><b>21:10, một phụ nữ cầm ô đi ra phía phố, 10 phút sau quay lại.</b></div>
