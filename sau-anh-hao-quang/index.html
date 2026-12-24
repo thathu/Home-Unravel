@@ -2194,6 +2194,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .lbmf .pbtns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
 
 @media(max-width:760px){.clinks{justify-content:center;flex-wrap:nowrap;gap:22px}.clinks .chelp{width:auto!important;flex:none;margin:0!important}}
+.duo{display:inline-block;margin-left:8px;padding:1px 6px;border:1px solid #e9b65c66;color:#e9b65c;font:600 11px/1.5 "Be Vietnam Pro",system-ui,sans-serif;font-style:normal;letter-spacing:.02em;vertical-align:2px;white-space:nowrap}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2231,7 +2232,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 24.12w</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 24.12x</span></span></div>
  </div>
 </section>
 
@@ -3601,7 +3602,7 @@ async function rmTick(){if(!rmOn()||RM.busy)return;RM.busy=true;
   const r=await fetch(RM_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});RM.errc=r.ok?0:r.status;const d=await r.json().catch(()=>({}));
   if(!d.ok){RM.err=(RM.err||0)+1;rmPill()}
   if(d.ok){RM.err=0;fresh_.forEach(x=>S.rsent.push(x[0]));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-   RM.mate=d.mem&&d.mem[rmMate()];{const on=!!(RM.mate&&Date.now()-RM.mate.at<20000);if(on&&!RM.wasOn){const w=ROLE[rmMate()].name+(rmMate()==='tt'?' tư':'');toast(RM.first?`${w} đang ở trong phòng`:`${w} đã vào phòng`);try{sfx.notif()}catch(e){}}RM.wasOn=on}if(S.role==='tt'&&RM.mate){let ch=false;if(RM.mate.ch1&&S.ch1!==RM.mate.ch1){S.ch1=RM.mate.ch1;ch=true}if(RM.mate.ch2&&S.ch2!==RM.mate.ch2){S.ch2=RM.mate.ch2;ch=true}if(ch)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+   if(d.t0&&d.now&&!S.secs){const ls=Date.now()-(d.now-d.t0);if(!S.t0||ls<S.t0)S.t0=ls;S.duo=1}RM.mate=d.mem&&d.mem[rmMate()];{const on=!!(RM.mate&&Date.now()-RM.mate.at<20000);if(on&&!RM.wasOn){const w=ROLE[rmMate()].name+(rmMate()==='tt'?' tư':'');toast(RM.first?`${w} đang ở trong phòng`:`${w} đã vào phòng`);try{sfx.notif()}catch(e){}}RM.wasOn=on}if(S.role==='tt'&&RM.mate){let ch=false;if(RM.mate.ch1&&S.ch1!==RM.mate.ch1){S.ch1=RM.mate.ch1;ch=true}if(RM.mate.ch2&&S.ch2!==RM.mate.ch2){S.ch2=RM.mate.ch2;ch=true}if(ch)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
    const theirs=(d.ev||[]).filter(e=>e.role!==S.role);rmUnlock(theirs);if(RM.mate){const mp=+RM.mate.part||1;if(!RM.first&&RM.lastPart&&mp>RM.lastPart&&mp<=3)toast(`${rmWho()} đã sang Phần ${mp}`);RM.lastPart=mp}rmWaitSync();
    if(!RM.first&&theirs.length){const last=theirs[theirs.length-1];toast(`${ROLE[last.role].name}${last.role==='tt'?' tư':''} ${last.t}`);try{sfx.notif()}catch(e){}}
    RM.n=d.n||RM.n;RM.first=false;rmSugSync();
@@ -3637,7 +3638,7 @@ function lbModal(){const q=lbP(),tm=x=>{x=+x||0;return Math.floor(x/60)+':'+Stri
  <div class="pbtns"><button class="btn primary" type="submit">${q.name?'Lưu':'Ghi danh'}</button><a class="btn ghost" href="${URL_HOME}#bang-xep-hang-02" target="_blank" rel="noopener">Xem Top 10</a></div></form></div></div>`,'narrow');
  let D=null;const paint=d=>{D=d;const o=$('#lbMine'),t=$('#lbTop');if(!o)return;o.hidden=false;const tot=d.total||0,nm=lbP().name;
   o.innerHTML=d.me?`${nm?`<b>${esc(nm)}</b> · `:''}Thứ <b>${d.me.rank}</b> / ${tot} người chơi`:d.held?`Kết quả của bạn đang chờ duyệt · ${tot} người chơi`:`Bạn chưa có thứ hạng. Phá xong vụ án lần đầu để lên bảng · ${tot} người chơi`;
-  const top=(d.top||[]).slice(0,10);if(t)t.innerHTML=top.length?top.map(r=>`<li class="${r.me?'me':''}"><i>${r.rank}</i><span>${esc(r.name)}</span><b>${r.score}</b><small>${tm(r.secs)}</small></li>`).join(''):'<li class="lbempty">Chưa có ai lên bảng. Bạn có thể là người đầu tiên.</li>'};
+  const top=(d.top||[]).slice(0,10);if(t)t.innerHTML=top.length?top.map(r=>`<li class="${r.me?'me':''}"><i>${r.rank}</i><span>${esc(r.name)}${r.duo?'<em class="duo" title="Chơi 2 người">2 người</em>':''}</span><b>${r.score}</b><small>${tm(r.secs)}</small></li>`).join(''):'<li class="lbempty">Chưa có ai lên bảng. Bạn có thể là người đầu tiên.</li>'};
  lbReq().then(paint).catch(()=>{const o=$('#lbMine');if(o)o.hidden=true});
  const f=$('#dlg .lbmf'),m=f.querySelector('.err');f.onsubmit=async e=>{e.preventDefault();const iN=f.querySelector('[name=name]'),iE=f.querySelector('[name=email]'),n=iN.value.replace(/\s+/g,' ').trim(),em=iE.value.trim().toLowerCase();m.textContent='';
   if(n.length<2){m.textContent='Tên cần ít nhất 2 ký tự.';iN.focus();return}
@@ -3656,7 +3657,7 @@ function lbCallBind(){const box=document.getElementById('lbCall');if(!box)return
 async function lbFill(){const li=document.getElementById('lbRow');if(!li)return;const out=li.querySelector('b'),p=lbP();
  if(!p.name){out.innerHTML='<button type="button" class="lbjoin">Ghi danh</button>';out.querySelector('button').onclick=()=>{li.classList.add('form');out.innerHTML='<input maxlength="24" placeholder="Tên hiển thị" aria-label="Tên hiển thị trên bảng xếp hạng"><button type="button">Lưu</button>';const i=out.querySelector('input');i.focus();const go=()=>{const v=i.value.trim();if(v.length<2){i.focus();return}const q=lbP();q.name=v;lbSet(q);li.classList.remove('form');lbFill()};out.querySelector('button').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}};return}
  out.textContent='…';
- try{let d;if(!S.lbSent&&S.ending){d=await lbReq({game:LB_GAME,pid:p.pid,name:p.name,score:S.score??100,secs:S.secs||Math.max(60,Math.round((Date.now()-(S.t0||Date.now()))/1000))});S.lbSent=1;save()}else d=await lbReq();
+ try{let d;if(!S.lbSent&&S.ending){d=await lbReq({game:LB_GAME,pid:p.pid,name:p.name,score:S.score??100,secs:S.secs||Math.max(60,Math.round((Date.now()-(S.t0||Date.now()))/1000)),duo:S.duo||rmOn()?1:0});S.lbSent=1;save()}else d=await lbReq();
   const tot=d.total||0;out.textContent=d.me?`Thứ ${d.me.rank} / ${tot} người chơi`:(d.held?`Đang chờ duyệt · ${tot} người chơi`:`Chưa xếp hạng · ${tot} người chơi`);}
  catch(e){out.textContent='Không tải được'}}
 function endText(){const e=S.ending;let k,t,b,hint='',why='';
