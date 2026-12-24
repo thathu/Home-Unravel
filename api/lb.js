@@ -5,8 +5,9 @@
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 const GAMES = { mnat: 'Món nợ ân tình', sahq: 'Sau ánh hào quang' };
+const MAXSCORE = { mnat: 110, sahq: 150 }; // điểm tối đa hợp lệ của từng game
 const MAXSEC = 9999999;
-const HIGH = 80;          // từ mức điểm này trở lên mới áp các lớp chống gian lận
+const HIGHS = { mnat: 80, sahq: 110 }; // từ mức điểm này trở lên mới áp các lớp chống gian lận
 const MIN_SECS = 240;     // điểm cao mà phá án dưới 4 phút: giữ lại chờ duyệt
 const IP_HOURS = 24;      // mỗi mạng (IP) chỉ ghi 1 kết quả điểm cao / 24 giờ
 
@@ -40,12 +41,12 @@ async function board(game, pid) {
   const obj = a => { const o = {}; if (Array.isArray(a)) for (let i = 0; i < a.length; i += 2) o[a[i]] = a[i + 1]; return o; };
   const rows = ids.map((id, i) => {
     const o = obj(res[i]);
-    return { rank: i + 1, name: o.name || 'Ẩn danh', score: +o.score || 0, secs: +o.secs || 0, me: id === pid };
+    return { rank: i + 1, name: o.name || 'Ẩn danh', score: +o.score || 0, secs: +o.secs || 0, duo: o.duo === '1', me: id === pid };
   });
   if (pid) {
     const rk = res[ids.length];
     const o = obj(res[ids.length + 1]);
-    if (rk !== null && rk !== undefined) me = { rank: rk + 1, name: o.name, score: +o.score || 0, secs: +o.secs || 0 };
+    if (rk !== null && rk !== undefined) me = { rank: rk + 1, name: o.name, score: +o.score || 0, secs: +o.secs || 0, duo: o.duo === '1' };
   }
   return { game, total: total || 0, top: rows, me };
 }
@@ -84,7 +85,7 @@ export default async function handler(req, res) {
           const [raw] = await redis([['HGET', 'held:' + game, pid]]);
           if (raw) {
             const o = JSON.parse(raw);
-            await redis([['ZADD', key, String(comp(o.score, o.secs)), pid], ['HSET', 'p:' + game + ':' + pid, 'name', o.name, 'score', String(o.score), 'secs', String(o.secs), 'at', o.at, 'ip', o.ip || ''], ['HDEL', 'held:' + game, pid]]);
+            await redis([['ZADD', key, String(comp(o.score, o.secs)), pid], ['HSET', 'p:' + game + ':' + pid, 'name', o.name, 'score', String(o.score), 'secs', String(o.secs), 'at', o.at, 'ip', o.ip || '', 'duo', o.duo ? '1' : '0'], ['HDEL', 'held:' + game, pid]]);
           }
         } else if (pid && b.act === 'drop') {
           await redis([['HDEL', 'held:' + game, pid], ['HSET', 'hidden:' + game, pid, JSON.stringify({ at: new Date().toISOString() })]]);
@@ -110,7 +111,7 @@ export default async function handler(req, res) {
       h += `<h2>Chờ duyệt (${Object.keys(held).length})</h2><table><tr><th>Tên</th><th>Điểm</th><th>Thời gian</th><th>Lý do</th><th></th><th></th></tr>`;
       for (const [pid, raw] of Object.entries(held)) { let o = {}; try { o = JSON.parse(raw); } catch (x) {} h += `<tr><td>${e(o.name)}</td><td>${e(o.score)}</td><td>${tm(o.secs)}</td><td>${e(o.reason)}</td><td>${act(pid, 'approve', 'Duyệt')}</td><td>${act(pid, 'drop', 'Bỏ')}</td></tr>`; }
       h += `</table><h2>Đang hiện trên bảng (${ids.length})</h2><table><tr><th>#</th><th>Tên</th><th>Điểm</th><th>Thời gian</th><th>Lúc</th><th></th></tr>`;
-      ids.forEach((pid, i) => { const o = obj(infos[i]); h += `<tr><td>${i + 1}</td><td>${e(o.name)}</td><td>${e(o.score)}</td><td>${tm(o.secs)}</td><td>${o.at ? e(new Date(o.at).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false })) : ''}</td><td>${act(pid, 'hide', 'Ẩn')}</td></tr>`; });
+      ids.forEach((pid, i) => { const o = obj(infos[i]); h += `<tr><td>${i + 1}</td><td>${e(o.name)}${o.duo === '1' ? ' <small>(2 người)</small>' : ''}</td><td>${e(o.score)}</td><td>${tm(o.secs)}</td><td>${o.at ? e(new Date(o.at).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false })) : ''}</td><td>${act(pid, 'hide', 'Ẩn')}</td></tr>`; });
       const hid = obj(hidAll);
       h += `</table><h2>Đã ẩn (${Object.keys(hid).length})</h2><table><tr><th>Tên</th><th>Điểm</th><th></th></tr>`;
       for (const [pid, raw] of Object.entries(hid)) { let o = {}; try { o = obj(JSON.parse(raw).data); } catch (x) {} h += `<tr><td>${e(o.name || '(đã bỏ khi chờ duyệt)')}</td><td>${e(o.score)}</td><td>${o.score ? act(pid, 'unhide', 'Hiện lại') : ''}</td></tr>`; }
@@ -143,7 +144,8 @@ export default async function handler(req, res) {
 
     const score = Math.round(Number(b.score));
     const secs = Math.round(Number(b.secs));
-    const hasScore = Number.isFinite(score) && score >= 0 && score <= 110 && Number.isFinite(secs) && secs > 0;
+    const duo = b.duo ? 1 : 0; // chơi 2 người: hiện nhãn trên bảng xếp hạng
+    const hasScore = Number.isFinite(score) && score >= 0 && score <= (MAXSCORE[game] || 110) && Number.isFinite(secs) && secs > 0;
     let held = false;
     if (hasScore && name.length >= 2) {
       const key = 'lb:' + game, pk = 'p:' + game + ':' + pid;
@@ -151,16 +153,16 @@ export default async function handler(req, res) {
       // chỉ tính lượt phá án đầu tiên: đã có kết quả (hoặc đã bị ẩn / đang chờ duyệt) thì không ghi đè, chỉ cập nhật tên
       if (cur === null && !isHidden && !isHeld) {
         let reason = '';
-        if (score >= HIGH && secs < MIN_SECS) reason = 'nhanh bất thường';
-        if (!reason && score >= HIGH) {
+        if (score >= (HIGHS[game] || 80) && secs < MIN_SECS) reason = 'nhanh bất thường';
+        if (!reason && score >= (HIGHS[game] || 80)) {
           const [setOk] = await redis([['SET', 'ipb:' + game + ':' + ip, pid, 'NX', 'EX', String(IP_HOURS * 3600)]]);
           if (setOk !== 'OK') reason = 'trùng mạng trong 24 giờ';
         }
         if (reason) {
           held = true;
-          cmds.push(['HSET', 'held:' + game, pid, JSON.stringify({ name, score, secs, ip, at, reason })]);
+          cmds.push(['HSET', 'held:' + game, pid, JSON.stringify({ name, score, secs, ip, at, reason, duo })]);
         } else {
-          cmds.push(['ZADD', key, String(comp(score, secs)), pid], ['HSET', pk, 'name', name, 'score', String(score), 'secs', String(secs), 'at', at, 'ip', ip]);
+          cmds.push(['ZADD', key, String(comp(score, secs)), pid], ['HSET', pk, 'name', name, 'score', String(score), 'secs', String(secs), 'at', at, 'ip', ip, 'duo', String(duo)]);
         }
       } else if (cur !== null) {
         cmds.push(['HSET', pk, 'name', name]);

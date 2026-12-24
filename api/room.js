@@ -1,7 +1,7 @@
 // Phòng chơi 2 người: chia sẻ trạng thái hiện tại, các mốc vừa đạt và kết thúc chung giữa Trợ lý và Thám tử.
 // Dùng chung Upstash với api/lb.js. Mỗi phòng tự xoá sau 24 giờ.
 // POST { room, role, st:{part,step,name}, ev:[{k,t}], since, ending? }
-//  -> { ok, mem:{tl,tt}, ev:[{role,k,t,at}], n, ending }
+//  -> { ok, mem:{tl,tt}, ev:[{role,k,t,at}], n, ending, t0, now }
 
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -40,7 +40,8 @@ export default async function handler(req, res) {
     const me = { part: Math.max(0, Math.min(9, +st.part || 0)), step: clean(st.step, 80), ch1: clean(st.ch1, 8), ch2: clean(st.ch2, 8), pend: clean(st.pend, 4), sug1: clean(st.sug1, 8), sug2: clean(st.sug2, 8), ch3: clean(st.ch3, 8), sug3: clean(st.sug3, 8), at: now };
     const evs = (Array.isArray(b.ev) ? b.ev : []).slice(0, 20)
       .map(e => JSON.stringify({ role, k: clean(e && e.k, 24), t: clean(e && e.t, 140), at: now }));
-    const cmds = [['HSET', K, role, JSON.stringify(me)]];
+    // t0: lúc người đầu tiên vào phòng, dùng để tính thời gian phá án chung cho cả đội
+    const cmds = [['HSET', K, role, JSON.stringify(me)], ['HSETNX', K, 't0', String(now)]];
     if (evs.length) cmds.push(['RPUSH', E, ...evs]);
     if (b.ending && typeof b.ending === 'object') {
       const en = b.ending, okE = ['good', 'mid', 'bad'].includes(en.e);
@@ -60,6 +61,7 @@ export default async function handler(req, res) {
       ev: list.map(parse).filter(Boolean),
       n,
       ending: h.ending || null,
+      t0: +h.t0 || now,
       now
     });
   } catch (e) {
