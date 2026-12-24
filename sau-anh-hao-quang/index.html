@@ -201,6 +201,7 @@ img.avx{cursor:zoom-in}
 .cmenu .bic{width:1.15em;height:1.15em;flex:none}.chelp{display:inline-flex;align-items:center;gap:6px}.chelp .bic{width:18px;height:18px}
 @media (max-width:420px) and (max-height:680px){.chook{font-size:13px;line-height:1.45}.ctitle{font-size:44px}}
 .chelp{background:none;border:0;padding:6px 4px;color:#d8d1c3;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:15px}
+.clinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:14px}
 .cmenu .btn{min-width:190px;min-height:52px;font-size:20px;text-transform:uppercase}
 .cvfoot{font:500 13px/1.3 "Barlow Condensed",sans-serif;letter-spacing:.04em;color:#a9a294;display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
 .cvfoot a{color:inherit}
@@ -1024,7 +1025,7 @@ footer.gf a{color:inherit}
 .pin.chs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pin.chs .btn{width:100%;white-space:normal;text-align:center;justify-content:center;line-height:1.3;font-size:16px;padding:10px 16px}@media(max-width:600px){.pin.chs{grid-template-columns:1fr}}
 .sgrid:has(>.pc:nth-child(5)){gap:30px 22px}.sgrid:has(>.pc:nth-child(5)) .pc.part{width:236px}.sgrid:has(>.pc:nth-child(5)) .pc.part .pv{height:262px}.sgrid:has(>.pc:nth-child(5)) .pc.part .pvi{transform:scale(.42)}.sgrid:has(>.pc:nth-child(5)) .plab b{font-size:14px}@media(max-width:1300px){.sgrid:has(>.pc:nth-child(5)){gap:24px 16px}.sgrid:has(>.pc:nth-child(5)) .pc.part{width:206px}.sgrid:has(>.pc:nth-child(5)) .pc.part .pv{height:229px}.sgrid:has(>.pc:nth-child(5)) .pc.part .pvi{transform:scale(0.367)}.sgrid:has(>.pc:nth-child(5)) .plab b{font-size:14px}}@media(max-width:1150px){.sgrid:has(>.pc:nth-child(5)){gap:24px 16px}.sgrid:has(>.pc:nth-child(5)) .pc.part{width:180px}.sgrid:has(>.pc:nth-child(5)) .pc.part .pv{height:200px}.sgrid:has(>.pc:nth-child(5)) .pc.part .pvi{transform:scale(0.321)}.sgrid:has(>.pc:nth-child(5)) .plab b{font-size:13px}}@media(max-width:1000px){.sgrid:has(>.pc:nth-child(5)){gap:24px 16px}.sgrid:has(>.pc:nth-child(5)) .pc.part{width:160px}.sgrid:has(>.pc:nth-child(5)) .pc.part .pv{height:178px}.sgrid:has(>.pc:nth-child(5)) .pc.part .pvi{transform:scale(0.285)}.sgrid:has(>.pc:nth-child(5)) .plab b{font-size:13px}}@media(max-width:860px){.sgrid:has(>.pc:nth-child(5)) .pc.part{width:min(236px,42vw)}.sgrid:has(>.pc:nth-child(5)) .pc.part .pv{height:262px}.sgrid:has(>.pc:nth-child(5)) .pc.part .pvi{transform:scale(.42)}}
 .slock{max-width:620px;margin:0 auto;display:grid;gap:14px}.slock .lock{margin:0}
-.stgnav{display:flex;justify-content:space-between;gap:12px;max-width:760px;margin:30px auto 0;flex-wrap:wrap}.stgnav .btn{min-height:44px;font-size:22px}
+.stgnav{display:flex;justify-content:space-between;gap:12px;max-width:760px;margin:30px auto 0;flex-wrap:wrap}.stgnav .btn{min-height:44px;font-size:17px}
 @media (max-width:860px){.stgbar{flex-wrap:wrap;gap:8px 12px}.stgact{flex:1}.steps{order:3;width:100%;margin:0}.stgtools span{display:none}.stgtools button{padding:0 10px}}
 @media (max-width:700px){.scn{overflow-x:auto;overflow-y:hidden}.scn .sbg{display:none}.scn .scnf{left:0;top:0;transform:none;height:100cqh;width:auto}
  .scnhud{position:sticky;left:8px;top:8px;transform:none;margin:8px;gap:10px;padding:8px 8px 8px 12px;max-width:calc(100cqw - 16px);z-index:3}
@@ -2111,7 +2112,8 @@ html body select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://w
 .lbf label small{font-weight:400;color:var(--mute)}
 .lbf input{min-height:46px;padding:10px 12px;border:1px solid var(--line);background:#0b1416;color:var(--ink);font:inherit;font-size:16px;border-radius:0}
 .lbf input:focus{outline:2px solid var(--lamp);outline-offset:1px}
-.lbf .note{margin:0;padding:0;background:none;border:0;font-size:13.5px;line-height:1.5;color:var(--mute)}
+.lbf input::placeholder{font-weight:400;font-size:14px}
+.lbf .note{margin:0;padding:0;background:none;border:0;font-size:12.5px;line-height:1.5;color:var(--mute)}
 .lbf .err{margin:0;color:#ff8f86;font-size:14px;min-height:0}
 .lbf .pbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
 .lbf .pbtns .btn{min-height:48px;padding:10px 20px;font-size:16px}
@@ -2180,6 +2182,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #actsc .asbg .vposter{transition:filter 1.6s,transform 9s ease-out;transform:scale(1)}#actsc.vrun .asbg .vposter,#actsc.in .asbg .vposter{transform:scale(1.06)}#actsc.film.ttl .asbg .vposter{filter:brightness(.6) saturate(.9)}
 
 .fbstk div{flex-wrap:wrap}.fbstk button{flex:0 1 auto;max-width:none}
+
+/* popup bảng xếp hạng */
+.lbmbox{border:1px solid var(--line);background:#081012;padding:16px 18px;margin-top:14px}
+.lbmine{margin:0 0 12px;font-size:15.5px}.lbmine b{color:var(--lamp)}
+.lbtop{list-style:none;margin:0 0 16px;padding:0;border-top:1px solid var(--line)}
+.lbtop li{display:grid;grid-template-columns:28px 1fr auto 48px;gap:10px;align-items:baseline;padding:7px 2px;border-bottom:1px solid #1b282b;font-size:14.5px}
+.lbtop li i{font-style:normal;color:var(--mute);font-weight:700}.lbtop li b{color:var(--ink)}.lbtop li small{color:var(--mute);text-align:right}
+.lbtop li.me{background:#e9b65c14}.lbtop li.me span{color:var(--lamp);font-weight:700}
+.lbtop li.lbempty{display:block;color:var(--mute)}
+.lbmf .pbtns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:6px}
+
+@media(max-width:760px){.clinks{justify-content:center;flex-wrap:nowrap;gap:22px}.clinks .chelp{width:auto!important;flex:none;margin:0!important}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2211,10 +2225,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="btn primary" id="cSolo"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Chơi 1 người</button>
     <button class="btn neon" id="cCoop"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.8 3.1-6 7-6s7 2.2 7 6"/><circle cx="17" cy="9" r="3"/><path d="M17.5 14c2.8.3 4.5 2.2 4.5 5"/></svg>Chơi 2 người</button>
     <button class="btn ghost hidden" id="cRestart">Chơi lại từ đầu</button>
+   </div>
+   <div class="clinks">
     <button class="chelp" id="cHelp"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>Cách chơi</button>
+    <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 24.12q</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 24.12r</span></span></div>
  </div>
 </section>
 
@@ -2592,9 +2609,9 @@ ${false?` <div class="gdh"><span class="gdi"></span><div><b><s>Hop_dong_kenh_rie
  <p class="cpn">Trang 1/1</p></div>
  
  <div class="app cht c517"><div class="pnbar"><span>08:53</span><span>●●● ▮</span></div>
-  <div class="aph chh"><span class="bk">‹</span><i class="gav q">?</i><div><b>Số lạ · 09•• ••• 517</b><small>Không có trong danh bạ</small></div></div><p class="aps">Tài khoản nhắn tin của Linh Đan · đăng nhập trên thiết bị này từ 06:04</p>
-  <div class="chb"><p class="day">Hôm qua</p><p class="ib">Tối nay anh sẽ đặt xe cho em. 23:20 xe đón ở cửa thang hàng tầng B2. Trợ lý của anh đội mũ đen sẽ đợi sẵn ở đó, đưa em ra xe. Em đừng mang điện thoại theo nhé.<time>21:40</time></p>
-  <p class="day">Hôm nay</p><p class="ib">Em vẫn ổn chứ? Lịch gặp giữ nguyên: 9 giờ sáng thứ Hai. Em đi một mình thôi nhé.<time>08:51</time></p><p class="ib">Bên anh đã nhận đủ hồ sơ em gửi. Em cứ tắt máy, đừng trả lời tin nhắn nào.<br>LS. Minh Chính<time>08:52</time></p></div>
+  <div class="aph chh"><span class="bk">‹</span><i class="gav">M</i><div><b>VP Luật Minh Chính</b><small>0908 264 517</small></div></div><p class="aps">Tin nhắn trên điện thoại cá nhân của Linh Đan</p>
+  <div class="chb"><p class="day">Hôm qua</p><p class="ib">Tối nay anh sẽ đặt xe cho em. 23:20 xe đón ở cửa thang hàng tầng B2. Trợ lý của anh sẽ đưa em ra xe. Em đừng mang điện thoại theo nhé.<time>21:40</time></p>
+  <p class="day">Hôm nay</p><p class="ib">Em vẫn ổn chứ? Lịch gặp giữ nguyên: 9 giờ sáng thứ Hai. Em đi một mình thôi nhé.<time>08:51</time></p><p class="ib">Bên anh đã nhận đủ hồ sơ em gửi. Em cứ tắt máy, đừng trả lời tin nhắn nào.<time>08:52</time></p></div>
   <div class="chin"><span>Tin nhắn</span></div></div>`});
 
 /* ---- ACT 3 · suspects ---- */
@@ -2626,11 +2643,11 @@ const VQ=[
  {id:'v5',q:'9 giờ sáng thứ Hai, Linh Đan gặp',o:['Anna Nguyễn ở văn phòng Aurel','Hoàng Nam ở Starline','Luật sư Minh Chính','Khoa ở trường quay'],a:2}
 ];
 const TRUTH=[
- ['Hào quang đi thuê','Đồ hiệu đi thuê, drama nối drama. Sau ánh đèn, mẹ Đan chạy thận ba buổi mỗi tuần.'],
- ['Hoàng Nam giăng bẫy','Hoàng Nam ngầm đề nghị Aurel thay Đan bằng gương mặt mới. Tối thứ Sáu, anh gạ Đan lên phòng riêng "bàn hợp đồng" để ký Phụ lục 07, nhưng cô không lên. Anh chuyển thẳng 500 triệu cho Đan. 23:02, cô chuyển trả lại với nội dung: "KHONG BAN".'],
- ['Cuộc bỏ trốn nửa đêm','23:13, live vẫn sáng nhưng chỉ là video chạy lặp. Đan trùm hoodie lẻn qua hầm B2, chép 40 trang bằng chứng ra hai USB, dặn trợ lý: giữ máy, đừng ký gì.'],
- ['Người bạn thân phản bội','Được Hoàng Nam hứa cho một kênh riêng, Minh Anh lấy điện thoại của Đan rồi đổ cho Khoa. Rạng sáng, cô phát live giả bằng clip cũ lồng giọng AI, tuyên bố Đan hủy hợp đồng Aurel.'],
- ['Phong bì trên bàn họp','Chỉ còn thiếu chữ ký của trợ lý. Hoàng Nam khóa cửa, đẩy phong bì qua bàn. Bạn không ký. Sáng thứ Hai, bạn mang tới luật sư 40 trang giấy tờ gốc, máy tính bảng Starline và biên bản xác minh. Hồ sơ kiện được nộp ngay buổi sáng.']
+ ['Hào quang đi thuê','Đồ hiệu đi thuê, drama nối drama, còn mẹ Đan chạy thận ba buổi mỗi tuần.'],
+ ['Hoàng Nam giăng bẫy','Hoàng Nam ngầm định thay Đan bằng gương mặt mới. Gạ cô lên phòng riêng ký Phụ lục 07 không được, anh chuyển thẳng 500 triệu. 23:02, Đan trả lại: "KHONG BAN".'],
+ ['Cuộc bỏ trốn nửa đêm','23:13, live chỉ còn video chạy lặp. Đan lẻn qua hầm B2, chép 40 trang bằng chứng ra hai USB, dặn trợ lý: giữ máy, đừng ký gì.'],
+ ['Người bạn thân phản bội','Ghen tị sau bốn năm đứng sau máy quay, Minh Anh nhận lời Hoàng Nam để đổi lấy kênh riêng. Cô lấy điện thoại của Đan, đổ cho Khoa, rồi rạng sáng phát live giả lồng giọng AI, báo Đan hủy hợp đồng Aurel.'],
+ ['Phong bì trên bàn họp','Hoàng Nam khóa cửa, đẩy phong bì qua bàn chờ trợ lý ký. Bạn không ký. Sáng thứ Hai, bạn mang 40 trang giấy tờ gốc, máy tính bảng Starline và biên bản xác minh tới luật sư. Hồ sơ kiện được nộp ngay.']
 ];
 
 /* ================= STATE ================= */
@@ -2910,15 +2927,15 @@ document.addEventListener('keydown',e=>{if(!document.body.classList.contains('pr
 function startGame(){if(lbGate(startGame))return;if(!S.pro2)showPro();else enterGame()}
 /* ghi danh trước khi điều tra (giống Hồ sơ 01): tên lên bảng xếp hạng, email nhận tin hồ sơ mới. Đã có tên (kể cả từ Hồ sơ 01) hoặc đã bấm Bỏ qua thì không hỏi lại */
 function lbGate(next){const p=lbP();if(p.g_sahq||p.name||window._lbSkip||(p.skipN||0)>=3)return false;
- openModal(`<div class="pform"><p class="ekick">Trước khi điều tra</p><h2>Ghi danh điều tra viên</h2><p>Kết quả lượt phá án đầu tiên sẽ lên Bảng xếp hạng: điểm cao xếp trên, bằng điểm thì ai nhanh hơn xếp trên. Không muốn ghi danh thì bấm Bỏ qua.</p><form class="lbf" novalidate>
+ openModal(`<div class="pform"><h2 style="color:var(--lamp)">Ghi danh điều tra viên</h2><p style="color:var(--mute);font-size:14px">Kết quả lượt phá án đầu tiên sẽ lên Bảng xếp hạng: điểm cao xếp trên, bằng điểm thì ai nhanh hơn xếp trên.</p><form class="lbf" novalidate>
  <label><span>Tên hiển thị trên bảng xếp hạng</span><input name="name" maxlength="24" autocomplete="nickname" placeholder="Ví dụ: Thám tử Mèo Đen"></label>
  <label><span>Email <small>(không bắt buộc)</small></span><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="ban@email.com"></label>
  <p class="note">Để lại email nếu bạn muốn nhận tin khi Unravel có hồ sơ mới. Email chỉ dùng để báo tin, không chia sẻ cho ai.</p>
  <p class="err" aria-live="polite"></p>
- <div class="pbtns"><button class="btn primary" type="submit">Vào điều tra</button><button class="btn ghost" type="button" data-lbskip>Bỏ qua</button></div></form></div>`,'narrow nox');
+ <div class="pbtns"><button class="btn primary" type="submit">Vào điều tra</button><a class="btn ghost" href="${URL_HOME}#bang-xep-hang-02" target="_blank" rel="noopener">Xem Top 10</a></div></form></div>`,'narrow');
  const f=document.querySelector('#dlg .lbf'),m=f.querySelector('.err');setTimeout(()=>{const i=f.querySelector('[name=name]');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},80);
  const go=()=>{closeModal();setTimeout(next,60)};
- f.querySelector('[data-lbskip]').onclick=()=>{window._lbSkip=1;const q=lbP();q.skipN=(q.skipN||0)+1;lbSet(q);track('signup_skip',{n:q.skipN});go()};
+ (f.querySelector('[data-lbskip]')||{}).onclick=()=>{window._lbSkip=1;const q=lbP();q.skipN=(q.skipN||0)+1;lbSet(q);track('signup_skip',{n:q.skipN});go()};
  f.onsubmit=e=>{e.preventDefault();const iN=f.querySelector('[name=name]'),iE=f.querySelector('[name=email]'),n=iN.value.trim(),em=iE.value.trim().toLowerCase();
   if(n.length<2){m.textContent='Tên cần ít nhất 2 ký tự.';iN.focus();return}
   if(em&&!/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/.test(em)){m.textContent='Email chưa đúng định dạng.';iE.focus();return}
@@ -3035,7 +3052,7 @@ PARTS.t4=[{t:'Phiên live 06:02',s:'"Một thông báo nhỏ từ Đan" · 12,4K
 PARTS.t5=[{t:'Thiết bị đăng nhập kênh',s:'3 thiết bị · 1 tài khoản quản trị phụ',icon:'dev',q:['.app@0']},{t:'Danh mục thiết bị Starline',s:'Drive chung · 6 thiết bị',icon:'doc',q:['.reg@0']},{t:'Lịch mượn thiết bị',s:'Drive chung · tab thứ hai',icon:'doc',q:['.reg@1']}];
 PARTS.t6=[{t:'Nhật ký thẻ từ 21.07',s:'24 giờ qua',icon:'key',q:['.app.res']},{t:'Nhóm "Team Đan"',s:'05:55 · một tin nhắn bị thu hồi',icon:'chat',q:['.app.cht']}];
 PARTS.hs=[{t:'Toàn cảnh căn hộ 21.07',s:'08:10 · 6 điểm cần khám',img:'scene3',lab:'H',q:['.scene']}].concat(HS.map((h,i)=>({t:h.title,s:'Điểm '+h.n+' trong căn hộ',img:h.img||'scene3',src:h.id,lab:'H'+h.n,q:['.evx@'+i]})));
-PARTS.x2=[{t:'Hợp đồng kênh riêng (nháp)',s:'Drive Starline · sửa lần cuối 05:52 hôm nay',icon:'doc',q:['.docp.x2c','.app.mtu']},{t:'Sao Việt Bank · 23:02',s:'Hộp thư kế toán Starline',icon:'wallet',q:['.app.mail@0']},{t:'Thư Hoàng Nam gửi Aurel',s:'19/11 · 16:42',icon:'doc',q:['.app.mail@1']},{t:'Phụ lục 07',s:'Bản Hoàng Nam đã ký sẵn',icon:'doc',q:['.docp.ctr@1']},{t:'Số lạ 09•• ••• 517',s:'21:40 hôm qua · 08:52 hôm nay',icon:'chat',q:['.app.c517']}];
+PARTS.x2=[{t:'Hợp đồng kênh riêng (nháp)',s:'Drive Starline · sửa lần cuối 05:52 hôm nay',icon:'doc',q:['.docp.x2c','.app.mtu']},{t:'Sao Việt Bank · 23:02',s:'Hộp thư kế toán Starline',icon:'wallet',q:['.app.mail@0']},{t:'Thư Hoàng Nam gửi Aurel',s:'19/11 · 16:42',icon:'doc',q:['.app.mail@1']},{t:'Phụ lục 07',s:'Bản Hoàng Nam đã ký sẵn',icon:'doc',q:['.docp.ctr@1']},{t:'Số lạ 0908 264 517',s:'21:40 hôm qua · 08:52 hôm nay',icon:'chat',q:['.app.c517']}];
 PARTS.d4=[{t:'Hành lang tầng 21',s:'CAM T21-02 · 05:38 → 06:09',img:'cam_21c',q:['.cams']}];
 PARTS.d5=[{t:'Chú Thành, bảo vệ sảnh',s:'Ca trực đêm 20 sang 21/11',img:'baove',q:['.pp@0'],w:'ppl'}];
 const HSF={id:'hs',act:2,role:'tt',code:'H',title:'Khám nghiệm căn hộ 21.07',sub:'Hiện trường lúc 08:10',img:'scene3',render:()=>`<div class="scene">${HS.map(x=>`<button class="hs ${S.seen[x.id]?'seen':''}" style="left:${x.x}%;top:${x.y}%" data-hsp="hs-${HS.indexOf(x)+2}" aria-label="${esc(x.title)}">${x.n}</button>`).join('')}<img src="img/scene3.jpg" alt="Căn hộ 21.07 lúc 08:10"></div>`+HS.map(h=>C[h.id].render()).join('')};
@@ -3336,7 +3353,7 @@ function act2(){S.st2=S.st2||{};const st=steps2(),r=S.role;HLON=!S.hl2off;
  else if(T.k==='report')body=`<div class="stgdoc"><div class="sthd"><small>Bước ${cur+1}</small><h2>${T.h}</h2><p>Anna cần biết người trên sóng là ai và thiết bị từ đâu ra. Chọn một chỗ trống, rồi chọn từ phù hợp bên dưới.</p></div><div class="slock wide">${reportPanel()}</div>${nav()}</div>`;
  else if(T.k==='lock'){
   const d2ok=S.solved[2]||(S.rep&&S.rep.done);body=`<div class="stgdoc"><div class="sthd"><small>Bước ${cur+1}</small><h2>Xác nhận để gỡ</h2><p>Ghép những gì cả hai bên đã thấy.</p></div><div class="slock">${d2ok?lock2():`<div class="lock" id="lk2"><h3>${IC.lock} Gỡ thiết bị lạ</h3><p class="hint" style="margin:0">Anna cần bằng chứng trước. Hoàn thành bước <b>Gửi Anna</b> rồi quay lại đây.</p></div>`}${S.solved[2]?annaReply():''}</div>${nav(S.solved[2]?`<button class="btn primary" data-go="3">Sang Phần 3 →</button>`:'')}</div>`}
- else body=`<div class="stgdoc"><div class="sthd"><small>Đã gỡ Thiết bị 3</small><h2>${T.h}</h2><p>Mã tài sản STL-0347, người đặt: Minh Anh. Buổi live dừng lúc ${clkStr(S.clkEnd||CLK0+16)}.</p></div>${annaReply()}${grid(PARTS.x2.map((_,j)=>'x2-'+(j+1)))}${nav(`<button class="btn primary" data-go="3">Sang Phần 3 →</button>`)}</div>`;
+ else body=`<div class="stgdoc"><div class="sthd"><small>Đã gỡ Thiết bị 3</small><h2>${T.h}</h2><p>Mã tài sản STL-0347, người đặt: Minh Anh. Buổi live dừng lúc ${clkStr(S.clkEnd||CLK0+16)}.</p></div>${annaReply()}${grid(PARTS.x2.map((_,j)=>'x2-'+(j+1)).filter(id=>id!=='x2-5'||S.ciph))}${nav(`<button class="btn primary" data-go="3">Sang Phần 3 →</button>`)}</div>`;
  return `<div class="stg">${bar}<div class="stgbody">${body}</div></div>`}
 function openHL2(){const ids=window.HL2IDS||[];openModal(`<h2 class="hlh"><span>Bút dạ</span><button type="button" data-hltg class="${HLON?'on':''}" aria-pressed="${HLON}" title="Bật/tắt bút dạ">${IC_HL} ${HLON?'Bật':'Tắt'}</button></h2><p class="muted" style="margin:0 0 12px;font-size:14px">Lưu lại những chỗ quan trọng trên manh mối.</p><div class="hlist">${hlPanel(ids)}</div>`,'narrow');
  $$('#dlg [data-hlo]').forEach(b=>b.onclick=()=>PART[b.dataset.hlo]?openPart(b.dataset.hlo):openClue(b.dataset.hlo));
@@ -3375,7 +3392,7 @@ const normTxt=v=>v.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'D').t
 function keypad(){return `<div class="kph" title="Di chuột để soi"><img src="img/oldphone.jpg" alt="Bàn phím điện thoại cũ" draggable="false"></div>`}
 function cipherPanel(){const tt=S.role==='tt',found=true;
  const paper=`<div class="kpw"><div class="torn knote flip"><div class="tp"><div class="nf"><span>Lọc máu · Mẹ</span><span>T2-T4-T6, 7:00 · khoa Thận</span><span>Thứ Hai 23/11:</span><span><u>ĐỪNG TRỄ.</u></span></div><div class="nb"><span>Gửi em.</span><span>3 88 66 4 · 55 999 · 4 444</span><span>6 444 66 44 · 222 44 444 66 44</span></div></div></div></div>`;
- if(S.ciph)return `<div class="lock"><h3>${IC.doc} Mật thư của Đan</h3><div class="cgrid csolv"><div>${paper}</div><div class="solved"><b>ĐỪNG KÝ GÌ · MINH CHÍNH</b><p style="margin:6px 0 0">Đan dặn trợ lý không ký bất cứ giấy tờ nào. "Minh Chính" là tên ký dưới tin nhắn của số 517.</p></div></div></div>`;
+ if(S.ciph)return `<div class="lock"><h3>${IC.doc} Mật thư của Đan</h3><div class="cgrid csolv"><div>${paper}</div><div class="solved"><b>ĐỪNG KÝ GÌ · MINH CHÍNH</b><p style="margin:6px 0 0">Đan dặn trợ lý không ký bất cứ giấy tờ nào. "Minh Chính" là tên người sở hữu số điện thoại đuôi 517. Đọc manh mối mật 5 vừa mở phía trên.</p></div></div></div>`;
  if(!found)return `<div class="lock"><h3>${IC.lock} Mật thư của Đan</h3><p class="hint" style="margin:0">Đan có để lại gì đó trong căn hộ. Khám kỹ két sắt (điểm 3) ở bước Khám hiện trường.</p></div>`;
  const showP=solo()||tt,h=S.ciphH||0;
  return `<div class="lock" id="lkc"><div class="cgrid"><div>${showP?paper:`<p class="q">Thám tử chụp ảnh tờ giấy note gửi cho bạn.</p>${paper}`}</div><div>
@@ -3389,11 +3406,12 @@ function bindLens(){$$('.kph').forEach(k=>{if(k._lens)return;k._lens=1;const img
  k.addEventListener('pointermove',mv);k.addEventListener('pointerdown',e=>{try{k.setPointerCapture(e.pointerId)}catch(_){}mv(e)});k.addEventListener('pointerleave',hide);k.addEventListener('pointercancel',hide);k.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')hide()})})}
 function bindCipher(){bindLens();const g=$('#ciGo');if(g){const i=$('#ciIn');i.onkeydown=e=>{if(e.key==='Enter')g.click()};g.onclick=()=>{const v=normTxt(i.value),m=$('#ciMsg');if(v.length<6){m.className='msg bad';m.textContent='Lời nhắn dài hơn thế.';return}
   SCODE=v;scanRun($('#lkc'),'Đang đối chiếu lời giải',()=>{
-  if(h2s('c2'+v)===CIPH_A){S.ciph=1;if(!S.ciphT&&!S.ciphH&&!S.bonC){S.bonC=1;reward(10,'giải mật thư ngay lần đầu, không gợi ý')}save();sfx.ok();track('cipher',{});render();toast('Đã giải mật thư của Đan.');return}
+  if(h2s('c2'+v)===CIPH_A){S.ciph=1;if(!S.ciphT&&!S.ciphH&&!S.bonC){S.bonC=1;reward(10,'giải mật thư ngay lần đầu, không gợi ý')}save();sfx.ok();track('cipher',{});render();toast('Đã giải mật thư của Đan. Tin nhắn số 517 đã mở.');return}
   S.ciphT=(S.ciphT||0)+1;save();$$('#lkc .bonus').forEach(x=>x.remove());if(v.startsWith('DUNGKYGI')){m.className='msg';m.textContent='Đúng nửa đầu. Dòng thứ hai là một cái tên.';return}
   sfx.bad();penalize('giải sai mật thư');const m3=$('#ciMsg');if(m3){m3.className='msg bad';m3.textContent='Chưa đúng. Thử đếm số lần lặp của mỗi chữ số.'}})}}
  const hb=$('#ciHint');if(hb)hb.onclick=()=>{S.ciphH=(S.ciphH||0)+1;save();penalize('xem gợi ý mật thư');const b=$('#lkc'),v=$('#ciIn').value;const t=document.createElement('div');t.innerHTML=cipherPanel();b.replaceWith(t.firstElementChild);$('#ciIn').value=v;bindCipher()}}
 
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-x2lk]');if(!t)return;sfx.click();toast('Giải mật thư của Đan để mở tin nhắn này.');const c=document.querySelector('.a3ciph');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})});
 /* ---- GỬI ANNA: GHÉP TỪ ---- */
 const RW={v05:'clip vlog tháng Năm',v10:'clip vlog tháng Mười',vlive:'Đan đang phát trực tiếp',s0347:'máy tính bảng STL-0347',s0377:'máy tính bảng STL-0377',s0387:'máy tính bảng STL-0387',stl:'Starline',aur:'Aurel',t538:'05:38',t602:'06:02',t609:'06:09',k2:'thẻ khách #2',k1:'thẻ chủ hộ #1',ma:'Minh Anh',hn:'Hoàng Nam',kh:'Khoa',k3:'thẻ khách #3',h163:'khoảng 1m63',v04:'clip vlog tháng Tư',s0307:'máy tính bảng STL-0307',h158:'khoảng 1m58',h178:'khoảng 1m78',l82:'phi 82mm',l77:'phi 77mm'};
 const RW_ORDER=['t602','kh','s0387','h163','l77','v10','ma','k3','k1','h178','stl','s0307','hn','t538','vlive','v04','s0347','aur','l82','t609','v05','h158','k2','s0377'];
@@ -3453,7 +3471,7 @@ function act3(){let h='';if(!meetOK()&&S.a3t==='meet')S.a3t='taxi';if(!S.ch2&&!S
  h+=`<div class="a3tabs" role="tablist"><button role="tab" data-a3t="taxi" class="${tab==='taxi'?'on':''}" aria-selected="${tab==='taxi'}"><b>14:40</b><span>Trên taxi tới Starline</span><i class="a3play" data-replay role="button" aria-label="Xem lại đoạn taxi" title="Xem lại đoạn taxi"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></i></button><button role="tab" data-a3t="meet" class="${tab==='meet'?'on':''} ${meetOK()?'':'lk'}" ${meetOK()?'':'aria-disabled="true" title="Giải mật thư của Đan trước"'} aria-selected="${tab==='meet'}"><b>15:00</b><span>Phòng họp Starline</span></button><button type="button" class="a3hl a3ctx" data-ctx="3" title="Bối cảnh & nhân vật" aria-label="Bối cảnh & nhân vật">${IC.doc.replace('<svg ','<svg width="16" height="16" ')}<span>Bối cảnh</span></button><button type="button" class="a3hl ${HLON?'hlon':''}" data-hlt title="Bút dạ: xem chỗ đã bôi, bật/tắt" aria-label="Bút dạ${nhl?', '+nhl+' chỗ đã bôi':''}">${IC_HL}<span>Bút dạ</span>${nhl?`<em>${nhl}</em>`:''}</button></div>`;
  if(tab==='taxi'){
  h+=`<div class="a3beat"><div class="a3lead"><p>Còn 20 phút trước cuộc họp. Đan đang ở đâu, và đã dặn bạn điều gì?</p></div>
- <p class="secttl">Máy tính bảng STL-0347</p><p class="muted" style="margin:-6px 0 16px">Thu từ căn hộ của Đan. Máy vẫn đăng nhập sẵn Drive và hộp thư công ty Starline.</p><div class="sgrid a3grid">${PARTS.x2.map((_,j)=>partNote('x2-'+(j+1),j)).join('')}</div>
+ <p class="secttl">Máy tính bảng STL-0347</p><p class="muted" style="margin:-6px 0 16px">Thu từ căn hộ của Đan. Máy vẫn đăng nhập sẵn Drive và hộp thư công ty Starline.</p><div class="sgrid a3grid">${PARTS.x2.map((_,j)=>j===4&&!S.ciph?`<div class="pc lockc" data-id="x2-5" data-x2lk="1" data-i="${j}" style="--r:${BROT[(j+3)%BROT.length]}deg" role="button" tabindex="0" aria-label="Tin nhắn đang khóa"><i class="pin"></i><span class="pic">${IC.lock}<em class="dots">• • • •</em></span><span class="pt"><span class="id">${plabel('x2-5')}</span><b>Tin nhắn đang khóa</b><small>Giải mật thư của Đan để mở.</small></span></div>`:partNote('x2-'+(j+1),j)).join('')}</div>
  <p class="secttl">Tờ giấy note trong két sắt</p><div class="slock wide a3ciph">${cipherPanel()}</div></div>`;
  }else{
  h+=`<div class="a3beat"><div class="a3lead"><p>Ai đang nói dối? Những gì đọc trên taxi giờ là bằng chứng của bạn.</p></div><p class="muted" style="margin:0 0 16px;text-wrap:pretty">Chọn một lời khai, rồi đưa ra bằng chứng đánh đổ nó. ${solo()?'Trợ lý đối chất Minh Anh, thám tử đối chất Hoàng Nam.':(S.role==='tl'?'Bạn đối chất Minh Anh. Đồng đội của bạn đang đối chất Hoàng Nam.':'Bạn đối chất Hoàng Nam. Đồng đội của bạn đang đối chất Minh Anh.')} Mỗi người cần ${SUS.ma.need} mâu thuẫn để lời khai sụp đổ.</p>`;
@@ -3486,7 +3504,7 @@ function bribeModal(){const amt=S.late2?300:500;sfx.notif();
  $('#brYes').onclick=()=>{S.bribe='took';S.bribeAmt=amt;S.signedHN=true;save();closeModal();finish(true)};
  $('#brNo').onclick=()=>{S.bribe='no';save();sfx.stamp();closeModal();toast('Bạn đẩy phong bì lại. Hoàng Nam im lặng, gõ ngón tay lên bàn.')};
  const bc=$('#brCall');if(bc)bc.onclick=()=>{S.bribe='call';if(!S.bonCall){S.bonCall=1;reward(10,'gọi đúng luật sư của Đan')}save();sfx.stamp();callModal()}}
-function callModal(){const rg=ringback();openModal(`<div class="brb"><p class="kick" style="color:var(--neon)">Phòng họp Starline · 15:42</p><h2>09•• ••• 517</h2>
+function callModal(){const rg=ringback();openModal(`<div class="brb"><p class="kick" style="color:var(--neon)">Phòng họp Starline · 15:42</p><h2>0908 264 517</h2>
  <p>Bạn đẩy phong bì lại, đứng dậy và bấm số lạ đuôi 517. Hoàng Nam ngẩng lên. Minh Anh nhìn xuống bàn.</p>
  <p class="clring" id="clRing"><span></span>Đang gọi…</p><div id="clBody" hidden>
 <p class="brq"><b>LS. Minh Chính:</b> "Minh Chính nghe."</p>
@@ -3611,6 +3629,21 @@ function rmStart(){if(!rmOn())return;rmPill();rmTick();clearInterval(RM.t);RM.t=
 const LB_API='/api/lb',LB_GAME='sahq';
 function lbP(){let p=null;try{p=JSON.parse(localStorage.getItem('sahq-player'))}catch(e){}if(!p||typeof p!=='object'){/* chuyển từ hồ sơ dùng chung cũ: giữ pid (để giữ hạng Hồ sơ 02), chỉ giữ tên/email nếu đã ghi danh ở Hồ sơ 02 */try{const o=JSON.parse(localStorage.getItem('unr-player'));if(o&&o.pid){p={pid:o.pid};if(o.g_sahq){p.name=o.name;if(o.email)p.email=o.email;p.g_sahq=1}lbSet(p)}}catch(e){}}if(!p||typeof p!=='object')p={};if(!p.pid||!/^[a-z0-9]{8,40}$/.test(p.pid)){p.pid=(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/[^a-z0-9]/g,'');lbSet(p)}return p}
 function lbSet(p){try{localStorage.setItem('sahq-player',JSON.stringify(p))}catch(e){}}
+{const b=document.getElementById('cLB');if(b)b.onclick=()=>{try{sfx.click()}catch(e){}lbModal()}}
+function lbModal(){const q=lbP(),tm=x=>{x=+x||0;return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+ openModal(`<div class="lbm"><p class="kick" style="color:var(--neon)">Hồ sơ 02</p><h2>Bảng xếp hạng</h2><p class="dsub">Thứ hạng tính theo điểm và tốc độ phá án ở lần chơi đầu tiên.</p><div class="lbmbox"><p class="lbmine" id="lbMine">Đang tải…</p>
+ <form class="lbf lbmf" novalidate><label><span>Tên hiển thị trên bảng xếp hạng</span><input name="name" maxlength="24" autocomplete="nickname" value="${esc(q.name||'')}" placeholder="Ví dụ: Thám tử Mèo Đen"></label><label><span>Email <small>(không bắt buộc)</small></span><input name="email" type="email" inputmode="email" autocomplete="email" value="${esc(q.email||'')}" placeholder="ban@email.com"></label><p class="err" aria-live="polite"></p>
+ <div class="pbtns"><button class="btn primary" type="submit">${q.name?'Lưu':'Ghi danh'}</button><a class="btn ghost" href="${URL_HOME}#bang-xep-hang-02" target="_blank" rel="noopener">Xem Top 10</a></div></form></div></div>`,'narrow');
+ let D=null;const paint=d=>{D=d;const o=$('#lbMine'),t=$('#lbTop');if(!o)return;o.hidden=false;const tot=d.total||0,nm=lbP().name;
+  o.innerHTML=d.me?`${nm?`<b>${esc(nm)}</b> · `:''}Thứ <b>${d.me.rank}</b> / ${tot} người chơi`:d.held?`Kết quả của bạn đang chờ duyệt · ${tot} người chơi`:`Bạn chưa có thứ hạng. Phá xong vụ án lần đầu để lên bảng · ${tot} người chơi`;
+  const top=(d.top||[]).slice(0,10);if(t)t.innerHTML=top.length?top.map(r=>`<li class="${r.me?'me':''}"><i>${r.rank}</i><span>${esc(r.name)}</span><b>${r.score}</b><small>${tm(r.secs)}</small></li>`).join(''):'<li class="lbempty">Chưa có ai lên bảng. Bạn có thể là người đầu tiên.</li>'};
+ lbReq().then(paint).catch(()=>{const o=$('#lbMine');if(o)o.hidden=true});
+ const f=$('#dlg .lbmf'),m=f.querySelector('.err');f.onsubmit=async e=>{e.preventDefault();const iN=f.querySelector('[name=name]'),iE=f.querySelector('[name=email]'),n=iN.value.replace(/\s+/g,' ').trim(),em=iE.value.trim().toLowerCase();m.textContent='';
+  if(n.length<2){m.textContent='Tên cần ít nhất 2 ký tự.';iN.focus();return}
+  if(em&&!/^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/.test(em)){m.textContent='Email chưa đúng định dạng.';iE.focus();return}
+  const p=lbP(),btn=f.querySelector('[type=submit]');p.name=n.slice(0,24);if(em)p.email=em;p.g_sahq=1;lbSet(p);btn.disabled=true;btn.textContent='Đang lưu…';track('lb_profile',{email:!!em});
+  try{if(em)await lbReq({game:LB_GAME,pid:p.pid,name:p.name,email:em});if(D&&D.me)await lbReq({game:LB_GAME,pid:p.pid,name:p.name,score:0,secs:1});paint(await lbReq())}catch(x){}
+  btn.disabled=false;btn.textContent='Lưu';m.textContent='Đã lưu.'}}
 async function lbReq(body){const p=lbP();const r=await fetch(body?LB_API:`${LB_API}?game=${LB_GAME}&pid=${p.pid}`,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined);const j=await r.json();if(!j.ok)throw new Error(j.error||'err');return j}
 function lbCallBind(){const box=document.getElementById('lbCall');if(!box)return;lbReq().then(d=>{const n=document.getElementById('lbcN');if(n&&d&&d.total)n.textContent=` cùng ${d.total} người chơi`}).catch(()=>{});
  const f=box.querySelector('form'),m=f.querySelector('.err');f.onsubmit=e=>{e.preventDefault();const iN=f.querySelector('[name=name]'),iE=f.querySelector('[name=email]'),n=iN.value.replace(/\s+/g,' ').trim(),em=iE.value.trim().toLowerCase();
