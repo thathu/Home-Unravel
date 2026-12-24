@@ -547,6 +547,7 @@ body.office-on #office{display:block}
 #cBack:hover{opacity:1;color:var(--lamp)}
 @media(max-width:800px){#office .bg>img{object-position:72% 50%}#office .bg::after{background:linear-gradient(0deg,#05090af5 12%,#05090ab3 62%,#05090a80)}.obox{margin:auto}.ohai p{font-size:17px}}
 @media(max-width:600px){.ofile{padding:18px 14px 12px}.ofile .ostamp{right:40px;font-size:14px}.obrand small{font-size:13px}}
+@media(max-width:600px){#office .omenu{flex-wrap:nowrap;justify-content:center;gap:10px}#office .omenu button{font-size:clamp(13px,4.2vw,17px);padding:8px 2px;white-space:nowrap}}
 .tchips{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px}.tchips .chip{white-space:normal;text-align:left;width:100%;line-height:1.3;padding:8px 12px}
 
 /* ===== mở đầu dạng chat ===== */
@@ -1416,7 +1417,7 @@ function lbFormHTML(p,mode){const hd=mode==='gate';return `<form class="lbf" dat
  <p class="err" aria-live="polite"></p>
  <div class="pbtns"><button class="btn primary" type="submit">${hd?'Vào điều tra':'Ghi danh'}</button><a class="btn ghost lbtop" href="https://unravel-hosomat.vercel.app/#bang-xep-hang-01" target="_blank" rel="noopener">Xem Top 10</a></div></form>`}
 let lbThen=null;
-function askPlayer(then){const p=lbPlayer();if(p.name||window._lbSkip||(p.skipN||0)>=3){then();return}lbThen=then;openModal(`<div class="pform"><h2>Ghi danh điều tra viên</h2><p>Kết quả lượt phá án đầu tiên sẽ lên Bảng xếp hạng: điểm cao xếp trên, bằng điểm thì ai nhanh hơn xếp trên.</p>${lbFormHTML(p,'gate')}</div>`,'gate');setTimeout(()=>{const i=document.querySelector('.lbf input[name=name]');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},80)}
+function askPlayer(then){const p=lbPlayer();if(p.name||window._lbSkip||(p.skipN||0)>=3){then();return}lbThen=then;openModal(`<div class="pform"><h2>Ghi danh điều tra viên</h2><p>Kết quả lượt phá án đầu tiên sẽ lên Bảng xếp hạng: điểm cao xếp trên, bằng điểm thì ai nhanh hơn xếp trên.</p>${lbFormHTML(p,'gate')}</div>`,'gate');{const x=document.querySelector('#dlg .x');if(x){x.removeAttribute('data-close');x.setAttribute('data-lbskip','');x.setAttribute('aria-label','Bỏ qua, chơi ngay')}}setTimeout(()=>{const i=document.querySelector('.lbf input[name=name]');if(i&&matchMedia('(pointer:fine)').matches)i.focus()},80)}
 async function lbCall(body){const opt=body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined;const p=lbPlayer();const r=await fetch(body?LB_API:`${LB_API}?game=${LB_GAME}&pid=${p.pid}`,opt);const j=await r.json();if(!j.ok)throw new Error(j.error||'err');return j}
 function lbTable(d){const rows=d.top||[];if(!rows.length)return '<p class="lbmsg">Chưa có ai trên bảng. Phá án xong, bạn sẽ là người đầu tiên.</p>';
  let h='<table class="lbt">'+rows.map(r=>`<tr${r.me?' class="me"':''}><td>${r.rank}</td><td class="n">${esc(r.name)}${r.me?' (bạn)':''}</td><td class="s">${r.score}</td><td class="t">${fmtT(r.secs)}</td></tr>`).join('');
