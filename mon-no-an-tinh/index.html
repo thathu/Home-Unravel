@@ -1121,6 +1121,10 @@ body.tut-on #tut{display:flex}
 .dlg.gate .lbf .pbtns .btn{min-height:48px;padding:10px 20px;font:700 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
 .dlg.gate .lbf .pbtns .btn.primary{flex:1 1 auto;background:var(--lamp);border-color:var(--lamp);color:#1d1407}
 .dlg.gate .lbf .pbtns .btn.primary:hover{background:#ffd27a}
+.chip.ev{border-color:#e9b65c99;background:#e9b65c14;color:#f3e7cf}
+.chip.ev:hover:not(:disabled){background:#e9b65c26;border-color:#e9b65c}
+.chip.ev .evk{display:inline-block;margin-right:7px;padding:0 5px;background:#e9b65c;color:#1d1407;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
+.evhint{margin:6px 0 0;font-size:12.5px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -1480,7 +1484,7 @@ function present(cid){const sus=st.sus,p=SUS[sus];st.picker=false;if(st.busy)ret
   if(!spend()){st.log[sus].pop();renderTop();renderTalk();return}
   st.presented[key]=true;AU.sfx('present');track('present',{sus,clue:cid,hit:p.weak.includes(cid)});
   const r=p.present[cid];
-  if(r){const hit=p.weak.includes(cid);say(sus,'them',r.a);addNote(sus,r.n);if(hit)st.pressure[sus]++}
+  if(r){const hit=p.weak.includes(cid);say(sus,'them',r.a);addNote(sus,r.n);if(hit){st.pressure[sus]++;st.turns++;setTimeout(()=>toast('Chất vấn trúng điểm yếu · được hoàn 1 lượt'),400)}}
   else say(sus,'them',p.generic);
   if(!st.broken[sus]&&st.pressure[sus]>=p.breakAt){st.broken[sus]=true;setTimeout(()=>AU.sfx('crack'),500);say(sus,'sys',p.breakCue);say(sus,'them',p.breakText,'crack');addNote(sus,p.breakNote)}
   render()}
@@ -1499,7 +1503,7 @@ function freeAsk(text){text=text.trim();if(!text||st.busy)return;const sus=st.su
   if(st.turns<=0){toast('Đã hết lượt điều tra.');return}
   // hỏi xoáy vào manh mối đã có → coi như chất vấn
   for(const c of Object.keys(CLUE_KW)){if(CLUE_KW[c].some(k=>n.includes(k))&&p.weak.includes(c)){
-    if(st.clues.includes(c)){if(!st.presented[sus+':'+c]){say(sus,'you',text);spend();st.presented[sus+':'+c]=true;AU.sfx('present');const r=p.present[c];say(sus,'them',r.a);addNote(sus,r.n);st.pressure[sus]++;if(!st.broken[sus]&&st.pressure[sus]>=p.breakAt){st.broken[sus]=true;setTimeout(()=>AU.sfx('crack'),500);say(sus,'sys',p.breakCue);say(sus,'them',p.breakText,'crack');addNote(sus,p.breakNote)}render();return}}
+    if(st.clues.includes(c)){if(!st.presented[sus+':'+c]){say(sus,'you',text);spend();st.presented[sus+':'+c]=true;AU.sfx('present');const r=p.present[c];say(sus,'them',r.a);addNote(sus,r.n);st.pressure[sus]++;st.turns++;setTimeout(()=>toast('Chất vấn trúng điểm yếu · được hoàn 1 lượt'),400);if(!st.broken[sus]&&st.pressure[sus]>=p.breakAt){st.broken[sus]=true;setTimeout(()=>AU.sfx('crack'),500);say(sus,'sys',p.breakCue);say(sus,'them',p.breakText,'crack');addNote(sus,p.breakNote)}render();return}}
     else if(!AI.on){say(sus,'you',text);spend();say(sus,'them',p.noProof);AU.sfx('ask');render();return}}}
   // khớp chủ đề
   let best=null,bs=0;for(const t of p.topics){if(t.req&&!st.clues.includes(t.req))continue;const s=t.kw.reduce((a,k)=>a+(n.includes(k)?k.length:0),0);if(s>bs){bs=s;best=t}}
@@ -1532,7 +1536,7 @@ function viewCase(){return `<div class="case1">${photo('shop',{tag:'Hiện trư�
  <button class="bbprev" id="bBB" aria-label="Mở biên bản khám nghiệm hiện trường"><div class="bbscale">${bbDoc()}</div><span class="zoomhint">Biên bản khám nghiệm hiện trường<small>Bấm để phóng to và đọc toàn bộ</small></span></button></div>
  <h3 class="sec">Người liên quan</h3>
  <div class="people">${Object.entries(SUS).map(([k,x])=>`<div class="pcard">${photo(k)}<div class="pinfo"><b>${x.name}</b><span>${x.age}</span><span class="muted">${x.role}</span></div></div>`).join('')}</div>
- <p class="small muted" style="margin-top:18px">Bạn có <b>10 lượt điều tra</b>: mỗi lần khám sơ bộ, mỗi câu hỏi, mỗi lần đưa manh mối ra chất vấn tốn 1 lượt. Khám kỹ thì không mất lượt.</p>
+ <p class="small muted" style="margin-top:18px">Bạn có <b>10 lượt điều tra</b>: mỗi lần khám sơ bộ, mỗi câu hỏi, mỗi lần đưa manh mối ra chất vấn tốn 1 lượt. Khám kỹ thì không mất lượt. Nhân vật chỉ khai thêm khi bị đối chất, và đưa trúng điểm yếu thì được hoàn lại lượt.</p>
  ${nav('', 'scene','Sang bước 2: Khám hiện trường')}`}
 function clueCard(c){const C=CLUES[c];return `<div class="cluepaper">${photo(c)}<div class="tx"><b>${c} · ${esc(C.t)}</b><p>${esc(C.d)}</p></div></div>`}
 function viewScene(){const cur=st.loc||LOCS[0].id,L=LOCS.find(x=>x.id===cur),v=st.visited[cur]||0,found=st.clues.filter(c=>CLUES[c].loc===cur),stat=x=>({0:'Chưa khám',1:'Đã khám sơ bộ',2:'✓ Đã khám kỹ'})[st.visited[x]||0];
@@ -1548,14 +1552,18 @@ function calmBar(k,mini){return "";const v=calmVal(k),from=(st.calmShown&&st.cal
  return `<span class="calm ${mini?'mini':''} ${st.broken[k]?'gone':''}" title="Độ bình tĩnh: ${lbl}"><span class="cl">${mini?'':'Độ bình tĩnh · '}${lbl}</span><span class="ct"><i data-k="${k}" data-to="${v}" style="width:${from*100}%"></i></span></span>`}
 function animCalm(){st.calmShown=st.calmShown||{};document.querySelectorAll('.calm i[data-k]').forEach(el=>{const to=+el.dataset.to;requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.width=(to*100)+'%'}));st.calmShown[el.dataset.k]=to})}
 function viewTalk(){const id=st.sus,p=SUS[id];if(!st.log[id].length)say(id,'them',id==='ong_vu'&&st.vuConf&&st.ending!=='wrong_vu'?VU_OPEN2:p.open);
- const chipArr=p.topics.filter(t=>!t.req||st.clues.includes(t.req)).map(t=>{const a=st.asked[id+':'+t.id];return {a,h:`<button class="chip ${a?'asked':''}" data-ask="${t.id}" ${(!a&&st.turns<=0)||st.busy?'disabled':''}>${esc(t.q)}${a?' <span class="cost">✓ đã hỏi</span>':' <span class="cost">−1</span>'}</button>`}});
+ const evIds=st.clues.filter(c=>p.present&&p.present[c]&&!st.presented[id+':'+c]).sort((x,y)=>(+x.slice(1))-(+y.slice(1)));
+ const evArr=evIds.map(c=>({a:false,h:`<button class="chip ev" data-present="${c}" ${st.turns<=0||st.busy?'disabled':''}><span class="evk">Đối chất</span>Đưa ${c} · ${esc(CLUES[c].t)} ra hỏi <span class="cost">−1</span></button>`}));
+ const tpAll=p.topics.filter(t=>!t.req||st.clues.includes(t.req)),tpSort=[...tpAll.filter(t=>t.req),...tpAll.filter(t=>!t.req)];
+ const chipArr=evArr.concat(tpSort.map(t=>{const a=st.asked[id+':'+t.id];return {a,h:`<button class="chip ${a?'asked':''}" data-ask="${t.id}" ${(!a&&st.turns<=0)||st.busy?'disabled':''}>${esc(t.q)}${a?' <span class="cost">✓ đã hỏi</span>':' <span class="cost">−1</span>'}</button>`}}));
+ const evHint=evArr.length?'':`<p class="evhint">${st.clues.length?'Chưa có vật chứng nào để chất vấn người này. Khám thêm hiện trường hoặc hỏi người khác.':'Nhân vật chỉ khai thêm khi bị đối chất. Khám hiện trường để có bằng chứng.'}</p>`;
  const QP=2;st.qi=st.qi||{};if(st.qi[id]==null){const f=chipArr.findIndex(c=>!c.a);st.qi[id]=f<0?0:Math.floor(f/QP)}const qn=chipArr.length,pages=Math.max(1,Math.ceil(qn/QP)),qi=Math.min(st.qi[id],pages-1);st.qi[id]=qi;
  const chips=MOBQ.matches&&qn?qSwipe('m:'+id,chipArr.map(c=>c.h).join('')):qn?`<button class="qnav" data-qnav="-1" aria-label="Câu trước" ${qi<=0?'disabled':''}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="qone">${chipArr.slice(qi*QP,qi*QP+QP).map(c=>c.h).join('')}</div><button class="qnav" data-qnav="1" aria-label="Câu sau" ${qi>=pages-1?'disabled':''}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><span class="qcount">${qi+1}/${pages}</span>`:'';
  const pk=st.picker?`<div class="picker">${st.clues.length?st.clues.map(c=>`<button data-present="${c}">${photo(c,{thumb:true})}<span><b>${c}</b> · ${esc(CLUES[c].t)}${st.presented[id+':'+c]?' <span class="cost">(đã đưa)</span>':''}</span></button>`).join(''):'<span class="small muted">Chưa có manh mối nào. Hãy khám hiện trường trước.</span>'}</div>`:'';
  return `<div class="suspects">${Object.entries(SUS).map(([k,s])=>`<button class="sus" data-sus="${k}" aria-pressed="${k===id}" title="${esc(s.role)}">${photo(k,{thumb:true})}<span class="sinfo"><b>${s.name}</b>${calmBar(k,true)}</span></button>`).join('')}</div>
  <div class="interro"><div class="pcol">${photo(id,{fit:true})}<p class="small pbio"><b>${p.name}</b> · ${p.age} · cao ${p.h}<br><span class="muted">${p.bio}</span></p>${calmBar(id,false)}</div>
  <div class="tcol"><div class="chat" id="chat" aria-live="polite">${st.log[id].map((m,i)=>`<div class="msg ${m.who} ${m.cls||''}" data-i="${i}">${esc(m.text)}</div>`).join('')}</div>
- <div class="chips ${MOBQ.matches?'qmobw':'qcar'}">${chips}</div>
+ <div class="chips ${MOBQ.matches?'qmobw':'qcar'}">${chips}</div>${evHint}
  <form class="ask" id="askf"><input id="q" placeholder="Hỏi tự do… (−1 lượt)" autocomplete="off" ${st.turns<=0||st.busy?'disabled':''}><button class="btn" ${st.turns<=0||st.busy?'disabled':''}>Hỏi</button><button type="button" class="btn primary" id="bPresent" aria-expanded="${!!st.picker}" ${st.busy?'disabled':''}>Đưa manh mối ra chất vấn<svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></form>${pk}
  ${AI.on?'<p class="small muted" style="margin-top:8px">Câu hỏi tự do đang do AI trả lời trong vai nhân vật.</p>':''}</div></div>${nav('scene','verdict','Sang bước 4: Kết luận')}`}
 const MOBQ=window.matchMedia('(max-width:700px)');
@@ -1826,7 +1834,7 @@ function showIntro(then,kind='main'){ip=0;introThen=then;introKind=kind;IS=kind=
 function paintIntro(){$('#iNum').textContent=(ip+1)+'/'+IS.length+' · '+IS[ip][0];$('#iText').textContent=IS[ip][1];$('#iNext').textContent=ip<IS.length-1?'Tiếp':(introKind==='pro'?'Vào phòng làm việc':'Vào hồ sơ');AU.sfx('paper');$('#iNext').focus()}
 function endIntro(){const pro=introKind==='pro';track((pro?'prologue_':'intro_')+(ip<IS.length-1?'skip':'done'));document.body.classList.remove('intro-on');store.set(pro?'mnat-prologue':'mnat-introSeen',true);if(introThen)introThen()}
 function enterGame(){gameActive=true;document.body.classList.remove('cover-on','intro-on','office-on');render()}
-const HELP=`<h2>Hướng dẫn chơi</h2><p style="margin:0 0 10px">Bạn là điều tra viên. Có <b>10 lượt</b> để tìm ra sự thật.</p><ol style="padding-left:20px;line-height:1.7;margin:0 0 10px"><li><b>Hồ sơ</b>: đọc vụ án.</li><li><b>Hiện trường</b>: khám tìm vật chứng. Khám sơ bộ tốn 1 lượt, khám kỹ thì không.</li><li><b>Thẩm vấn</b>: hỏi hoặc đưa vật chứng ra chất vấn. Mỗi lần tốn 1 lượt.</li><li><b>Kết luận</b>: chỉ ra chuyện gì đã xảy ra. Bạn có 3 lần ký.</li></ol><p class="small muted" style="margin:0 0 14px">Mọi manh mối và lời khai tự lưu trong mục Ghi chú (nút Kết luận ở góc trên). Lần đầu chơi? Bắt đầu từ <b>Vụ án 01</b> ở phòng làm việc.</p><button class="btn lamp" data-close>Đã hiểu</button>`;
+const HELP=`<h2>Hướng dẫn chơi</h2><p style="margin:0 0 10px">Bạn là điều tra viên. Có <b>10 lượt</b> để tìm ra sự thật.</p><ol style="padding-left:20px;line-height:1.7;margin:0 0 10px"><li><b>Hồ sơ</b>: đọc vụ án.</li><li><b>Hiện trường</b>: khám tìm vật chứng. Khám sơ bộ tốn 1 lượt, khám kỹ thì không.</li><li><b>Thẩm vấn</b>: hỏi hoặc đưa vật chứng ra chất vấn. Mỗi lần tốn 1 lượt. Nhân vật chỉ khai thêm khi bị đối chất. Đưa trúng điểm yếu thì được hoàn lại lượt.</li><li><b>Kết luận</b>: chỉ ra chuyện gì đã xảy ra. Bạn có 3 lần ký.</li></ol><p class="small muted" style="margin:0 0 14px">Mọi manh mối và lời khai tự lưu trong mục Ghi chú (nút Kết luận ở góc trên). Lần đầu chơi? Bắt đầu từ <b>Vụ án 01</b> ở phòng làm việc.</p><button class="btn lamp" data-close>Đã hiểu</button>`;
 $('#cResume').addEventListener('click',()=>{AU.init();const o=loadSave();if(o){st=Object.assign(fresh(),o);Object.values(st.log).forEach(l=>l.forEach(m=>m.fresh=false));st.calmShown={};track('resume',{step:st.tab,turns:st.turns})}enterGame()});
 $('#cStart').addEventListener('click',()=>{AU.init();if(loadSave()){st=fresh();clearSave()}track('game_start');askPlayer(()=>{if(store.get('mnat-introSeen'))enterGame();else showIntro(enterGame)})});
 $('#cIntro').addEventListener('click',()=>{AU.init();showIntro(showCover)});
@@ -1875,7 +1883,7 @@ function tAutoCoach(){const s=ts.step;
  if(s==='brief')return 'Cô Kim nghi ngờ Duy: nợ tiền, lại giữ chìa tủ. Mình thì cần bằng chứng. Đọc hồ sơ rồi xuống tiệm.';
  if(s==='scene')return ts.visit===0?'Đến nơi rồi. Khám sơ bộ mất một lượt, mà lượt thì có hạn, nên tính cho kỹ. Bấm <b>Khám sơ bộ</b> đi.':ts.visit===1?'Bấm vào từng thứ mà xem cho kỹ. Để ý nhé: nhẫn không mất, mà bị <b>tráo</b>. Còn gì lăn dưới gầm tủ, chân ghế thì phải <b>Khám kỹ</b> mới thấy. Khám kỹ không mất lượt đâu.':'Được rồi. Vật chứng nằm hết trong <b>Ghi chú</b>, nút ở góc trên ấy. Giờ đi gặp ba người có mặt chiều nay.';
  if(s==='talk'){if(ts.broken)return 'Thấy chưa, anh ta tự vấp rồi: lúc nãy bảo đến tay không, giờ lại nhận có mua nhẫn mỹ ký. Thế chiếc nhẫn đấy đâu rồi? Tự nối lại rồi sang <b>Kết luận</b>.';
-  if(ts.asked['toan:carry'])return 'Anh Toàn bảo đến tay không. Trong đống vật chứng, có cái nào nói ngược lại không? Bấm <b>Đưa vật chứng ra chất vấn</b> rồi chọn.';
+  if(ts.asked['toan:carry'])return 'Anh Toàn bảo đến tay không. Trong đống vật chứng, có cái nào nói ngược lại không? Bấm một nút <b>Đối chất</b> ở hàng gợi ý, hoặc <b>Đưa vật chứng ra chất vấn</b> rồi chọn. Đưa trúng điểm yếu thì được hoàn lại lượt.';
   if(ts.asked['duy:debt'])return 'Câu của Duy đáng nghĩ đấy. Thử nghĩ xem: ai mới phải dùng đến cách <b>đánh tráo</b>? Hỏi tiếp anh Toàn đi.';
   return 'Mỗi câu hỏi mất một lượt, lời khai tự ghi vào Ghi chú. Hỏi từng người, nghe xem ai nói điều gì mà vật chứng kiểm tra được.'}
  if(s==='verdict')return ts.solved?'Chuẩn. Có căn cứ thì mới ký được.':'Ba câu thôi, đủ căn cứ thì ký. Sai cũng không sao, vụ này cậu được ký lại.';return ''}
@@ -1899,12 +1907,15 @@ function tRender(){if(!ts)return;
   ${ts.visit===0?`<button class="btn lamp big" data-texam="1">Khám sơ bộ <span class="cost">−1 lượt</span></button>`:ts.visit===1?`<button class="btn big" data-texam="2" style="margin-top:12px">Khám kỹ <span class="cost free">Không tốn lượt</span></button>`:''}</div></div>`;
   n=nav('brief','talk','Sang Thẩm vấn',ts.visit>=2,'Khám kỹ hiện trường trước đã')}
  else if(ts.step==='talk'){const id=ts.sus,p=TSUS[id];if(!ts.log[id].length)tSay(id,'them',p.open);
-  const chips=p.topics.filter(t=>!t.req||ts.clues.includes(t.req)).map(t=>{const a=ts.asked[id+':'+t.id];return `<button class="chip ${a?'asked':''}" data-task="${t.id}">${esc(t.q)}${a?' <span class="cost">✓ đã hỏi</span>':' <span class="cost">−1</span>'}</button>`}).join('');
+  ts.presented=ts.presented||{};const tEv=ts.clues.filter(c=>((p.present&&p.present[c])||p.breakOn===c)&&!ts.presented[id+':'+c]).sort((x,y)=>(+x.slice(1))-(+y.slice(1)));
+  const tTp=p.topics.filter(t=>!t.req||ts.clues.includes(t.req)),tTs=[...tTp.filter(t=>t.req),...tTp.filter(t=>!t.req)];
+  const chips=tEv.map(c=>`<button class="chip ev" data-tpresent="${c}"><span class="evk">Đối chất</span>Đưa ${c} · ${esc(TCL[c].t)} ra hỏi <span class="cost">−1</span></button>`).join('')+tTs.map(t=>{const a=ts.asked[id+':'+t.id];return `<button class="chip ${a?'asked':''}" data-task="${t.id}">${esc(t.q)}${a?' <span class="cost">✓ đã hỏi</span>':' <span class="cost">−1</span>'}</button>`}).join('');
+  const tHint=tEv.length?'':`<p class="evhint">${ts.clues.length?'Chưa có vật chứng nào để chất vấn người này. Khám thêm hiện trường hoặc hỏi người khác.':'Nhân vật chỉ khai thêm khi bị đối chất. Khám hiện trường để có bằng chứng.'}</p>`;
   const pk=ts.picker?`<div class="picker">${ts.clues.map(c=>`<button data-tpresent="${c}">${tPhoto(c,true)}<span><b>${c}</b> · ${esc(TCL[c].t)}</span></button>`).join('')}</div>`:'';
   h=`<div class="suspects">${Object.entries(TSUS).map(([k,s])=>`<button class="sus" data-tsus="${k}" aria-pressed="${k===id}">${photo(s.img,{thumb:true})}<span class="sinfo"><b>${s.name}</b><span class="small muted">${s.role}</span></span></button>`).join('')}</div>
   <div class="interro"><div class="pcol">${photo(p.img,{fit:true})}<p class="small pbio"><b>${p.name}</b> · ${p.age} · cao ${p.h}<br><span class="muted">${p.bio}</span></p></div>
   <div class="tcol"><div class="chat" id="tchat" aria-live="polite">${ts.log[id].map(m=>{const f=m.fresh;m.fresh=false;return `<div class="msg ${m.who} ${m.cls}${f?' new':''}">${esc(m.text)}</div>`}).join('')}</div>
-  <div class="tqrow"><div class="tchips qmob${matchMedia('(max-width:600px)').matches?'':' qone'}">${chips?qSwipe('t:'+id,chips):''}</div>
+  <div class="tqrow"><div class="tchips qmob${matchMedia('(max-width:600px)').matches?'':' qone'}">${chips?qSwipe('t:'+id,chips):''}</div>${tHint}
   <form class="ask" onsubmit="return false"><button type="button" class="btn primary" data-tpick="1" aria-expanded="${!!ts.picker}">Đưa vật chứng ra chất vấn <span class="cost">−1</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></form></div>${pk}</div></div>`;
   n=nav('scene','verdict','Sang Kết luận',ts.broken,'Hãy làm lời khai của ai đó sụp trước')}
  else if(ts.step==='verdict'){const a=ts.ans,r=(name,val,label)=>`<label class="opt"><input type="radio" name="${name}" value="${val}" ${a[name]===val?'checked':''}><span>${label}</span></label>`;
@@ -1921,8 +1932,8 @@ function tCaseHTML(){return `<div class="tcase"><div class="mono vtag" style="co
 function tGo(k){const i=TSTEPS.findIndex(x=>x[0]===k);if(i<0||i>ts.max)return;ts.step=k;ts.picker=false;AU.sfx('paper');tRender()}
 function tExam(lv){if(lv===1)tSpend();AU.sfx('paper');const add=TLV[lv];add.forEach(c=>{if(!ts.clues.includes(c))ts.clues.push(c)});ts.visit=lv;track('tut_examine',{lv});toast(`Đã thêm ${add.length} vật chứng vào Ghi chú.`+(lv===1?' Có câu hỏi mới để thẩm vấn.':''));tRender()}
 function tAsk(qid){const id=ts.sus,p=TSUS[id],t=p.topics.find(x=>x.id===qid);if(!t)return;const key=id+':'+qid;if(ts.asked[key]){toast('Câu này đã hỏi rồi.');return}tSpend();ts.asked[key]=true;AU.sfx('ask');tSay(id,'you',t.q);tSay(id,'them',t.a);tNote(id,t.n);tRender()}
-function tPresent(c){const id=ts.sus,p=TSUS[id];tSpend();ts.picker=false;AU.sfx('present');tSay(id,'present','[Đưa ra '+c+' · '+TCL[c].t+']');
- if(p.breakOn===c&&!ts.broken){ts.broken=true;tSay(id,'sys',p.cue);tSay(id,'them',p.breakText,'crack');tNote(id,p.breakNote,'ct');ts.max=Math.max(ts.max,3);setTimeout(()=>AU.sfx('crack'),250);track('tut_break')}
+function tPresent(c){const id=ts.sus,p=TSUS[id];ts.presented=ts.presented||{};const again=ts.presented[id+':'+c];if(!again)tSpend();ts.presented[id+':'+c]=1;ts.picker=false;AU.sfx('present');tSay(id,'present','[Đưa ra '+c+' · '+TCL[c].t+']');
+ if(p.breakOn===c&&!ts.broken){ts.broken=true;if(!again){ts.turns++;setTimeout(()=>toast('Chất vấn trúng điểm yếu · được hoàn 1 lượt'),400)}tSay(id,'sys',p.cue);tSay(id,'them',p.breakText,'crack');tNote(id,p.breakNote,'ct');ts.max=Math.max(ts.max,3);setTimeout(()=>AU.sfx('crack'),250);track('tut_break')}
  else{tSay(id,'them',(p.present&&p.present[c])||'(Im lặng.)');if(!ts.broken)ts.coach='Cái này chưa đụng được gì vào lời khai của '+p.name+'. Thử món khác, hoặc hỏi thêm đã.'}
  tRender()}
 function tSign(){const fd=new FormData($('#tvf'));ts.ans={who:fd.get('who'),why:fd.get('why'),ev:fd.get('ev')};const {who,why,ev}=ts.ans;if(!who||!why||!ev){toast('Hãy trả lời cả ba câu.');return}ts.tries++;
