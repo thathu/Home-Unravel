@@ -1125,6 +1125,12 @@ body.tut-on #tut{display:flex}
 .chip.ev:hover:not(:disabled){background:#e9b65c26;border-color:#e9b65c}
 .chip.ev .evk{display:inline-block;margin-right:7px;padding:0 5px;background:#e9b65c;color:#1d1407;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
 .evhint{margin:6px 0 0;font-size:12.5px;color:var(--mute)}
+.hbrand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#ede6d6}
+.hbrand img{width:46px;height:46px;transform:rotate(-8deg);transition:transform .25s}
+.hbrand:hover img{transform:rotate(0) scale(1.05)}
+.hbrand b{display:block;font:800 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.hbrand small{display:block;margin-top:3px;font:600 11.5px/1 "Barlow Condensed",sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#e0473a}
+@media(max-width:640px){.hbrand img{width:38px;height:38px}.hbrand b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -1139,7 +1145,7 @@ body.tut-on #tut{display:flex}
 </div></section>
 <section id="office" aria-label="Phòng làm việc của đội điều tra"><div class="bg"><img src="img/desk.jpg" alt=""></div>
   <div class="cv">
-    <div class="cvtop"><div class="cvl"><a class="hhome" href="https://unravel-hosomat.vercel.app/" data-home="office" aria-describedby="homeTip"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>Unravel</span><span class="htip" id="homeTip" role="tooltip">Về trang chủ Unravel<br><small>Xem tất cả vụ án, kể cả vụ sắp ra mắt</small></span></a><span class="loc">Đội Điều tra tổng hợp · Công an TP Hà Nội</span></div><button class="cvsnd snd" id="oSnd" aria-label="Tắt âm thanh" title="Tắt âm thanh"></button></div>
+    <div class="cvtop"><div class="cvl"><a class="hbrand" href="https://unravel-hosomat.vercel.app/" data-home="office" aria-label="Unravel - Hồ sơ mật, về trang chủ"><img src="img/unravel-logo.png" alt=""><span><b>Unravel</b><small>Hồ sơ mật</small></span></a><span class="loc">Đội Điều tra tổng hợp · Công an TP Hà Nội</span></div><button class="cvsnd snd" id="oSnd" aria-label="Tắt âm thanh" title="Tắt âm thanh"></button></div>
     <div class="desk">
       <div class="dkick">Hồ sơ số 01</div>
       <div class="dhint" id="oHint">Chọn một vụ án để mở</div>
@@ -1915,8 +1921,8 @@ function tRender(){if(!ts)return;
   h=`<div class="suspects">${Object.entries(TSUS).map(([k,s])=>`<button class="sus" data-tsus="${k}" aria-pressed="${k===id}">${photo(s.img,{thumb:true})}<span class="sinfo"><b>${s.name}</b><span class="small muted">${s.role}</span></span></button>`).join('')}</div>
   <div class="interro"><div class="pcol">${photo(p.img,{fit:true})}<p class="small pbio"><b>${p.name}</b> · ${p.age} · cao ${p.h}<br><span class="muted">${p.bio}</span></p></div>
   <div class="tcol"><div class="chat" id="tchat" aria-live="polite">${ts.log[id].map(m=>{const f=m.fresh;m.fresh=false;return `<div class="msg ${m.who} ${m.cls}${f?' new':''}">${esc(m.text)}</div>`}).join('')}</div>
-  <div class="tqrow"><div class="tchips qmob${matchMedia('(max-width:600px)').matches?'':' qone'}">${chips?qSwipe('t:'+id,chips):''}</div>${tHint}
-  <form class="ask" onsubmit="return false"><button type="button" class="btn primary" data-tpick="1" aria-expanded="${!!ts.picker}">Đưa vật chứng ra chất vấn <span class="cost">−1</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></form></div>${pk}</div></div>`;
+  <div class="tqrow"><div class="tchips qmob${matchMedia('(max-width:600px)').matches?'':' qone'}">${chips?qSwipe('t:'+id,chips):''}</div>
+  <form class="ask" onsubmit="return false"><button type="button" class="btn primary" data-tpick="1" aria-expanded="${!!ts.picker}">Đưa vật chứng ra chất vấn <span class="cost">−1</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></form></div>${tHint}${pk}</div></div>`;
   n=nav('scene','verdict','Sang Kết luận',ts.broken,'Hãy làm lời khai của ai đó sụp trước')}
  else if(ts.step==='verdict'){const a=ts.ans,r=(name,val,label)=>`<label class="opt"><input type="radio" name="${name}" value="${val}" ${a[name]===val?'checked':''}><span>${label}</span></label>`;
   h=`<form id="tvf" class="tq"><fieldset><legend>1. Ai đã đánh tráo chiếc nhẫn?</legend>${r('who','duy','Duy, nhân viên bán hàng')}${r('who','toan','Anh Toàn, khách lúc 14:30')}${r('who','mai','Chị Mai, khách lúc 15:10')}</fieldset>
