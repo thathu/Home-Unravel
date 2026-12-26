@@ -1,28 +1,26 @@
 // Phòng chơi 2 người: chia sẻ trạng thái hiện tại, các mốc vừa đạt và kết thúc chung giữa Trợ lý và Thám tử.
-// Dùng chung Upstash với api/lb.js. Mỗi phòng tự xoá sau 24 giờ.
+// Dùng chung Supabase với api/lb.js. Phòng không hoạt động quá 24 giờ thì tự xoá.
 // POST { room, role, st:{part,step,name}, ev:[{k,t}], since, ending? }
 //  -> { ok, mem:{tl,tt}, ev:[{role,k,t,at}], n, ending, t0, now }
 
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const TTL = 86400;
+const SB = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+const SK = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-async function redis(cmds) {
-  const r = await fetch(URL_ + '/pipeline', {
+async function rpc(fn, args) {
+  const r = await fetch(SB + '/rest/v1/rpc/' + fn, {
     method: 'POST',
-    headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' },
-    body: JSON.stringify(cmds)
+    headers: { apikey: SK, Authorization: 'Bearer ' + SK, 'Content-Type': 'application/json' },
+    body: JSON.stringify(args)
   });
-  if (!r.ok) throw new Error('redis ' + r.status);
-  const j = await r.json();
-  return j.map(x => { if (x.error) throw new Error(x.error); return x.result; });
+  const t = await r.text();
+  if (!r.ok) throw new Error('supabase ' + r.status + ' ' + t.slice(0, 300));
+  return t ? JSON.parse(t) : null;
 }
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n);
-const parse = s => { try { return JSON.parse(s); } catch (e) { return null; } };
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (!URL_ || !TOKEN) return res.status(503).json({ ok: false, error: 'not_configured' });
+  if (!SB || !SK) return res.status(503).json({ ok: false, error: 'not_configured' });
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   try {
     const b = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
@@ -30,41 +28,32 @@ export default async function handler(req, res) {
     const role = b.role === 'tl' || b.role === 'tt' ? b.role : null;
     if (!room || !role) return res.status(400).json({ ok: false, error: 'bad_request' });
 
-    // giới hạn: 2400 lượt / giờ / IP (máy hỏi mỗi 3 giây = 1200 lượt / giờ)
     const ip = clean((req.headers['x-forwarded-for'] || '').split(',')[0] || 'x', 60);
-    const [n0] = await redis([['INCR', 'rlrm:' + ip], ['EXPIRE', 'rlrm:' + ip, '3600', 'NX']]);
-    if (n0 > 2400) return res.status(429).json({ ok: false, error: 'rate_limited' });
-
-    const K = 'room:' + room, E = K + ':ev', now = Date.now();
+    const now = Date.now();
     const st = b.st || {};
     const me = { part: Math.max(0, Math.min(9, +st.part || 0)), step: clean(st.step, 80), ch1: clean(st.ch1, 8), ch2: clean(st.ch2, 8), pend: clean(st.pend, 4), sug1: clean(st.sug1, 8), sug2: clean(st.sug2, 8), ch3: clean(st.ch3, 8), sug3: clean(st.sug3, 8), at: now };
     const evs = (Array.isArray(b.ev) ? b.ev : []).slice(0, 20)
-      .map(e => JSON.stringify({ role, k: clean(e && e.k, 24), t: clean(e && e.t, 140), at: now }));
-    // t0: lúc người đầu tiên vào phòng, dùng để tính thời gian phá án chung cho cả đội
-    const cmds = [['HSET', K, role, JSON.stringify(me)], ['HSETNX', K, 't0', String(now)]];
-    if (evs.length) cmds.push(['RPUSH', E, ...evs]);
-    if (b.ending && typeof b.ending === 'object') {
-      const en = b.ending, okE = ['good', 'mid', 'bad'].includes(en.e);
-      if (okE) cmds.push(['HSETNX', K, 'ending', JSON.stringify({
-        e: en.e, by: role,
-        ch1: clean(en.ch1, 8), ch2: clean(en.ch2, 8), bribe: clean(en.bribe, 8), signedHN: !!en.signedHN, at: now
-      })]);
+      .map(e => ({ role, k: clean(e && e.k, 24), t: clean(e && e.t, 140), at: now }));
+    let ending = null;
+    if (b.ending && typeof b.ending === 'object' && ['good', 'mid', 'bad'].includes(b.ending.e)) {
+      const en = b.ending;
+      ending = { e: en.e, by: role, ch1: clean(en.ch1, 8), ch2: clean(en.ch2, 8), bribe: clean(en.bribe, 8), signedHN: !!en.signedHN, at: now };
     }
     const since = Math.max(0, Math.floor(+b.since || 0));
-    cmds.push(['EXPIRE', K, String(TTL)], ['EXPIRE', E, String(TTL)], ['HGETALL', K], ['LRANGE', E, String(since), '-1'], ['LLEN', E]);
-    const out = await redis(cmds);
-    const all = out[out.length - 3] || [], list = out[out.length - 2] || [], n = out[out.length - 1] || 0;
-    const h = {}; for (let i = 0; i < all.length; i += 2) h[all[i]] = parse(all[i + 1]);
+    // t0: lúc người đầu tiên vào phòng, dùng để tính thời gian phá án chung cho cả đội
+    const out = await rpc('unr_room', { p_room: room, p_role: role, p_me: me, p_evs: evs, p_ending: ending, p_since: since, p_now: now, p_ip: ip });
+    if (out && out.rate_limited) return res.status(429).json({ ok: false, error: 'rate_limited' });
     return res.status(200).json({
       ok: true,
-      mem: { tl: h.tl || null, tt: h.tt || null },
-      ev: list.map(parse).filter(Boolean),
-      n,
-      ending: h.ending || null,
-      t0: +h.t0 || now,
+      mem: { tl: (out.mem && out.mem.tl) || null, tt: (out.mem && out.mem.tt) || null },
+      ev: out.ev || [],
+      n: out.n || 0,
+      ending: out.ending || null,
+      t0: +out.t0 || now,
       now
     });
   } catch (e) {
+    console.error(e);
     return res.status(500).json({ ok: false, error: 'server' });
   }
 }

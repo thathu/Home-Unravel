@@ -1,43 +1,44 @@
-// Đánh giá cuối game (sao, có giới thiệu cho bạn bè không, góp ý) — lưu vào Upstash Redis
-// Dùng chung biến môi trường với api/lb.js: KV_REST_API_URL + KV_REST_API_TOKEN, LB_ADMIN_KEY
+// Đánh giá cuối game (sao, có giới thiệu cho bạn bè không, góp ý) — lưu vào Supabase
+// Dùng chung biến môi trường với api/lb.js: SUPABASE_URL + SUPABASE_SECRET_KEY, LB_ADMIN_KEY
 // Tải về: /api/fb?export=csv&key=LB_ADMIN_KEY            (mọi game)
 //         /api/fb?export=csv&game=sahq&key=LB_ADMIN_KEY  (một game)
 
-const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const TOKEN = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const SB = (process.env.SUPABASE_URL || '').replace(/\/+$/, '');
+const SK = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
 const GAMES = { mnat: 'Món nợ ân tình', sahq: 'Sau ánh hào quang' };
 const RECS = { yes: 'Có', maybe: 'Có thể', no: 'Không' };
 // Cảm nhận về game (chọn nhiều)
 const FEEL = { hook: 'Cuốn quá', fun: 'Thú vị', easy: 'Dễ đoán', hard: 'Khó điên', long: 'Hơi dài', meh: 'Chưa hay lắm' };
 
-async function redis(cmds) {
-  const r = await fetch(URL_ + '/pipeline', {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + TOKEN, 'Content-Type': 'application/json' },
-    body: JSON.stringify(cmds)
+async function sb(path, opt = {}) {
+  const r = await fetch(SB + '/rest/v1/' + path, {
+    method: opt.method || 'GET',
+    headers: { apikey: SK, Authorization: 'Bearer ' + SK, 'Content-Type': 'application/json', ...(opt.headers || {}) },
+    body: opt.body === undefined ? undefined : JSON.stringify(opt.body)
   });
-  if (!r.ok) throw new Error('redis ' + r.status);
-  const j = await r.json();
-  return j.map(x => { if (x.error) throw new Error(x.error); return x.result; });
+  const t = await r.text();
+  if (!r.ok) throw new Error('supabase ' + r.status + ' ' + t.slice(0, 300));
+  return t ? JSON.parse(t) : null;
 }
+// danh sách góp ý của một game (mỗi phần tử là bản ghi {stars, rec, feel, text, ending, score, mode, at})
+const rpc = (fn, args) => sb('rpc/' + fn, { method: 'POST', body: args });
+const fbRows = async g => ((await sb('feedback?select=data&game=eq.' + g + '&order=at.desc')) || []).map(r => r.data).filter(Boolean);
 
 const clean = (s, n) => String(s || '').replace(/[\u0000-\u0009\u000b-\u001f<>]/g, '').trim().slice(0, n);
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (!URL_ || !TOKEN) return res.status(503).json({ ok: false, error: 'not_configured' });
+  if (!SB || !SK) return res.status(503).json({ ok: false, error: 'not_configured' });
   try {
     const q = req.query || {};
     if (req.method === 'GET' && q.export === 'csv') {
       if (!process.env.LB_ADMIN_KEY || q.key !== process.env.LB_ADMIN_KEY) return res.status(401).send('Sai mật khẩu');
       const games = GAMES[q.game] ? [q.game] : Object.keys(GAMES);
-      const all = await redis(games.map(g => ['HGETALL', 'fb:' + g]));
+      const all = await Promise.all(games.map(fbRows));
       const f = v => { let t = String(v ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
       let csv = '﻿game,sao,gioi_thieu,cam_nhan,gop_y,ket_thuc,diem,che_do,thoi_gian\n';
       games.forEach((g, gi) => {
-        const arr = all[gi] || [];
-        for (let i = 0; i < arr.length; i += 2) {
-          let o = {}; try { o = JSON.parse(arr[i + 1]); } catch (e) {}
+        for (const o of all[gi] || []) {
           csv += [f(GAMES[g]), f(o.stars), f(RECS[o.rec] || ''), f((o.feel || []).map(x => FEEL[x]).filter(Boolean).join(', ')), f(o.text), f(o.ending), f(o.score), f(o.mode), f(o.at)].join(',') + '\n';
         }
       });
@@ -49,9 +50,7 @@ export default async function handler(req, res) {
     if (req.method === 'GET' && q.admin) {
       if (!process.env.LB_ADMIN_KEY || q.key !== process.env.LB_ADMIN_KEY) return res.status(401).send('Sai mật khẩu');
       const game = GAMES[q.game] ? q.game : 'sahq';
-      const [arr] = await redis([['HGETALL', 'fb:' + game]]);
-      const rows = [];
-      for (let i = 0; i < (arr || []).length; i += 2) { try { rows.push(JSON.parse(arr[i + 1])); } catch (e) {} }
+      const rows = await fbRows(game);
       rows.sort((a, b) => String(b.at).localeCompare(String(a.at)));
       const e = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const n = rows.length;
@@ -90,10 +89,7 @@ ${withText.map(r => `<div class="cm" data-s="${+r.stars}"><div class="m"><span c
     const stars = Math.round(Number(b.stars));
     if (!game || !pid || !(stars >= 1 && stars <= 5)) return res.status(400).json({ ok: false, error: 'bad_request' });
 
-    // giới hạn: 20 lần gửi / giờ / địa chỉ IP
     const ip = clean((req.headers['x-forwarded-for'] || '').split(',')[0] || 'x', 60);
-    const [n] = await redis([['INCR', 'rlfb:' + ip], ['EXPIRE', 'rlfb:' + ip, '3600', 'NX']]);
-    if (n > 20) return res.status(429).json({ ok: false, error: 'rate_limited' });
 
     const rec = RECS[b.rec] ? b.rec : '';
     const feel = Array.isArray(b.feel) ? [...new Set(b.feel.filter(x => FEEL[x]))].slice(0, 6) : [];
@@ -105,10 +101,12 @@ ${withText.map(r => `<div class="cm" data-s="${+r.stars}"><div class="m"><span c
       mode: clean(b.mode, 8),
       at: new Date().toISOString()
     };
-    // mỗi người chơi một bản ghi; gửi lại thì ghi đè bản cũ
-    await redis([['HSET', 'fb:' + game, pid, JSON.stringify(o)]]);
+    // mỗi người chơi một bản ghi; gửi lại thì ghi đè bản cũ. Giới hạn 20 lần gửi / giờ / IP
+    const out = await rpc('unr_fb_post', { p_game: game, p_pid: pid, p_data: o, p_ip: ip });
+    if (out && out.rate_limited) return res.status(429).json({ ok: false, error: 'rate_limited' });
     return res.status(200).json({ ok: true });
   } catch (e) {
+    console.error(e);
     return res.status(500).json({ ok: false, error: 'server' });
   }
 }

@@ -2232,7 +2232,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 24.12x</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 24.12z</span></span></div>
  </div>
 </section>
 
@@ -3500,6 +3500,7 @@ function bribeModal(){const amt=S.late2?300:500;sfx.notif();
  <p>Hoàng Nam đẩy một phong bì dày qua mặt bàn, đặt lên trên tờ giấy đánh máy sẵn.</p>
  <p class="brq av"><img src="img/hoangnam_t.jpg" alt=""><span><b>Hoàng Nam</b>"${amt} triệu. Cả kênh này chỉ có em là không ăn lương Starline, nên chữ ký của em mới có giá. Em ký, Aurel tin, báo chí tin. Hai bên coi như chưa có chuyện gì.${S.late2?' Dù sao Aurel cũng rút rồi, giữ làm gì nữa.':''}"</span></p>
  <div class="brdoc"><b class="bdt">BIÊN BẢN XÁC NHẬN</b><p>Tôi là trợ lý cá nhân của Linh Đan, ký hợp đồng trực tiếp với Linh Đan ngày 01/02/2024, không thuộc MCN Starline. Tôi xác nhận:</p><ol><li>Sáng 21/11, tôi có mặt khi Linh Đan tự lên live thông báo hủy hợp đồng với Aurel. Không ai ép buộc cô ấy.</li><li>Linh Đan đang nghỉ ngơi theo nguyện vọng cá nhân và nhờ tôi chuyển lời: đề nghị MCN Starline tạm quản trị kênh @linhdan.official.</li><li>Tôi đồng ý để MCN Starline dùng biên bản này khi làm việc với Aurel và báo chí.</li></ol><div class="bdsg"><span>Người làm chứng<i>Trợ lý của Linh Đan</i><em class="sl"></em></span><span>Đại diện MCN Starline<i>Hoàng Nam</i><em class="sl sg">H. Nam</em></span></div></div>
+ <p class="brq av"><img src="img/hoangnam_t.jpg" alt=""><span><b>Hoàng Nam</b>"Không ký cũng được. Nhưng Đan tự ý bỏ live, phá hợp đồng Aurel. Starline sẽ kiện đòi bồi thường, 3 tỷ cộng tiền phạt, cả đời con bé không gỡ nổi. Em ký thì anh lo cho nó êm. Em chọn đi."</span></p>
  <p class="brq av"><img src="img/minhanh_t.jpg" alt=""><span><b>Minh Anh</b>"Ký đi, coi như giúp em lần này. Chị Đan đằng nào cũng không quay lại đâu."</span></p>
  <div class="nextrow"><button class="btn" style="border-color:var(--stamp);color:#ffb3a8" id="brYes" data-br="took">Nhận phong bì và ký</button><button class="btn ${S.ciph?'ghost':'primary'}" id="brNo" data-br="no">Từ chối</button>${S.ciph?'<button class="btn primary" id="brCall" data-br="call">Gọi LS. Minh Chính</button>':''}</div></div>`,'narrow brbm nox');redAlert();
  $('#dlg .x').onclick=()=>toast('Hoàng Nam vẫn chờ câu trả lời của bạn.');
@@ -3593,8 +3594,8 @@ function rmPill(){const m=RM.mate,on=m&&Date.now()-m.at<20000,who=`${ROLE[rmMate
  const lt=RM.later&&!S.ending?'<button type="button" class="rmlater">Xem kết thúc chung</button>':'';p.className=err?'err':on?'on':'';p.title=txt;p.innerHTML=`<i></i><span><b>${esc(nm)}</b><small>${esc(stp)}</small></span>${lt}`;p.hidden=!rmOn();
  const mm=document.getElementById('mMate');if(mm){mm.hidden=!rmOn();mm.className=err?'err':on?'on':'';mm.innerHTML=`<small>Đồng đội</small><span><i></i>${esc(txt)}</span>${lt}`}
  $$('.rmlater').forEach(b=>b.onclick=()=>{const en=RM.later;RM.later=null;RM.endAsk=false;try{$('#mn').classList.remove('open')}catch(e){}rmEndAsk(en)})}
-function rmKick(){if(!rmOn())return;clearTimeout(RM.kick);RM.kick=setTimeout(rmTick,350)}
-async function rmTick(){if(!rmOn()||RM.busy)return;RM.busy=true;
+function rmKick(){if(!rmOn())return;RM.act=Date.now();clearTimeout(RM.kick);RM.kick=setTimeout(rmTick,350)}
+async function rmTick(){if(!rmOn()||RM.busy)return;RM.busy=true;RM.last=Date.now();
  try{S.rsent=S.rsent||[];const ms=rmMiles(),fresh_=ms.filter(x=>!S.rsent.includes(x[0]));
   const ev=RM.first&&!S.rsent.length?[]:fresh_.map(x=>({k:x[0],t:x[1]}));
   const body={room:S.room,role:S.role,st:{part:S.ending?4:(S.view||1),step:rmStep(),ch1:S.role==='tl'?(S.ch1||''):'',ch2:S.role==='tl'?(S.ch2||''):'',pend:S.role==='tl'?rmPend():'',sug1:S.role==='tt'?(RM.sug.c1||''):'',sug2:S.role==='tt'?(RM.sug.c2||''):'',ch3:S.role==='tl'&&['took','no','call'].includes(S.bribe)?S.bribe:'',sug3:S.role==='tt'?(RM.sug.c3||''):''},ev,since:RM.n};
@@ -3602,8 +3603,8 @@ async function rmTick(){if(!rmOn()||RM.busy)return;RM.busy=true;
   const r=await fetch(RM_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});RM.errc=r.ok?0:r.status;const d=await r.json().catch(()=>({}));
   if(!d.ok){RM.err=(RM.err||0)+1;rmPill()}
   if(d.ok){RM.err=0;fresh_.forEach(x=>S.rsent.push(x[0]));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
-   if(d.t0&&d.now&&!S.secs){const ls=Date.now()-(d.now-d.t0);if(!S.t0||ls<S.t0)S.t0=ls;S.duo=1}RM.mate=d.mem&&d.mem[rmMate()];{const on=!!(RM.mate&&Date.now()-RM.mate.at<20000);if(on&&!RM.wasOn){const w=ROLE[rmMate()].name+(rmMate()==='tt'?' tư':'');toast(RM.first?`${w} đang ở trong phòng`:`${w} đã vào phòng`);try{sfx.notif()}catch(e){}}RM.wasOn=on}if(S.role==='tt'&&RM.mate){let ch=false;if(RM.mate.ch1&&S.ch1!==RM.mate.ch1){S.ch1=RM.mate.ch1;ch=true}if(RM.mate.ch2&&S.ch2!==RM.mate.ch2){S.ch2=RM.mate.ch2;ch=true}if(ch)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-   const theirs=(d.ev||[]).filter(e=>e.role!==S.role);rmUnlock(theirs);if(RM.mate){const mp=+RM.mate.part||1;if(!RM.first&&RM.lastPart&&mp>RM.lastPart&&mp<=3)toast(`${rmWho()} đã sang Phần ${mp}`);RM.lastPart=mp}rmWaitSync();
+   if(d.t0&&d.now&&!S.secs){const ls=Date.now()-(d.now-d.t0);if(!S.t0||ls<S.t0)S.t0=ls;S.duo=1}RM.mate=d.mem&&d.mem[rmMate()];{const m=RM.mate||{},sig=[m.part,m.step,m.ch1,m.ch2,m.ch3,m.pend,m.sug1,m.sug2,m.sug3].join('|');if(sig!==RM.msig){if(RM.msig!==undefined)RM.act=Date.now();RM.msig=sig}}{const on=!!(RM.mate&&Date.now()-RM.mate.at<30000);if(on&&!RM.wasOn){const w=ROLE[rmMate()].name+(rmMate()==='tt'?' tư':'');toast(RM.first?`${w} đang ở trong phòng`:`${w} đã vào phòng`);try{sfx.notif()}catch(e){}}RM.wasOn=on}if(S.role==='tt'&&RM.mate){let ch=false;if(RM.mate.ch1&&S.ch1!==RM.mate.ch1){S.ch1=RM.mate.ch1;ch=true}if(RM.mate.ch2&&S.ch2!==RM.mate.ch2){S.ch2=RM.mate.ch2;ch=true}if(ch)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+   const theirs=(d.ev||[]).filter(e=>e.role!==S.role);if(theirs.length)RM.act=Date.now();rmUnlock(theirs);if(RM.mate){const mp=+RM.mate.part||1;if(!RM.first&&RM.lastPart&&mp>RM.lastPart&&mp<=3)toast(`${rmWho()} đã sang Phần ${mp}`);RM.lastPart=mp}rmWaitSync();
    if(!RM.first&&theirs.length){const last=theirs[theirs.length-1];toast(`${ROLE[last.role].name}${last.role==='tt'?' tư':''} ${last.t}`);try{sfx.notif()}catch(e){}}
    RM.n=d.n||RM.n;RM.first=false;rmSugSync();
    if(d.ending&&!S.ending&&d.ending.by!==S.role&&!RM.endAsk)rmEndAsk(d.ending);
@@ -3615,7 +3616,7 @@ function rmEndAsk(en){RM.endAsk=true;const who=ROLE[en.by].name+(en.by==='tt'?' 
 function goPart(n,force){if(!force&&rmWaitAsk(n))return;if(n===3&&S.solved[2]&&!S.ch2&&(solo()||S.role==='tl')){ch2Modal();return}S.view=n;save();sfx.click();render();window.scrollTo({top:0})}
 /* 2 người: đi cùng tiến độ. Đồng đội mở khoá thì mình cũng được mở; ai sang phần mới trước thì thấy màn chờ (vẫn vào trước được) */
 const rmWho=()=>ROLE[rmMate()].name+(rmMate()==='tt'?' tư':'');
-const rmMateOn=()=>!!(RM.mate&&Date.now()-RM.mate.at<20000);
+const rmMateOn=()=>!!(RM.mate&&Date.now()-RM.mate.at<30000);
 function rmWaitAsk(n){if(!rmOn()||n<=S.view||!rmMateOn()||S.ending)return false;const mp=+RM.mate.part||1;if(mp>=n||(RM.waitOk||{})[n])return false;
  sfx.notif();openModal(`<div class="rmwait" data-n="${n}"><p class="kick" style="color:var(--neon)">Phần ${n} đã mở</p><h2>${esc(rmWho())} vẫn đang ở Phần ${mp}</h2><p class="dsub">${esc(RM.mate.step||'')}</p><p>Hai người cùng sang sẽ dễ ghép manh mối hơn. Bạn có thể chờ đồng đội, hoặc vào trước.</p><div class="nextrow"><button class="btn ghost" id="rwStay">Chờ đồng đội</button><button class="btn primary" id="rwGo">Vào trước →</button></div></div>`,'narrow');
  $('#rwStay').onclick=closeModal;$('#rwGo').onclick=()=>{RM.waitOk=RM.waitOk||{};RM.waitOk[n]=1;closeModal();goPart(n,true)};return true}
@@ -3626,7 +3627,7 @@ function rmUnlock(evs){let got=0;evs.forEach(e=>{if(e.k==='s1'&&!S.solved[1]){S.
  const msg=got===2?'đã giải mật mã Phần 1':'đã gỡ thiết bị lạ ở Phần 2';
  const show=()=>{if(S.view>=got)return;if(document.querySelector('#modal.on')){setTimeout(show,1500);return}sfx.ok();openModal(`<div class="rmunl"><p class="kick" style="color:var(--neon)">Phần ${got} đã mở cho cả hai</p><h2>${esc(rmWho())} ${msg}</h2><p class="dsub">Bạn không cần giải lại. Sang Phần ${got} cùng đồng đội, hoặc ở lại xem nốt hồ sơ.</p><div class="nextrow"><button class="btn ghost" id="ruStay">Ở lại</button><button class="btn primary" id="ruGo">Sang Phần ${got} →</button></div></div>`,'narrow');$('#ruStay').onclick=closeModal;$('#ruGo').onclick=()=>{closeModal();goPart(got,true)}};
  setTimeout(show,S.role==='tl'&&got===2&&!S.ch1?2600:300)}
-function rmStart(){if(!rmOn())return;rmPill();rmTick();clearInterval(RM.t);RM.t=setInterval(()=>{if(!document.hidden)rmTick()},3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rmTick()})}
+function rmStart(){if(!rmOn())return;rmPill();rmTick();clearInterval(RM.t);RM.act=Date.now();/* hỏi 3 giây/lần khi vừa có hoạt động (30 giây gần nhất), còn lại 10 giây/lần; tab ẩn thì dừng */RM.t=setInterval(()=>{if(document.hidden)return;const gap=Date.now()-(RM.act||0)<30000?3000:10000;if(Date.now()-(RM.last||0)>=gap)rmTick()},1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)rmTick()})}
 /* ---- bảng xếp hạng ---- */
 const LB_API='/api/lb',LB_GAME='sahq';
 function lbP(){let p=null;try{p=JSON.parse(localStorage.getItem('sahq-player'))}catch(e){}if(!p||typeof p!=='object'){/* chuyển từ hồ sơ dùng chung cũ: giữ pid (để giữ hạng Hồ sơ 02), chỉ giữ tên/email nếu đã ghi danh ở Hồ sơ 02 */try{const o=JSON.parse(localStorage.getItem('unr-player'));if(o&&o.pid){p={pid:o.pid};if(o.g_sahq){p.name=o.name;if(o.email)p.email=o.email;p.g_sahq=1}lbSet(p)}}catch(e){}}if(!p||typeof p!=='object')p={};if(!p.pid||!/^[a-z0-9]{8,40}$/.test(p.pid)){p.pid=(Date.now().toString(36)+Math.random().toString(36).slice(2,12)).replace(/[^a-z0-9]/g,'');lbSet(p)}return p}
