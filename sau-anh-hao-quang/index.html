@@ -2232,7 +2232,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 27.12a</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 28.12a</span></span></div>
  </div>
 </section>
 
@@ -2925,7 +2925,7 @@ $('#pSkip').onclick=proEnd;
  pro.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('button,a'))return;on=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=Date.now()},{passive:true});
  pro.addEventListener('touchend',e=>{if(!on)return;on=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.3||Date.now()-t0>900)return;if(dx<0){if(ps<CAPS.length-1){sfx.click();proShow(ps+1)}}else if(ps>0)proShow(ps-1)},{passive:true})})();
 document.addEventListener('keydown',e=>{if(!document.body.classList.contains('pro-on'))return;if(e.key==='ArrowRight'||e.key==='Enter')$('#pNext').click();if(e.key==='ArrowLeft')$('#pBack').click()});
-function startGame(){if(lbGate(startGame))return;if(!S.pro2)showPro();else enterGame()}
+function startGame(){if(lbGate(startGame))return;/* báo vào phòng ngay để biết vai đã có người giữ chưa */if(rmOn())rmTick();if(!S.pro2)showPro();else enterGame()}
 /* ghi danh trước khi điều tra (giống Hồ sơ 01): tên lên bảng xếp hạng, email nhận tin hồ sơ mới. Đã có tên (kể cả từ Hồ sơ 01) hoặc đã bấm Bỏ qua thì không hỏi lại */
 function lbGate(next){const p=lbP();if(p.g_sahq||p.name||window._lbSkip||(p.skipN||0)>=3)return false;
  openModal(`<div class="pform"><h2 style="color:var(--lamp)">Ghi danh điều tra viên</h2><p style="color:var(--mute);font-size:14px">Kết quả lượt phá án đầu tiên sẽ lên Bảng xếp hạng: điểm cao xếp trên, bằng điểm thì ai nhanh hơn xếp trên.</p><form class="lbf" novalidate>
@@ -3595,12 +3595,21 @@ function rmPill(){const m=RM.mate,on=m&&Date.now()-m.at<20000,who=`${ROLE[rmMate
  const mm=document.getElementById('mMate');if(mm){mm.hidden=!rmOn();mm.className=err?'err':on?'on':'';mm.innerHTML=`<small>Đồng đội</small><span><i></i>${esc(txt)}</span>${lt}`}
  $$('.rmlater').forEach(b=>b.onclick=()=>{const en=RM.later;RM.later=null;RM.endAsk=false;try{$('#mn').classList.remove('open')}catch(e){}rmEndAsk(en)})}
 function rmKick(){if(!rmOn())return;RM.act=Date.now();clearTimeout(RM.kick);RM.kick=setTimeout(rmTick,350)}
+/* mã riêng của máy này, để phân biệt 2 người lỡ mở cùng một vai */
+function rmCid(){try{let c=localStorage.getItem('sahq-cid');if(!c){c=Math.random().toString(36).slice(2,12);localStorage.setItem('sahq-cid',c)}return c}catch(e){return RM.cid||(RM.cid=Math.random().toString(36).slice(2,12))}}
+/* đồng đội đã giữ vai này: tự chuyển sang vai còn lại */
+function rmSwap(r){if(S.role===r)return;S.role=r;RM.mate=null;RM.wasOn=true;RM.msig=undefined;save();try{history.replaceState(null,'','#'+(r==='tl'?'troly-':'thamtu-')+S.room)}catch(e){}
+ const mine=ROLE[r].name+(r==='tt'?' tư':''),mate=ROLE[r==='tl'?'tt':'tl'].name+(r==='tl'?' tư':'');
+ toast(`Vai ${mate} đã có người nhận. Bạn được chuyển sang vai ${mine}.`);try{sfx.notif()}catch(e){}
+ if(document.body.classList.contains('game-on'))render();else if(document.body.classList.contains('pro-on')){try{proShow(ps)}catch(e){}}setTimeout(rmKick,300)}
 async function rmTick(){if(!rmOn()||RM.busy)return;RM.busy=true;RM.last=Date.now();
  try{S.rsent=S.rsent||[];const ms=rmMiles(),fresh_=ms.filter(x=>!S.rsent.includes(x[0]));
   const ev=RM.first&&!S.rsent.length?[]:fresh_.map(x=>({k:x[0],t:x[1]}));
-  const body={room:S.room,role:S.role,st:{part:S.ending?4:(S.view||1),step:rmStep(),ch1:S.role==='tl'?(S.ch1||''):'',ch2:S.role==='tl'?(S.ch2||''):'',pend:S.role==='tl'?rmPend():'',sug1:S.role==='tt'?(RM.sug.c1||''):'',sug2:S.role==='tt'?(RM.sug.c2||''):'',ch3:S.role==='tl'&&['took','no','call'].includes(S.bribe)?S.bribe:'',sug3:S.role==='tt'?(RM.sug.c3||''):''},ev,since:RM.n};
+  const body={room:S.room,role:S.role,st:{cid:rmCid(),part:S.ending?4:(S.view||1),step:rmStep(),ch1:S.role==='tl'?(S.ch1||''):'',ch2:S.role==='tl'?(S.ch2||''):'',pend:S.role==='tl'?rmPend():'',sug1:S.role==='tt'?(RM.sug.c1||''):'',sug2:S.role==='tt'?(RM.sug.c2||''):'',ch3:S.role==='tl'&&['took','no','call'].includes(S.bribe)?S.bribe:'',sug3:S.role==='tt'?(RM.sug.c3||''):''},ev,since:RM.n};
   if(S.ending)body.ending={e:S.ending,ch1:S.ch1||'',ch2:S.ch2||'',bribe:S.bribe||'',signedHN:!!S.signedHN};
   const r=await fetch(RM_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});RM.errc=r.ok?0:r.status;const d=await r.json().catch(()=>({}));
+  if(d.swap==='tl'||d.swap==='tt'){rmSwap(d.swap);return}
+  if(d.error==='room_full'){if(!RM.full){RM.full=1;toast('Phòng này đã đủ 2 người. Hãy nhờ bạn gửi lại link mời.')}return}
   if(!d.ok){RM.err=(RM.err||0)+1;rmPill()}
   if(d.ok){RM.err=0;fresh_.forEach(x=>S.rsent.push(x[0]));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
    if(d.t0&&d.now&&!S.secs){const ls=Date.now()-(d.now-d.t0);if(!S.t0||ls<S.t0)S.t0=ls;S.duo=1}RM.mate=d.mem&&d.mem[rmMate()];{const m=RM.mate||{},sig=[m.part,m.step,m.ch1,m.ch2,m.ch3,m.pend,m.sug1,m.sug2,m.sug3].join('|');if(sig!==RM.msig){if(RM.msig!==undefined)RM.act=Date.now();RM.msig=sig}}{const on=!!(RM.mate&&Date.now()-RM.mate.at<30000);if(on&&!RM.wasOn){const w=ROLE[rmMate()].name+(rmMate()==='tt'?' tư':'');toast(RM.first?`${w} đang ở trong phòng`:`${w} đã vào phòng`);try{sfx.notif()}catch(e){}}RM.wasOn=on}if(S.role==='tt'&&RM.mate){let ch=false;if(RM.mate.ch1&&S.ch1!==RM.mate.ch1){S.ch1=RM.mate.ch1;ch=true}if(RM.mate.ch2&&S.ch2!==RM.mate.ch2){S.ch2=RM.mate.ch2;ch=true}if(ch)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
