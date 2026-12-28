@@ -2206,6 +2206,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .bcv{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
  #bMenu{touch-action:manipulation}
 }
+#actsc.film.vblk::after{content:'Chạm để phát video';white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:12px 20px;border:1px solid #fff6;background:#000a;color:#fff;font:700 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2243,7 +2244,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 28.12f</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 28.12g</span></span></div>
  </div>
 </section>
 
@@ -3039,7 +3040,7 @@ function filmScene(n){const A=ACTS[n];let ov=document.getElementById('actsc');if
  document.body.appendChild(ov);document.body.classList.add('as-on');
  const vd=ov.querySelector('video'),sub=ov.querySelector('.fsub'),T=[];let done=false;const at=(ms,f)=>T.push(setTimeout(f,ms));
  if(A.eyePos&&innerWidth<innerHeight){vd.style.objectPosition=A.eyePos;const tu=()=>{if(vd.currentTime>=3.3){vd.style.objectPosition='50% 50%';vd.removeEventListener('timeupdate',tu)}};vd.addEventListener('timeupdate',tu)}
- vd.muted=true;try{bgmDuck(0)}catch(e){}const vin=()=>ov.classList.add('vrun');vd.addEventListener('playing',vin,{once:true});setTimeout(vin,1500);if(!vidGuard(vd,vin)){const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{})}
+ vd.muted=true;try{bgmDuck(0)}catch(e){}const vin=()=>ov.classList.add('vrun');vd.addEventListener('playing',vin,{once:true});setTimeout(vin,1500);if(!vidGuard(vd,vin)){const pr=vd.play();if(pr&&pr.catch)pr.catch(()=>{ov.classList.add('vblk')})}
   const show=t=>{sub.innerHTML=`<p>${t.split(' ').map((w,i)=>`<span style="--d:${i*90}ms">${w}</span>`).join(' ')}</p>`;requestAnimationFrame(()=>sub.firstChild&&sub.firstChild.classList.add('on'))};
  const showLoc=(a,b)=>{sub.innerHTML=`<p class="loc"><b>${a.split(' ').map((w,i)=>`<span style="--d:${i*110}ms">${w}</span>`).join(' ')}</b><small>${b.split(' ').map((w,i)=>`<span style="--d:${600+i*110}ms">${w}</span>`).join(' ')}</small></p>`;requestAnimationFrame(()=>sub.firstChild&&sub.firstChild.classList.add('on'))};
  const hide=()=>{const p=sub.firstChild;if(p){p.classList.remove('on');p.classList.add('off')}};
@@ -3049,7 +3050,8 @@ function filmScene(n){const A=ACTS[n];let ov=document.getElementById('actsc');if
  let go=false,mu=null;const run=()=>{if(go)return;go=true;if(A.music&&!muted){try{mu=new Audio('img/'+A.music);mu.volume=Math.min(1,sfxVol);mu.play().catch(()=>{})}catch(e){}}if(rm){title();return}let t=A.subAt||3800;subs.forEach(x=>{if(Array.isArray(x)){at(x[0],()=>x[3]?showLoc(x[2],x[3]):show(x[2]));at(x[1],hide);t=x[1]+300;return}const dur=900+x.split(' ').length*170;at(t,()=>show(x));at(t+dur,hide);t+=dur+350});at(Math.max(t,A.titleAt||0),title)};
  vd.addEventListener('playing',run,{once:true});setTimeout(run,1200);
  const close=()=>{T.forEach(clearTimeout);if(mu){const m=mu;let v=m.volume;const f=setInterval(()=>{v=Math.max(0,v-.08);m.volume=v;if(v<=0){clearInterval(f);m.pause()}},50)}ov.classList.add('out');document.body.classList.remove('as-on');try{vd.pause()}catch(e){}try{bgmDuck(1)}catch(e){}setTimeout(()=>ov.remove(),600)};
- ov.addEventListener('click',e=>{if(e.target.closest('#aiGo')){close();return}if(e.target.closest('.asskip')){if(!done)title();else close();return}if(!done)title()});
+ /* trình duyệt chặn tự phát (một số app trên iPhone): chạm lần đầu để phát video thay vì bỏ qua */
+ ov.addEventListener('click',e=>{if(e.target.closest('#aiGo')){close();return}if(e.target.closest('.asskip')){if(!done)title();else close();return}if(!done&&vd.isConnected&&vd.tagName==='VIDEO'&&vd.paused&&!ov._tap){ov._tap=1;ov.classList.remove('vblk');const p2=vd.play();if(p2&&p2.then)p2.then(()=>{vin();run()}).catch(()=>{});return}if(!done)title()});
  const kd=e=>{if(!document.body.contains(ov)){removeEventListener('keydown',kd);return}if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();if(!done)title();else close()}};addEventListener('keydown',kd)}
 function actIntro(n){const A=ACTS[n];openModal(`<p class="kick" style="color:var(--neon)">Phần ${n}</p><h2>${A.name}</h2><p style="font-size:17px"><b>${A.q}</b></p>${A.brief.map(p=>`<p>${p}</p>`).join('')}<div class="nextrow"><button class="btn primary" id="aiGo">Vào điều tra</button></div>`);$('#aiGo').onclick=closeModal}
 
