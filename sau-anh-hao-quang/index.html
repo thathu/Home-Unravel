@@ -536,7 +536,9 @@ body.ws-on footer.gf{display:none}
 .zbtn{position:absolute;right:58px;top:12px;z-index:3;padding:8px 12px;background:#0b1315!important;border:1px solid var(--lamp);background:none;color:var(--lamp);cursor:pointer;font:600 14px "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase}
 .modal:has(.hlroot){padding:20px}
 .dlg.docv{background:none;border:0;box-shadow:none}.dlg.docv .bd{padding:0}.dlg.docv .x{right:-6px;top:-6px;background:#000c;border-radius:50%}
-.dlg.dshot{width:min(470px,100%)}.dlg.dpaper:has(.ctr){width:min(480px,100%,calc((100vh - 220px) * .707 + 52px));width:min(480px,100%,calc((100dvh - 220px) * .707 + 52px))}
+.dlg.dshot{width:min(470px,100%)}.dlg.dpaper:has(.ctr){width:min(620px,100%)}
+@media(max-width:700px){#dlg .docp.ctr{padding:22px 18px 16px;font-size:14.5px}}
+@media(min-width:701px){#dlg .docp.ctr{font-size:15.5px;padding:40px 44px 26px}#dlg .ctr .ctn{font-size:12.5px}#dlg .ctr .cdt,#dlg .ctr .csub{font-size:14px!important}#dlg .ctr h5{font-size:21px}#dlg .ctr .csg{font-size:13.5px}#dlg .ctr .cpn{font-size:12px}}
 .dlg.dshot:has(.zl),.dlg.dshot:has(.pnote),.dlg.dshot:has(.bnk){width:min(372px,100%)}.dlg.dshot:has(.pnote){width:min(372px,100%,calc((100vh - 250px) * .5 + 40px));width:min(372px,100%,calc((100dvh - 250px) * .5 + 40px))}.dlg.dshot .pnote{margin:4px auto}.dlg.dshot:has(.st){width:min(100%,calc(min(640px,100vh - 220px) * 9 / 16 + 20px));width:min(100%,calc(min(640px,100dvh - 220px) * 9 / 16 + 20px))}.dlg.dshot .st{width:100%;max-height:none}.dlg.dpaper{width:min(760px,100%)}
 .dlg.docv .hlbar{margin:0 40px 14px 0;padding:8px 10px;background:#0b1315e6;border:1px solid var(--line)}
 .bigdoc{position:relative;box-shadow:0 18px 40px #000b}
@@ -1144,7 +1146,7 @@ footer.gf a{color:inherit}
 .gdh{display:flex;gap:10px;align-items:center;margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#f1f3f4;color:#202124!important;font-family:Inter,Arial,sans-serif}.gdh *{color:inherit}.gdh b{display:block;font-size:13px}.gdh small{display:block;font-size:11px;color:#5f6368!important}
 .gdh .gdi{flex:none;width:20px;height:26px;border-radius:3px;background:#2b6cd4;position:relative}.gdh .gdi::after{content:"";position:absolute;left:4px;right:4px;top:7px;height:2px;background:#fff;box-shadow:0 4px #fff,0 8px #fff,0 12px #fff}
 .x2c{position:relative;overflow:hidden;aspect-ratio:auto!important;min-height:0}.x2c .wm{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-28deg);font:800 54px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:#cc0f1c!important;opacity:.08;white-space:nowrap;pointer-events:none}
-.x2c .csg{position:relative}.x2c .unsigned{right:50%;bottom:30px;margin-right:-52px}
+.x2c .csg{position:relative}.x2c .unsigned{right:50%;bottom:48px;margin-right:-52px}
 
 
 .dedin{margin:0 0 10px;font-size:13.5px;color:var(--mute)}
@@ -1637,7 +1639,7 @@ body.as-on{overflow:hidden}
 .pdfv{position:fixed;inset:0;z-index:120;display:none;background:#05050af2;overflow-y:auto;overscroll-behavior:contain;cursor:default}
 .pdfv.on{display:block;animation:ivfade .2s ease-out}
 .pdfv .pdfc{container-type:inline-size;width:min(620px,calc(100vw - 24px));margin:56px auto 16px;position:relative}
-.pdfv .pdfc:has(>.docp){width:min(480px,calc(100vw - 24px),calc((100vh - 80px) * .707));width:min(480px,calc(100vw - 24px),calc((100dvh - 80px) * .707));margin-top:60px}
+.pdfv .pdfc:has(>.docp){width:min(700px,calc(100vw - 24px));margin-top:60px}
 .pdfv .pdfc .pg{animation:none!important;transform:none!important;cursor:zoom-in;box-shadow:0 10px 40px #000c}
 .pdfv.zoomed .pdfc .pg{cursor:zoom-out}
 .pdfv .pdfc mark{background-size:100% 100%!important}
@@ -2244,7 +2246,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 28.12l</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 28.12m</span></span></div>
  </div>
 </section>
 
@@ -2411,11 +2413,17 @@ add({id:'t3',act:1,role:'tl',code:'T3',title:'Ví & hồ sơ hợp đồng',sub:
  <div class="docp ctr aur"><div class="ctn"><div><b>CÔNG TY TNHH AUREL VIỆT NAM</b><small>Số: 118/2026/HĐĐD/AUREL-LĐ</small></div><div><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><u>Độc lập - Tự do - Hạnh phúc</u></div></div>
  <p class="cdt">TP. Hồ Chí Minh, ngày 02 tháng 10 năm 2026</p>
  <h5>HỢP ĐỒNG ĐẠI DIỆN HÌNH ẢNH</h5>
- <p><b>Bên A:</b> Công ty TNHH Aurel Việt Nam (Bà <b>Anna Nguyễn</b>).<br><b>Bên B:</b> Bà <b>Nguyễn Linh Đan</b>. Thù lao: <b>3.000.000.000 đồng</b>.</p>
- <p class="art">Điều 9. Cam kết về hình ảnh</p><p>9.2. Nếu Bên B vắng mặt tại lịch quay, mất liên lạc với công chúng hoặc vướng bê bối, Bên A được chấm dứt hợp đồng, hoàn lại 3 tỷ đồng và phạt 30%.<br>9.4. Bên B live trên kênh riêng <b>ít nhất 90 phút</b> sau đêm ra mắt.</p>
+ <p class="csub">V/v: Đại diện hình ảnh chiến dịch ra mắt son Aurel mùa lễ hội 2026</p>
+ <p><b>Bên A:</b> Công ty TNHH Aurel Việt Nam. MSDN: 0316482917. Đại diện: Bà <b>Anna Nguyễn</b>, Giám đốc thương hiệu (theo giấy ủy quyền số 07/UQ-AUREL).<br><b>Bên B:</b> Bà <b>Nguyễn Linh Đan</b>, chủ sở hữu kênh @linhdan.official. Bên B tự ký với tư cách cá nhân; mọi liên hệ công việc gửi qua quản lý kênh hoặc trợ lý cá nhân của Bên B.</p>
+ <p class="art">Điều 1. Phạm vi công việc</p><p>Bên B làm gương mặt đại diện cho dòng son Aurel trong chiến dịch, gồm: tham dự đêm ra mắt ngày 20/11/2026; quay 01 TVC; đăng tối thiểu 06 video và 01 phiên live trên kênh @linhdan.official.</p>
+ <p class="art">Điều 3. Thời hạn</p><p>Từ ngày ký đến hết ngày 31/03/2027. Trong thời hạn này Bên B không nhận quảng cáo cho nhãn mỹ phẩm khác.</p>
+ <p class="art">Điều 5. Thù lao và thanh toán</p><p>5.1. Tổng thù lao: <b>3.000.000.000 đồng</b> (Ba tỷ đồng chẵn), đã gồm thuế.<br>5.2. Bên A chuyển 100% thù lao vào tài khoản riêng của Bên B trong 05 ngày làm việc kể từ ngày ký. Bên A không thanh toán qua bất kỳ bên trung gian nào.</p>
+ <p class="art">Điều 7. Phát ngôn và quản trị kênh</p><p>7.2. Mọi thông báo về việc tạm dừng, chấm dứt hay thay đổi hợp tác chỉ có giá trị khi Bên B gửi bằng văn bản có chữ ký cho Bên A. Phát ngôn trên mạng xã hội không thay thế văn bản.<br>7.3. Nếu kênh chuyển quyền quản trị cho bên thứ ba, Bên B phải báo trước cho Bên A ít nhất 15 ngày.</p>
+ <p class="art">Điều 9. Cam kết về hình ảnh</p><p>9.1. Bên B xuất hiện công khai đúng hình ảnh đã thống nhất với Bên A trong suốt thời hạn hợp đồng.<br>9.2. Trong thời gian chiến dịch, nếu Bên B vắng mặt tại lịch quay, mất liên lạc với công chúng hoặc vướng tin đồn, bê bối gây ảnh hưởng tới thương hiệu, Bên A có quyền đơn phương chấm dứt hợp đồng, yêu cầu hoàn lại 3 tỷ đồng và phạt 30% tổng thù lao.<br>9.3. Lịch quay TVC theo Phụ lục 01: <b>17:00 thứ Hai, 23/11/2026</b>. Đổi lịch phải được hai bên đồng ý trước 48 giờ.<br>9.4. Bên B live trên kênh riêng <b>ít nhất 90 phút</b> sau đêm ra mắt. Phần phát lại hoặc video dựng sẵn không được tính vào thời lượng.<br>9.5. Bên A chỉ áp dụng khoản 9.2 sau khi đã liên hệ trực tiếp với Bên B mà không có phản hồi trong 24 giờ.</p>
+ <p class="art">Điều 12. Bất khả kháng</p><p>Bên B không bị coi là vi phạm nếu vắng mặt vì lý do sức khỏe có xác nhận y tế, hoặc theo yêu cầu của cơ quan nhà nước hay luật sư đại diện, với điều kiện Bên B hoặc người được ủy quyền thông báo cho Bên A trong thời gian sớm nhất.</p>
  <div class="csg"><div><b>ĐẠI DIỆN BÊN A</b><i class="csig"><svg class="sgn" viewBox="0 0 220 90" aria-hidden="true"><text x="20" y="62" fill="currentColor" font-family="'Herr Von Muellerhoff',cursive" font-size="50">Anna N.</text></svg></i><em>Anna Nguyễn</em></div><div><b>BÊN B</b><i class="csig"><svg class="sgn" viewBox="0 0 220 90" aria-hidden="true"><text x="20" y="62" fill="currentColor" font-family="'Herr Von Muellerhoff',cursive" font-size="48">Linh Dan</text></svg></i><em>Nguyễn Linh Đan</em></div></div>
  <div class="hww"><p class="hw"><span>Phải tính trước.</span></p><svg class="ring" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M150,4 C236,2 297,12 295,30 C293,50 222,58 146,57 C68,56 5,50 5,31 C5,13 64,4 160,5 C204,6 240,9 262,15"/></svg></div>
- <p class="cpn">Trang 4/9</p></div>
+ <p class="cpn">Trích trang 1–4/9</p></div>
  <div class="docp ctr dbh"><div class="ctn"><div><b>KÊNH @LINHDAN.OFFICIAL</b><small>Hồ sơ nội bộ · không phát tán</small></div><div><b>FILE LÀM VIỆC</b><small>Cập nhật: 18/11/2026</small></div></div>
  <h5>DANH BẠ HỢP ĐỒNG CỦA KÊNH</h5><p class="csub">Tổng hợp các hợp đồng còn hiệu lực liên quan tới kênh và nhân sự</p>
  <table class="ctb"><thead><tr><th>STT</th><th>Ngày ký</th><th>Loại hợp đồng</th><th>Các bên</th><th>Ghi chú</th></tr></thead><tbody>
@@ -2504,11 +2512,15 @@ add({id:'t5',act:2,role:'tl',code:'T5',title:'Thiết bị đăng nhập kênh',
   <div class="shtb"><span>Tệp</span><span>Chỉnh sửa</span><span>Xem</span><span>Chèn</span><em>Chỉ xem</em></div>
   <table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
   <tr class="hd"><th>1</th><td>Thiết bị</td><td>Người mượn</td><td>Từ ngày</td><td>Trạng thái</td></tr>
-  <tr><th>2</th><td>STL-0387 · Nova Tab Pro 13"</td><td>Kỹ thuật</td><td>10/11</td><td>Gửi bảo hành</td></tr>
-  <tr><th>3</th><td>Ống kính 24-70mm (phi 82)</td><td>Minh Anh</td><td>02/11</td><td>Chưa trả</td></tr>
-  <tr><th>4</th><td>Ống kính 70-200mm (phi 77)</td><td>Khoa</td><td>15/11</td><td>Chưa trả</td></tr>
-  <tr><th>5</th><td>Máy ảnh + túi máy</td><td>Khoa</td><td>20/11</td><td>Chưa trả</td></tr>
-  <tr><th>6</th><td>Đèn vòng 18"</td><td>Minh Anh</td><td>01/05</td><td>Đã trả 30/05</td></tr></table>
+  <tr><th>2</th><td>Đèn vòng 18"</td><td>Minh Anh</td><td>01/05</td><td>Đã trả 30/05</td></tr>
+  <tr><th>3</th><td>STL-0307</td><td>Minh Anh</td><td>28/10</td><td>Đã trả 31/10</td></tr>
+  <tr><th>4</th><td>Ống kính 24-70mm · ren 82</td><td>Minh Anh</td><td>02/11</td><td>Chưa trả</td></tr>
+  <tr><th>5</th><td>STL-0387</td><td>Kỹ thuật</td><td>10/11</td><td>Ở TT bảo hành Nova, hẹn 30/11</td></tr>
+  <tr><th>6</th><td>Thẻ nhớ 256GB ×2</td><td>Khoa</td><td>12/11</td><td>Đã trả 14/11</td></tr>
+  <tr><th>7</th><td>Ống kính 70-200mm · ren 77</td><td>Khoa</td><td>15/11</td><td>Chưa trả</td></tr>
+  <tr><th>8</th><td>STL-0347</td><td>Sản xuất (chưa ghi tên)</td><td>16/11</td><td>Chưa trả</td></tr>
+  <tr><th>9</th><td>STL-0377</td><td>Hoàng Nam</td><td>19/11</td><td>Chưa trả</td></tr>
+  <tr><th>10</th><td>Máy ảnh + túi máy</td><td>Khoa</td><td>20/11</td><td>Chưa trả</td></tr></table>
   <div class="shtabs"><span>Thiết bị</span><span class="on">Lịch mượn</span></div></div>
  <div class="app rm"><div class="pnbar"><span>08:15</span><span>●●● ▮</span></div>
   <div class="aph"><span class="bk">‹</span><b>Gỡ thiết bị khỏi kênh</b></div>
@@ -2524,7 +2536,7 @@ add({id:'t6',act:2,role:'tl',code:'T6',title:'Thẻ từ căn hộ & nhóm chat'
   <p class="aps">24 giờ qua</p>
   <div class="acl">
    <div class="ac"><time>17:02</time><div><b>Thẻ chủ hộ #1 · Linh Đan</b><small>Ra · chưa quay lại</small></div></div>
-   <div class="ac flag"><time>05:38</time><div><b>Thẻ khách #2</b><small>Đăng ký: <b>MCN Starline</b> (theo hợp đồng quản lý, từ 2023)</small><small>Vào · cửa căn hộ</small></div></div>
+   <div class="ac"><time>05:38</time><div><b>Thẻ khách #2</b><small>Đăng ký: <b>MCN Starline</b> (theo hợp đồng quản lý, từ 2023)</small><small>Vào · cửa căn hộ</small></div></div>
    <div class="ac"><time>06:09</time><div><b>Thẻ khách #2</b><small>Ra</small></div></div>
    <div class="ac dim"><time>—</time><div><b>Thẻ khách #3 · Trợ lý</b><small>Chưa sử dụng</small></div></div>
   </div>
@@ -2588,11 +2600,15 @@ ${false?` <div class="gdh"><span class="gdi"></span><div><b><s>Hop_dong_kenh_rie
  <div class="docp ctr x2c"><span class="wm">BẢN NHÁP 3</span><div class="ctn"><div><b>MCN STARLINE MEDIA</b><small>Số: …/HĐHT/STL-MA</small></div><div><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><u>Độc lập - Tự do - Hạnh phúc</u></div></div>
  <p class="cdt">TP. Hồ Chí Minh, ngày … tháng … năm 2026</p>
  <h5>HỢP ĐỒNG HỢP TÁC KÊNH</h5><p class="csub">V/v: Đầu tư và vận hành kênh riêng của Bên B</p>
- <p><b>Bên A:</b> Công ty CP Starline Media (MCN Starline). Đại diện: Ông <b>Hoàng Nam</b>, Giám đốc kênh.<br><b>Bên B:</b> Bà <b>Trần Minh Anh</b>, người sáng tạo nội dung.</p>
- <p class="art">Điều 2. Phạm vi hợp tác</p><p>Bên A đầu tư và vận hành kênh riêng mang tên Bên B, chịu toàn bộ chi phí sản xuất trong 24 tháng đầu.</p>
- <p class="art">Điều 3. Quyền lợi tài chính</p><p>Bên B hưởng 60% doanh thu của kênh. Bên A ứng trước cho Bên B 150.000.000 đồng ngay khi hợp đồng có hiệu lực.</p>
- <p class="art">Điều 4. Tư liệu sử dụng</p><p>4.2. Bên B được sử dụng toàn bộ tư liệu hậu trường của Linh Đan do Bên B quay dựng.</p>
- <p class="art">Điều 6. Hiệu lực</p><p>Hợp đồng có hiệu lực khi kênh @linhdan.official chuyển quyền quản trị cho Bên A.</p>
+ <p><b>Bên A:</b> Công ty CP Starline Media (MCN Starline). Đại diện: Ông <b>Hoàng Nam</b>, Giám đốc kênh.<br><b>Bên B:</b> Bà <b>Trần Minh Anh</b>, người sáng tạo nội dung. CCCD số: … Địa chỉ: …</p>
+ <p>Hai bên thống nhất ký kết hợp đồng với các điều khoản sau:</p>
+ <p class="art">Điều 1. Giải thích từ ngữ</p><p>1.1. "Kênh riêng" là kênh "Minh Anh Official" do Bên A lập và đăng ký trên TikTok, YouTube và Facebook.</p><p>1.2. "Kênh nguồn" là kênh @linhdan.official, hiện do Bên A quản lý nội dung theo Hợp đồng quản lý độc quyền ký ngày 14/02/2023.</p>
+ <p class="art">Điều 2. Phạm vi hợp tác</p><p>2.1. Bên A đầu tư và vận hành kênh riêng mang tên Bên B, chịu toàn bộ chi phí sản xuất trong 24 tháng đầu.</p><p>2.2. Bên A xây dựng hình ảnh, sắp xếp lịch quay và kết nối nhãn hàng cho Bên B.</p><p>2.3. Bên B sản xuất tối thiểu 12 video mỗi tháng và 02 phiên livestream mỗi tuần trên kênh riêng.</p>
+ <p class="art">Điều 3. Quyền lợi tài chính</p><p>3.1. Bên B hưởng 60% doanh thu sau thuế của kênh riêng.</p><p>3.2. Bên A ứng trước cho Bên B 150.000.000 đồng (Một trăm năm mươi triệu đồng) ngay khi hợp đồng có hiệu lực, chuyển khoản vào tài khoản của Bên B.</p><p>3.3. Khoản tạm ứng được khấu trừ dần vào phần doanh thu của Bên B trong 12 tháng đầu.</p><p>3.4. Doanh thu được quyết toán vào ngày 15 hằng tháng.</p>
+ <p class="art">Điều 4. Tư liệu sử dụng</p><p>4.1. Nội dung Bên B tự sản xuất cho kênh riêng thuộc quyền sở hữu của Bên B.</p><p>4.2. Bên B được sử dụng toàn bộ tư liệu hậu trường của Linh Đan do Bên B quay dựng.</p><p>4.3. Bên A được dùng hình ảnh và giọng nói của Bên B để quảng bá kênh riêng.</p>
+ <p class="art">Điều 5. Nghĩa vụ và bảo mật</p><p>5.1. Trong thời hạn hợp đồng, Bên B không ký hợp đồng quản lý với MCN khác.</p><p>5.2. Hai bên giữ kín nội dung hợp đồng này cho đến khi hợp đồng có hiệu lực.</p><p>5.3. Bên B hỗ trợ Bên A trong quá trình chuyển giao kênh nguồn theo yêu cầu của Bên A.</p>
+ <p class="art">Điều 6. Thời hạn và hiệu lực</p><p>6.1. Thời hạn hợp đồng là 36 tháng kể từ ngày có hiệu lực.</p><p>6.2. Hợp đồng có hiệu lực khi kênh @linhdan.official chuyển quyền quản trị cho Bên A.</p><p>6.3. Nếu sau 30 ngày kể từ ngày ký mà điều kiện tại 6.2 chưa xảy ra, hợp đồng mặc nhiên chấm dứt, không bên nào phải bồi thường.</p>
+ <p class="art">Điều 7. Điều khoản chung</p><p>Hợp đồng lập thành 02 bản, mỗi bên giữ 01 bản có giá trị như nhau. Tranh chấp được giải quyết tại Tòa án nhân dân có thẩm quyền tại TP. Hồ Chí Minh.</p>
  <div class="csg"><div><b>ĐẠI DIỆN BÊN A</b><span class="cblank"></span><em>Hoàng Nam</em></div><div><b>BÊN B</b><span class="cblank"></span><em>Trần Minh Anh</em></div><span class="unsigned">Bản nháp</span></div>
  <p class="cpn">Trang 1/1</p></div>
 
@@ -2618,7 +2634,7 @@ ${false?` <div class="gdh"><span class="gdi"></span><div><b><s>Hop_dong_kenh_rie
 <text fill="currentColor" stroke="none" font-family="Tinos,serif" font-weight="700" font-size="10" ><textPath href="#sr2" startOffset="0" textLength="262" lengthAdjust="spacing">CÔNG TY CỔ PHẦN STARLINE MEDIA ★ TP.HCM ★</textPath></text>
 <text x="60" y="51" fill="currentColor" stroke="none" text-anchor="middle" font-family="Tinos,serif" font-weight="700" font-size="6.2">M.S.D.N</text>
 <text x="60" y="63" fill="currentColor" stroke="none" text-anchor="middle" font-family="Tinos,serif" font-weight="700" font-size="9.5">0315907264</text>
-<text x="60" y="76" fill="currentColor" stroke="none" text-anchor="middle" font-family="Tinos,serif" font-size="8">★</text></g></svg></span><i class="csig"><svg class="sgn" viewBox="0 0 220 90" aria-hidden="true"><path d="M8,66 C16,60 24,52 32,42" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><text x="24" y="62" fill="currentColor" font-family="'Herr Von Muellerhoff',cursive" font-size="58">Hoang Nam</text><path d="M160,62 C180,56 198,44 214,30" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg></i><em>Hoàng Nam</em></div><div><b>BÊN B</b><span class="cblank"></span><em>Nguyễn Linh Đan</em><span class="unsigned">Chưa ký</span></div></div>
+<text x="60" y="76" fill="currentColor" stroke="none" text-anchor="middle" font-family="Tinos,serif" font-size="8">★</text></g></svg></span><i class="csig"><svg class="sgn" viewBox="0 0 220 90" aria-hidden="true"><path d="M8,66 C16,60 24,52 32,42" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><text x="24" y="62" fill="currentColor" font-family="'Herr Von Muellerhoff',cursive" font-size="58">Hoang Nam</text><path d="M160,62 C180,56 198,44 214,30" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg></i><em>Hoàng Nam</em></div><div><b>BÊN B</b><span class="cblank"></span><em>Nguyễn Linh Đan</em><span class="unsigned" style="left:50%;right:auto;bottom:46px;transform:translateX(-50%) rotate(-8deg);white-space:nowrap">Chưa ký</span></div></div>
  <p class="cpn">Trang 1/1</p></div>
  
  <div class="app cht c517"><div class="pnbar"><span>08:53</span><span>●●● ▮</span></div>
@@ -2800,7 +2816,7 @@ function zoomable(box,el,opt={}){if(!box||!el||el._zm)return;const Z=el._zm={z:1
  document.addEventListener('click',e=>{let pg=e.target.closest&&e.target.closest('#ph .pdf .pg');if(!pg){const d=e.target.closest&&e.target.closest('#dlg .docp');if(d&&!(typeof HLON!=='undefined'&&HLON)&&!d.classList.contains('x2del')&&!d.querySelector('audio,input,textarea,.vmemo,button')&&!e.target.closest('a,button,input,label,mark,audio,.torn,[role=button],[data-zoom]')&&!(window.getSelection&&String(getSelection()).trim())&&!(d.closest('.zbox.zoomed')))pg=d}if(!pg)return;e.preventDefault();e.stopPropagation();
   c.innerHTML='';const cl=pg.cloneNode(true);c.appendChild(cl);if(!ready){zoomable(v,c,{wheel:true,smooth:true,skip:()=>true});ready=true}else c._zmReset();
   v.scrollTop=0;v.classList.add('on');fit()},true);
- function fit(){if(!v.classList.contains('on'))return;if(c._zmReset)c._zmReset();c.style.width='';const pw=()=>c.style.setProperty('--pw',c.offsetWidth+'px');pw();const avail=innerHeight-72;for(let k=0;k<3;k++){const h=c.offsetHeight,w=c.offsetWidth;if(h>avail+1&&w>0){c.style.width=Math.max(280,Math.floor(w*avail/h))+'px';pw()}else break}c.style.marginTop=Math.max(56,(innerHeight-c.offsetHeight)/2)+'px'}
+ function fit(){if(!v.classList.contains('on'))return;if(c._zmReset)c._zmReset();c.style.width='';const pw=()=>c.style.setProperty('--pw',c.offsetWidth+'px');pw();const avail=innerHeight-72;for(let k=0;k<3&&!c.querySelector('.ctr.aur');k++){const h=c.offsetHeight,w=c.offsetWidth;if(h>avail+1&&w>0){c.style.width=Math.max(280,Math.floor(w*avail/h))+'px';pw()}else break}c.style.marginTop=Math.max(56,(innerHeight-c.offsetHeight)/2)+'px'}
  addEventListener('resize',fit);
  v.querySelector('.zvx').onclick=e=>{e.stopPropagation();close()};
  v.addEventListener('click',e=>{if(v._moved){v._moved=false;return}if(e.target.closest('.zvx'))return;
@@ -3083,7 +3099,7 @@ function partHTML(pid){const P=PART[pid],c=CC(P.cid);const tmp=document.createEl
  const html=P.q.flatMap(pick).map(e=>e.outerHTML).join('');return P.w?`<div class="${P.w}">${html}</div>`:html}
 let ZFULL=false;
 function zoomDoc(){const r=$('#dlg .hlroot');if(!r)return;const box=r.parentNode;box.classList.add('zbox');zoomable(box,r,{noPan:()=>HLON,skip:()=>HLON&&getSelection&&String(getSelection()).trim().length>0})}
-function fitDlg(){zoomDoc();$$('#dlg .zl>.zbody').forEach(b=>{if(!b._sb){b._sb=1;b.scrollTop=b.scrollHeight}});const r=$('#dlg .hlroot'),d=$('#dlg');if(!r||!d)return;$$('#dlg img').forEach(i=>{if(!i.complete&&!i._fl){i._fl=1;i.addEventListener('load',()=>{if($('#modal.on'))fitDlg()},{once:true})}});const setK=(k,W)=>{['scale','transformOrigin','marginRight','marginBottom','marginLeft'].forEach(x=>r.style[x]='');r.style.zoom='';r.style.removeProperty('width');const pe=getComputedStyle(r.parentElement),av0=r.parentElement.clientWidth-parseFloat(pe.paddingLeft)-parseFloat(pe.paddingRight),Wx=W||(k<.999?Math.floor(av0/k):0);if(Wx)r.style.setProperty('width',Wx+'px','important');if(k>=.999)return;const w=r.offsetWidth,h=r.offsetHeight;r.style.transformOrigin='0 0';r.style.scale=k;r.style.marginBottom=(-h*(1-k))+'px';r.style.marginRight=(-w*(1-k))+'px';const gap=av0-w*k;if(gap>2)r.style.marginLeft=(gap/2)+'px'};setK(1);r.style.removeProperty('width');let kw=1,WW=0;if(mob()&&!r.querySelector('.st')){const cl=d.classList,has=s=>r.querySelector(s),av=r.offsetWidth,Wd=has('.livefr')?440:cl.contains('dshot')?(has('.app,.zl,.pnote,.bnk')?372:470):(has('.ctr')?480:has('.vms,.reg')?560:430),W=Wd-(d.offsetWidth-av);if(W>av+4){WW=W;kw=av/W;setK(kw,W)}}if(r.querySelector('.evx')||mob())return;const over=d.offsetHeight-(innerHeight-72); ZFULL=false;if(over<=4)return;
+function fitDlg(){zoomDoc();$$('#dlg .zl>.zbody').forEach(b=>{if(!b._sb){b._sb=1;b.scrollTop=b.scrollHeight}});const r=$('#dlg .hlroot'),d=$('#dlg');if(!r||!d)return;$$('#dlg img').forEach(i=>{if(!i.complete&&!i._fl){i._fl=1;i.addEventListener('load',()=>{if($('#modal.on'))fitDlg()},{once:true})}});const setK=(k,W)=>{['scale','transformOrigin','marginRight','marginBottom','marginLeft'].forEach(x=>r.style[x]='');r.style.zoom='';r.style.removeProperty('width');const pe=getComputedStyle(r.parentElement),av0=r.parentElement.clientWidth-parseFloat(pe.paddingLeft)-parseFloat(pe.paddingRight),Wx=W||(k<.999?Math.floor(av0/k):0);if(Wx)r.style.setProperty('width',Wx+'px','important');if(k>=.999)return;const w=r.offsetWidth,h=r.offsetHeight;r.style.transformOrigin='0 0';r.style.scale=k;r.style.marginBottom=(-h*(1-k))+'px';r.style.marginRight=(-w*(1-k))+'px';const gap=av0-w*k;if(gap>2)r.style.marginLeft=(gap/2)+'px'};setK(1);r.style.removeProperty('width');let kw=1,WW=0;if(mob()&&!r.querySelector('.st')){const cl=d.classList,has=s=>r.querySelector(s),av=r.offsetWidth,Wd=has('.livefr')?440:cl.contains('dshot')?(has('.app,.zl,.pnote,.bnk')?372:470):(has('.ctr')?0:has('.vms,.reg')?560:430),W=Wd-(d.offsetWidth-av);if(W>av+4){WW=W;kw=av/W;setK(kw,W)}}if(r.querySelector('.evx,.ctr')||mob())return;const over=d.offsetHeight-(innerHeight-72); ZFULL=false;if(over<=4)return;
  if(ZFULL)setK(kw,WW);else{let z=kw;for(let i=0;i<4;i++){const o=d.offsetHeight-(innerHeight-76);if(o<=0)break;const h=r.getBoundingClientRect().height;z=Math.max(Math.min(kw,r.dataset.multi?(mob()?.6:.62):.35),z*(h-o)/h);setK(z,WW)}}}
 addEventListener('resize',()=>{if($('#modal.on'))fitDlg()});
 document.addEventListener('toggle',e=>{if(e.target&&e.target.closest&&e.target.closest('#dlg'))requestAnimationFrame(fitDlg)},true);
@@ -3235,7 +3251,7 @@ const DED1=[
  {id:'q1',who:'tl',q:'Đan thật sự rời phòng VIP 3 lúc mấy giờ?',o:['22:58','23:13','23:21','00:31'],a:1,ev:[['t2-1'],['d1-2']],h:'Một bên cho biết lúc nào người xem bắt đầu nhìn một đoạn video lặp. Bên kia cho thấy ai bước ra khỏi phòng.',ok:'23:13, Đan rời phòng. Từ đó tới 00:31, người xem chỉ nhìn một đoạn video lặp.',tl:[['23:13','Đan rời phòng VIP 3, để điện thoại phát video lặp']]},
  {id:'q2',who:'tt',q:'Chuyến xe đón Đan ở hầm B2 do ai đặt?',o:['Đan tự đặt bằng máy của mình','Minh Anh','Hoàng Nam','Một số lạ đuôi 517'],a:3,ev:[['d2-1'],['t1-1','d1-3']],h:'Hãng xe cung cấp số điện thoại người đặt. Đêm đó Đan dặn trợ lý điều gì về chuyện gọi điện? Camera hầm B2 cho thấy ai đã lên chiếc xe đó?',ok:'Một số lạ đuôi 517 đặt xe hộ và trả tiền mặt.',tl:[['22:58','Số lạ đuôi 517 đặt xe, hẹn đón ở thang hàng B2'],['23:21','Một người đàn ông mặc đồ đen đưa Đan ra xe ở hầm B2']]},
  {id:'q4',who:'tl',q:'Ai đã quẹt thẻ chi tiêu kênh 38,6 triệu lúc 23:40?',o:['Linh Đan','Bartender phòng VIP 3','Hoàng Nam','Anna Nguyễn'],a:2,ev:[['t3-1'],['d1-4']],h:'Bartender chỉ mang máy POS vào. Thẻ phụ ****5821 do ai giữ? Lúc 23:40, ai trong phòng có thể đưa ra chiếc thẻ đó?',ok:'Hoàng Nam, người duy nhất của Starline còn trong phòng VIP 3 lúc 23:40.',tl:[['23:38','Hoàng Nam vào VIP 3, quẹt thẻ kênh 38,6 triệu']]},
- {id:'q5',who:'tt',q:'Rời tiệm photocopy, Đan mang theo những gì?',o:['Một xấp tiền mặt rút ở ATM gần đó','Hai USB bản scan và tập giấy gốc','Vé xe khách đi Đà Lạt','Một chiếc điện thoại mới mua'],a:1,ev:[['d2-2'],['t1-1','t3-3']],h:'Chủ tiệm kể Đan scan bao nhiêu trang, chép ra mấy bản, và nói gì trong cuộc gọi. Tập giấy đó có phải thứ trợ lý từng in giúp Đan hôm thứ Ba? Còn xấp tiền mặt: nhớ lại chuyến xe từ hầm B2 được trả bằng gì.',ok:'Hai USB và tập giấy gốc chừng 40 trang. Đan hẹn ai đó lúc 9 giờ sáng thứ Hai.',tl:[['23:47','Tiệm photocopy Pasteur: scan 40 trang, chép 2 USB, bỏ lại nửa mảnh giấy']]}];
+ {id:'q5',who:'tt',q:'Rời tiệm photocopy, Đan mang theo những gì?',o:['Một xấp tiền mặt rút ở ATM gần đó','Hai USB bản scan và tập giấy gốc','Vé xe khách đi Đà Lạt','Một chiếc điện thoại mới mua'],a:1,ev:[['d2-2'],['t1-1','t3-3']],h:'Chủ tiệm kể Đan scan bao nhiêu trang, chép ra mấy bản, và nói gì trong cuộc gọi. Tập giấy đó có phải thứ trợ lý từng in giúp Đan hôm thứ Ba? Còn xấp tiền mặt: nhớ lại chuyến xe từ hầm B2 được trả bằng gì.',ok:'Hai USB và tập giấy gốc chừng 40 trang. Đan mang theo túi và chốt hẹn với ai đó lúc 9 giờ sáng thứ Hai.',tl:[['23:47','Tiệm photocopy Pasteur: scan 40 trang, chép 2 USB, bỏ lại nửa mảnh giấy']]}];
 const DED2=[
  {id:'q3',act:2,q:'Anna Nguyễn có dính líu tới chiếc máy tính bảng đang phát live không?',o:['Có, chị cài máy tính bảng để có cớ hủy hợp đồng 3 tỷ','Có, chị đi cùng người lạ vào căn hộ sáng nay','Không, người vào căn hộ dùng thẻ do Starline đăng ký'],a:2,ev:[['d1-4'],['d4-1','t6-1']],h:'Đêm qua Anna rời tòa nhà bằng lối nào, lúc mấy giờ? Sáng nay ai đã mở cửa căn 21.07, và thẻ đó đăng ký cho ai?',ok:'Không. 23:20 đêm qua Anna lên xe công ty ở sảnh chính, không ở cùng Đan. Sáng nay người mở cửa căn 21.07 lúc 05:38 dùng Thẻ khách #2, đăng ký cho MCN Starline: mặc hoodie, khoác túi máy ảnh. Anna có lý do để lo cho hợp đồng, nhưng chị không có quyền vào căn hộ và không có mặt ở cả hai thời điểm.',tl:[]}];
 const DEDALL=()=>[...DED1,...DED2];
