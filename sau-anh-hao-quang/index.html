@@ -2244,7 +2244,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 28.12k</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 28.12l</span></span></div>
  </div>
 </section>
 
@@ -3424,10 +3424,10 @@ function bindLens(){$$('.kph').forEach(k=>{if(k._lens)return;k._lens=1;const img
 function bindCipher(){bindLens();const g=$('#ciGo');if(g){const i=$('#ciIn');i.onkeydown=e=>{if(e.key==='Enter')g.click()};g.onclick=()=>{const v=normTxt(i.value),m=$('#ciMsg');if(v.length<6){m.className='msg bad';m.textContent='Lời nhắn dài hơn thế.';return}
   SCODE=v;scanRun($('#lkc'),'Đang đối chiếu lời giải',()=>{
    if(!solo()){const own=S.role==='tl'?'1qjql9':'1na7p5d';if(h2s('c3'+v)===own||h2s('c2'+v)===CIPH_A){S.ciphMine=1;if(!S.ciphT&&!S.ciphH&&!S.bonC){S.bonC=1;reward(10,'giải mật thư ngay lần đầu, không gợi ý')}if(mateDone(4)){S.ciph=1;toast('Đã giải mật thư của Đan. Tin nhắn số 517 đã mở.')}else toast(`Đã giải xong dòng của bạn. Chờ ${rmWho()} giải dòng còn lại.`);save();sfx.ok();track('cipher',{half:S.role});render();return}
-    S.ciphT=(S.ciphT||0)+1;save();$$('#lkc .bonus').forEach(x=>x.remove());sfx.bad();penalize('giải sai mật thư');const mm=$('#ciMsg');if(mm){mm.className='msg bad';mm.textContent=(S.role==='tl'?'Chưa đúng. Bạn chỉ cần giải dòng 1.':'Chưa đúng. Bạn chỉ cần giải dòng 2.')+' Thử đếm số lần lặp của mỗi chữ số.'}return}
+    S.ciphT=(S.ciphT||0)+1;save();$$('#lkc .bonus').forEach(x=>x.remove());sfx.bad();penalize('giải sai mật thư');const mm=$('#ciMsg');if(mm){mm.className='msg bad';mm.textContent='Chưa đúng.'}return}
   if(h2s('c2'+v)===CIPH_A){S.ciph=1;if(!S.ciphT&&!S.ciphH&&!S.bonC){S.bonC=1;reward(10,'giải mật thư ngay lần đầu, không gợi ý')}save();sfx.ok();track('cipher',{});render();toast('Đã giải mật thư của Đan. Tin nhắn số 517 đã mở.');return}
   S.ciphT=(S.ciphT||0)+1;save();$$('#lkc .bonus').forEach(x=>x.remove());
-  sfx.bad();penalize('giải sai mật thư');const m3=$('#ciMsg');if(m3){m3.className='msg bad';m3.textContent='Chưa đúng. Thử đếm số lần lặp của mỗi chữ số.'}})}}
+  sfx.bad();penalize('giải sai mật thư');const m3=$('#ciMsg');if(m3){m3.className='msg bad';m3.textContent='Chưa đúng.'}})}}
  const hb=$('#ciHint');if(hb)hb.onclick=()=>{S.ciphH=(S.ciphH||0)+1;save();penalize('xem gợi ý mật thư');const b=$('#lkc'),v=$('#ciIn').value;const t=document.createElement('div');t.innerHTML=cipherPanel();b.replaceWith(t.firstElementChild);$('#ciIn').value=v;bindCipher()}}
 
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-x2lk]');if(!t)return;sfx.click();toast('Giải mật thư của Đan để mở tin nhắn này.');const c=document.querySelector('.a3ciph');if(c)c.scrollIntoView({behavior:'smooth',block:'center'})});
