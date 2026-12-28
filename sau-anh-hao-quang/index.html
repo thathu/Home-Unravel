@@ -1146,6 +1146,16 @@ footer.gf a{color:inherit}
 .gdh{display:flex;gap:10px;align-items:center;margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#f1f3f4;color:#202124!important;font-family:Inter,Arial,sans-serif}.gdh *{color:inherit}.gdh b{display:block;font-size:13px}.gdh small{display:block;font-size:11px;color:#5f6368!important}
 .gdh .gdi{flex:none;width:20px;height:26px;border-radius:3px;background:#2b6cd4;position:relative}.gdh .gdi::after{content:"";position:absolute;left:4px;right:4px;top:7px;height:2px;background:#fff;box-shadow:0 4px #fff,0 8px #fff,0 12px #fff}
 .x2c{position:relative;overflow:hidden;aspect-ratio:auto!important;min-height:0}.x2c .wm{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-28deg);font:800 54px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:#cc0f1c!important;opacity:.08;white-space:nowrap;pointer-events:none}
+
+/* hợp đồng: vừa một màn, bấm để phóng to / thu lại (chỉ animate transform + chiều cao khung) */
+.ctrw{position:relative;transition:height .5s cubic-bezier(.22,.8,.24,1)}
+.ctrw>.docp.ctr{transform-origin:top center;transition:transform .5s cubic-bezier(.22,.8,.24,1);backface-visibility:hidden}
+.ctrw.anim>.docp.ctr{will-change:transform}
+.ctrw.noanim,.ctrw.noanim>.docp.ctr{transition:none!important}
+.ctrw.fit{cursor:zoom-in}.ctrw.fit.z{cursor:zoom-out}
+.ctrcap{margin:10px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+.ctrw:not(.fit)+.ctrcap{display:none}
+@media (prefers-reduced-motion:reduce){.ctrw,.ctrw>.docp.ctr{transition:none!important}}
 /* mọi hợp đồng: giấy trắng, đổ bóng như tờ giấy thật */
 .docp.ctr{background:#fff!important;border:0;box-shadow:0 1px 3px #0003,0 8px 18px #0005,0 22px 48px #0006!important}
 .x2c .csg{position:relative}.x2c .unsigned{right:50%;bottom:48px;margin-right:-52px}
@@ -2248,7 +2258,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 28.12n</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 28.12o</span></span></div>
  </div>
 </section>
 
@@ -3110,6 +3120,17 @@ function fitDlg(){zoomDoc();$$('#dlg .zl>.zbody').forEach(b=>{if(!b._sb){b._sb=1
  if(ZFULL)setK(kw,WW);else{let z=kw;for(let i=0;i<4;i++){const o=d.offsetHeight-(innerHeight-76);if(o<=0)break;const h=r.getBoundingClientRect().height;z=Math.max(Math.min(kw,r.dataset.multi?(mob()?.6:.62):.35),z*(h-o)/h);setK(z,WW)}}}
 addEventListener('resize',()=>{if($('#modal.on'))fitDlg()});
 document.addEventListener('toggle',e=>{if(e.target&&e.target.closest&&e.target.closest('#dlg'))requestAnimationFrame(fitDlg)},true);
+
+/* ---- hợp đồng: vừa 1 màn, bấm để phóng to / thu lại ---- */
+function fitCtr(first){document.querySelectorAll('#dlg .docp.ctr').forEach(el=>{if(!el.offsetParent)return;let w=el.parentElement;
+  if(!w.classList.contains('ctrw')){w=document.createElement('div');w.className='ctrw noanim';el.before(w);w.appendChild(el);const c=document.createElement('p');c.className='ctrcap';c.textContent='Bấm vào tờ giấy để phóng to, bấm lần nữa để thu lại';w.after(c);first=true}
+  const h=el.offsetHeight,s=Math.min(1,Math.max(.5,(innerHeight-170)/h)),fit=s<.97,k=(!fit||w.classList.contains('z'))?1:s;
+  w.classList.toggle('fit',fit);el.style.transform=k<1?'scale('+k.toFixed(4)+')':'';w.style.height=Math.round(h*k)+'px';
+  if(first)requestAnimationFrame(()=>requestAnimationFrame(()=>w.classList.remove('noanim')))})}
+{let t=0;const q=()=>{cancelAnimationFrame(t);t=requestAnimationFrame(()=>fitCtr())};const mo=document.getElementById('modal');if(mo)new MutationObserver(q).observe(mo,{childList:true,subtree:true});addEventListener('resize',q);document.fonts&&document.fonts.ready.then(q)}
+document.addEventListener('click',e=>{const w=e.target.closest('#dlg .ctrw');if(!w||!w.classList.contains('fit'))return;if(e.target.closest('mark,a,button,input,.hlx')||String(getSelection()).trim())return;
+  const zin=!w.classList.contains('z');w.classList.add('anim');w.classList.toggle('z',zin);fitCtr();try{sfx.click()}catch(_){}
+  clearTimeout(w._t);w._t=setTimeout(()=>{w.classList.remove('anim');const r=w.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)w.scrollIntoView({block:'start',behavior:'smooth'})},520)},true);
 function openPart(pid){const P=PART[pid],c=CC(P.cid);if(P.pro){const B=BIO[P.pro];if(!S.seen[pid]){S.seen[pid]=1;save()}sfx.open();openModal(`<h2>NV.${P.n} · ${B[0]}</h2><div class="castl"><div class="cpro"><img src="img/${P.pro}_t.jpg" alt="" data-zoom="img/${P.pro}.jpg"><div><b>${B[0]}</b><small>${B[1]}</small><p>${B[2]}</p></div></div></div>`,'narrow');return}if(!S.seen[pid]){S.seen[pid]=1;if(c.act===2&&!S.solved[2]&&S.view===2)S.clk=(S.clk||0)+1;save();track('part_open',{id:pid})}if(!S.seen[P.cid]){S.seen[P.cid]=1;save()}if(P.src&&!S.seen[P.src]){S.seen[P.src]=1;save()}sfx.open();
  const rt=c.role==='tl'?'<span class="rt tl">Trợ lý</span>':c.role==='tt'?'<span class="rt tt">Thám tử</span>':'<span class="rt tl">Hồ sơ chung</span>';
  openModal(`<div class="bigdoc k-${P.k}"><i class="tape"></i><div class="pv"><div class="pvi hlroot" data-hl="${pid}" data-multi="${P.q.length>1?1:''}">${partHTML(pid)}</div></div><span class="plab"><span class="id">${plabel(pid)}</span><b>${esc(P.t)}</b><em>${rt}Folder ${c.code} · ${esc(c.title)}</em></span></div>`,'docv '+(P.k==='shot'?'dshot':'dpaper'));
