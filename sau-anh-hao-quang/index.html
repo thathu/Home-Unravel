@@ -2196,6 +2196,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 @media(max-width:760px){.clinks{justify-content:center;flex-wrap:nowrap;gap:22px}.clinks .chelp{width:auto!important;flex:none;margin:0!important}}
 .duo{display:inline-block;margin-left:8px;padding:1px 6px;border:1px solid #e9b65c66;color:#e9b65c;font:600 11px/1.5 "Be Vietnam Pro",system-ui,sans-serif;font-style:normal;letter-spacing:.02em;vertical-align:2px;white-space:nowrap}
+
+/* Màn hình cảm ứng: bỏ filter và làm mờ nền để iOS không để lại vệt khi kéo bảng */
+@media (hover:none),(pointer:coarse){
+ .pc.part{filter:none!important;box-shadow:0 8px 16px #000a}
+ .pc,.pc.part{transition:none!important}
+ .top,.bleft .actbar{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ .top{background:#0b1315!important}
+ .bcv{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+ #bMenu{touch-action:manipulation}
+}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2233,7 +2243,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 28.12e</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 28.12f</span></span></div>
  </div>
 </section>
 
@@ -3153,11 +3163,11 @@ function bindBoard(){const bd=$('#view .board');if(!bd)return;const tp=$('.top')
  $('#bZi').onclick=()=>zoomAt(bd,1.2,w.clientWidth/2,w.clientHeight/2);$('#bZo').onclick=()=>zoomAt(bd,1/1.2,w.clientWidth/2,w.clientHeight/2);$('#bFit').onclick=()=>fitView(bd);
  w.onwheel=e=>{if(e.target.closest('.bleft,.bside'))return;e.preventDefault();const r=w.getBoundingClientRect();if(e.ctrlKey||Math.abs(e.deltaY)>=Math.abs(e.deltaX)&&!e.shiftKey)zoomAt(bd,Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top);else{const v=VIEW[k];v.x-=e.deltaX;v.y-=e.deltaY;applyView(bd)}};
  const pts=new Map();
- w.onpointerdown=e=>{if(e.target.closest('.pc,.bleft,.bside,.btbar,.bstr .hit'))return;pts.set(e.pointerId,[e.clientX,e.clientY]);try{w.setPointerCapture(e.pointerId)}catch(_){}w.classList.add('panning')};
+ w.onpointerdown=e=>{if(e.target.closest('.pc,.bleft,.bside,.btbar,.bstr .hit'))return;if(e.isPrimary)pts.clear();pts.set(e.pointerId,[e.clientX,e.clientY]);try{w.setPointerCapture(e.pointerId)}catch(_){}w.classList.add('panning')};
  w.onpointermove=e=>{if(!pts.has(e.pointerId))return;const v=VIEW[k],prev=pts.get(e.pointerId);
   if(pts.size===2){const [a,b]=[...pts.values()];const d0=Math.hypot(a[0]-b[0],a[1]-b[1]);pts.set(e.pointerId,[e.clientX,e.clientY]);const [c,d]=[...pts.values()];const d1=Math.hypot(c[0]-d[0],c[1]-d[1]);const r=w.getBoundingClientRect();if(d0>0)zoomAt(bd,d1/d0,(c[0]+d[0])/2-r.left,(c[1]+d[1])/2-r.top);return}
   v.x+=e.clientX-prev[0];v.y+=e.clientY-prev[1];pts.set(e.pointerId,[e.clientX,e.clientY]);applyView(bd)};
- w.onpointerup=w.onpointercancel=e=>{pts.delete(e.pointerId);if(!pts.size)w.classList.remove('panning')};
+ w.onpointerup=w.onpointercancel=w.onlostpointercapture=e=>{pts.delete(e.pointerId);if(!pts.size)w.classList.remove('panning')};
  bd.querySelector('.bstr').onclick=e=>{const t=e.target.closest('[data-li]');if(!t)return;S.links[k].splice(+t.dataset.li,1);save();sfx.click();drawStr(bd)};
  $$('#view [data-hlo]').forEach(b=>b.onclick=()=>PART[b.dataset.hlo]?openPart(b.dataset.hlo):openClue(b.dataset.hlo));
  $$('#view [data-hlx]').forEach(b=>b.onclick=()=>{const[id,j]=b.dataset.hlx.split(':');S.hl[id].splice(+j,1);save();render()});
@@ -3832,7 +3842,7 @@ $('#cRestart').onclick=()=>{openModal(`<h2>Chơi lại từ đầu?</h2><p>Tiế
 $('#cHelp').onclick=$('#mHelp').onclick=()=>openModal(HELP,'helpd');
 $('#cSnd').onclick=toggleSnd;
 $('#bNB').onclick=openTasks;$('#mTask').onclick=()=>{$('#mn').classList.remove('open');openTasks()};$('#mNB').onclick=()=>{$('#mn').classList.remove('open');notebook()};
-$('#bMenu').onclick=e=>{e.stopPropagation();$('#mn').classList.toggle('open')};
+{let mT=0;const mTog=e=>{e.stopPropagation();if(Date.now()-mT<450)return;mT=Date.now();$('#mn').classList.toggle('open')};$('#bMenu').addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){e.preventDefault();mTog(e)}});$('#bMenu').onclick=mTog}
 document.addEventListener('click',e=>{if(!e.target.closest('#mn'))$('#mn').classList.remove('open')});
 $('#mSnd').onclick=e=>{e.stopPropagation();toggleSfx()};
 $('#vSfx').oninput=e=>{sfxVol=e.target.value/100;muted=sfxVol===0;sndSave()};$('#vSfx').onchange=()=>{if(!muted)sfx.open()};
