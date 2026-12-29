@@ -2221,6 +2221,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  #bMenu{touch-action:manipulation}
 }
 #actsc.film.vblk::after{content:'Chạm để phát video';white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:12px 20px;border:1px solid #fff6;background:#000a;color:#fff;font:700 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+.dedq.nudge{animation:ndg 1.6s ease-in-out infinite;border-color:var(--lamp)!important}#bSide.nudge:not(.on){animation:ndg 1.6s ease-in-out infinite;color:var(--lamp)}@keyframes ndg{0%,100%{box-shadow:0 0 0 0 #e9b65c00}50%{box-shadow:0 0 0 4px #e9b65c66}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2258,7 +2259,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 29.12h</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 29.12i</span></span></div>
  </div>
 </section>
 
@@ -2997,7 +2998,7 @@ function mission(n){const tl=S.role==='tl',seen=ids=>ids.filter(i=>S.seen[i]).le
   items=[[mine[0]===mine[1],`Đọc hồ sơ của ${solo()?'Trợ lý':'bạn'}: folder ${mine[2]} (${mine[0]}/${mine[1]} tài liệu)`]];
   if(solo())items.push([tb===nb,`Đọc hồ sơ của Thám tử: folder ${FL(B)} (${tb}/${nb} tài liệu)`]);
   items.push([dedOk(),`Ghép manh mối: ${dedNeed().filter(q=>S.ded&&S.ded[q.id]).length}/${dedNeed().length} kết luận${solo()?'':' của bạn'}`],[!!S.solved[1],'Ghép hai nửa mảnh giấy, mở thư mục bí ẩn của Đan']);
-  coach=S.solved[1]?'<b>Xong Phần 1.</b> Đọc tài liệu mật vừa mở rồi sang Phần 2.':waveOn()&&!dedOk()?['','<b>Bắt đầu từ những gì Đan nhắn cho bạn</b>, rồi xem camera đêm qua. Đọc xong thì trả lời 2 câu đầu ở bảng Kết luận.','<b>Có hồ sơ mới.</b> Trả lời tiếp để mở ô mật mã.'][waveLv()]:dedOk()?'<b>Dòng thời gian đã đủ.</b> Giờ ghép hai nửa mảnh giấy để tìm mật mã.':(mine[0]<mine[1]?(mineA?'<b>Bắt đầu từ những gì Đan nhắn cho bạn.</b>':'<b>Bắt đầu từ camera đêm qua</b>: ai rời phòng VIP 3, và lúc mấy giờ?'):'<b>Mở mục Ghép manh mối</b> ở bảng Kết luận. Mỗi câu cần 2 tài liệu, thường là một của Trợ lý và một của Thám tử.'+(solo()&&tb<nb?' '+other:''))}
+  coach=S.solved[1]?'<b>Xong Phần 1.</b> Đọc tài liệu mật vừa mở rồi sang Phần 2.':waveOn()&&!dedOk()?(nudgeQ()?`<b>Thử trả lời câu ${DED1.findIndex(q=>q.id===nudgeQ())+1} ngay</b> ở bảng Kết luận. Không cần đọc hết hồ sơ, thấy manh mối khớp là thử được.`:['','<b>Bắt đầu từ phiên live đêm qua</b> (T2) và camera Sky Lounge (D1). Không cần đọc hết, thấy manh mối khớp thì thử ngay câu 1 ở bảng Kết luận.','<b>Có hồ sơ mới.</b> Đọc tin nhắn của Đan (T1) và dấu vết đường đi (D2), rồi trả lời câu 2.','<b>Có hồ sơ mới.</b> Trả lời tiếp để mở ô mật mã.'][waveLv()]):dedOk()?'<b>Dòng thời gian đã đủ.</b> Giờ ghép hai nửa mảnh giấy để tìm mật mã.':(mine[0]<mine[1]?(mineA?'<b>Bắt đầu từ những gì Đan nhắn cho bạn.</b>':'<b>Bắt đầu từ camera đêm qua</b>: ai rời phòng VIP 3, và lúc mấy giờ?'):'<b>Mở mục Ghép manh mối</b> ở bảng Kết luận. Mỗi câu cần 2 tài liệu, thường là một của Trợ lý và một của Thám tử.'+(solo()&&tb<nb?' '+other:''))}
  if(n===2){const a=seen(['t4-1','t4-2','t4-3','t5-1','t5-2','t5-3','t6-1','t6-2']),h=seen(HS.map(x=>x.id)),b=seen(['d4','d5']);
   items=[[a===9,`${tl||solo()?'':'Nghe Trợ lý kể: '}Xem phiên live, tin Anna, video của kênh, thiết bị và thẻ từ (${a}/9)`],[h===HS.length&&b===2,`${!tl||solo()?'':'Nghe Thám tử kể: '}Khám 6 điểm trong căn hộ và 2 hồ sơ bên ngoài (${h+b}/9)`],[!!(S.rep&&S.rep.done),'Gửi Anna bằng chứng live là giả, trước 9:00'],[!!S.solved[2],'Gỡ thiết bị lạ: cần mã tem trên máy và tên người đặt nó'],[!!S.ch2||(!solo()&&!tl&&S.solved[2]),'Quyết định có nhắn cho Minh Anh hay không']];
   coach=S.solved[2]?'<b>Đã dừng phiên live giả.</b> Thu giữ máy tính bảng và sang Phần 3.':(S.rep&&S.rep.done)?'<b>Anna đã nhận bằng chứng.</b> Giờ gỡ thiết bị ở bước cuối.':(tl?(a<9?'<b>Đọc tin Anna trước</b>: Aurel họp lúc 9 giờ. Đồng hồ đang chạy.':'<b>Bạn chưa thấy chiếc máy tính bảng.</b> '+(solo()?'Thám tử đang đứng trong căn hộ.'+other:'Hỏi Thám tử trên lưng nó có gì.')):(h<HS.length?'<b>Bấm vào các điểm đánh số</b> trên ảnh căn hộ. Két sắt (điểm 3) có thứ Đan để lại.':'<b>Camera không thấy mặt người đặt máy.</b> '+(solo()?'Thẻ khách #2 cả ê-kíp Starline dùng chung. Xem lịch mượn thiết bị bên Trợ lý.'+other:'Hỏi Trợ lý ai đang mượn đồ gì của Starline.')))}
@@ -3163,7 +3164,7 @@ function board(k,list,side,withLock,left=''){S.links[k]=S.links[k]||[];
    ${tb('hl',IC_HL.replace('16" height="16"','18" height="18"'),'Bút dạ')}
    ${tb('link','<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-linecap="round"><path d="M6 6.5c4 2 4 9 12 11" stroke="#e0313c" stroke-width="1.8"/><circle cx="5.5" cy="5.5" r="2.8" fill="#e0313c" stroke="currentColor" stroke-width="1.2"/><circle cx="18.5" cy="18" r="2.8" fill="#e0313c" stroke="currentColor" stroke-width="1.2"/></svg>','Chỉ đỏ')}<i class="sep"></i>
    <button id="bZo" title="Thu nhỏ">−</button><span class="zv" id="bZv">100%</span><button id="bZi" title="Phóng to">+</button><button id="bFit" title="Vừa màn hình">${IC_EXP}</button><button id="bReset" title="Xếp lại vị trí các tấm">↺</button><i class="sep"></i>
-   <button id="bSide" class="${DRW?'on':''}" title="Kết luận">${IC_CHK}<span>Kết luận</span></button>
+   <button id="bSide" class="${DRW?'on':''} ${nudgeQ()?'nudge':''}" title="Kết luận">${IC_CHK}<span>Kết luận</span></button>
   </div>
  </div></div>`}
 const IC_CHK='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></svg>';
@@ -3275,15 +3276,16 @@ const DED2=[
 const DEDALL=()=>[...DED1,...DED2];
 const TL0=[['22:40','Đan bắt đầu live "After party cùng Đan" ở phòng VIP 3'],['00:31','Phiên live tắt trên điện thoại của Đan']];
 const dedN=()=>DED1.filter(q=>(S.ded||{})[q.id]).length;
-const WAVES=[{f:['t2','d1','t1','d2'],q:['q1','q2']},{f:['t3','d3'],q:['q4','q5']}];
+const WAVES=[{f:['t2','d1'],q:['q1']},{f:['t1','d2'],q:['q2']},{f:['t3','d3'],q:['q4','q5']}];
 const waveOn=()=>solo()&&!S.solved[1];
-function waveLv(){const d=S.ded||{};return d.q1&&d.q2?2:1}
+function waveLv(){const d=S.ded||{};return !d.q1?1:!d.q2?2:3}
+function nudgeQ(){if(!waveOn()||S.view!==1)return null;const w=WAVES[waveLv()-1],d=S.ded||{},t=S.dtry||{};const n=Object.keys(S.seen||{}).filter(k=>S.seen[k]&&w.f.includes(k.split('-')[0])).length;if(n<3)return null;return w.q.find(q=>!d[q]&&!t[q])||null}
 const waveF=id=>!waveOn()||WAVES.slice(0,waveLv()).some(w=>w.f.includes(id));
 const waveQ=id=>!waveOn()||WAVES.slice(0,waveLv()).some(w=>w.q.includes(id));
 function waveNewHint(){if(!waveOn())return '';const L=waveLv();if(L<2)return '';const w=WAVES[L-1];if(w.q.some(x=>(S.ded||{})[x]))return '';return '<p class="hint wnew">Mở thêm hồ sơ: '+w.f.map(id=>C[id].code+' · '+esc(C[id].title)).join(', ')+'.</p>'}
 const dedMine=q=>solo()||!q.who||q.who===S.role;
 const dedNeed=()=>DED1.filter(dedMine);const dedOk=()=>dedNeed().every(q=>(S.ded||{})[q.id]);
-function dedPanel(L){L=L||DED1;S.ded=S.ded||{};return `<div class="dedl">${L.map((q,i)=>!waveQ(q.id)&&L===DED1?`<div class="dedq lockq"><i>${i+1}</i><span>Mở khi trả lời câu trước</span></div>`:`<button class="dedq ${S.ded[q.id]?'ok':''} ${dedMine(q)?'':'mate'}" data-ded="${q.id}"><i>${S.ded[q.id]?'✓':i+1}</i><span>${q.q}${S.ded[q.id]?`<small>${esc(q.o[q.a])}</small>`:(dedMine(q)?'':'<small class="dm">Đồng đội phụ trách</small>')}</span></button>`).join('')}</div>`}
+function dedPanel(L){L=L||DED1;S.ded=S.ded||{};return `<div class="dedl">${L.map((q,i)=>!waveQ(q.id)&&L===DED1?`<div class="dedq lockq"><i>${i+1}</i><span>Mở khi trả lời câu trước</span></div>`:`<button class="dedq ${S.ded[q.id]?'ok':''} ${dedMine(q)?'':'mate'} ${L===DED1&&nudgeQ()===q.id?'nudge':''}" data-ded="${q.id}"><i>${S.ded[q.id]?'✓':i+1}</i><span>${q.q}${S.ded[q.id]?`<small>${esc(q.o[q.a])}</small>`:(dedMine(q)?'':'<small class="dm">Đồng đội phụ trách</small>')}</span></button>`).join('')}</div>`}
 function tlPanel(){S.ded=S.ded||{};const it=[...TL0,...DED1.filter(q=>S.ded[q.id]).flatMap(q=>q.tl)].sort((a,b)=>{const f=t=>{let[h,m]=t.split(':').map(Number);if(h<12)h+=24;return h*60+m};return f(a[0])-f(b[0])});
  const miss=DED1.length-dedN();return `<ol class="tline">${it.map(t=>`<li><b>${t[0]}</b><span>${esc(t[1])}</span></li>`).join('')}${miss?`<li class="gap"><b>?</b><span>Còn ${miss} khoảng trống</span></li>`:''}</ol>`}
 function dedParts(a2){const ids=a2?['t1','t2','t3','d1','d2','d3','t4','t5','t6','d4','d5']:['t1','t2','t3','d1','d2','d3'];return ids.map(cid=>({c:C[cid],ps:PARTS[cid].map((P,j)=>({pid:cid+'-'+(j+1),P}))}))}
@@ -3310,7 +3312,7 @@ function openDed(id){const q=DEDALL().find(x=>x.id===id),QL=q.act===2?DED2:DED1;
  const ro=new ResizeObserver(()=>{msz();draw()});const bd0=$('#dlg .dboard');if(bd0)ro.observe(bd0);$('#dlg').addEventListener('scroll',draw,{passive:true});
  $('#dgo').onclick=()=>{const m=$('#dmsg');if(opt<0||pick.length<2){m.className='msg bad';m.textContent=miss&&ev.length<2?MISS:'Chọn một kết luận và nối đủ 2 bằng chứng.';return}
   const cov=q.ev.every(g=>pick.some(x=>g.includes(x)));
-  if(opt===q.a&&cov){ro.disconnect();const lv0=waveOn()?waveLv():0;S.ded[q.id]=1;save();if(lv0&&waveLv()>lv0)window._wnew='Hồ sơ mới trên bàn: '+WAVES[waveLv()-1].f.map(id=>C[id].code+' · '+C[id].title).join(', ');sfx.ok();track('deduction',{q:q.id,tries:S.dtry[q.id]||0});openModal(`<p class="kick" style="color:var(--neon)">Ghép manh mối · chính xác</p><h2>${q.q}</h2><div class="dedok"><b>${esc(q.o[q.a])}</b><p>${q.ok}</p></div><p class="dsh">Thêm vào dòng thời gian</p><ol class="tline">${q.tl.map(t=>`<li class="new"><b>${t[0]}</b><span>${esc(t[1])}</span></li>`).join('')}</ol>${q.act===2?'<p class="hint">Đã gạt Anna Nguyễn ra khỏi danh sách nghi vấn. Giờ có thể gỡ thiết bị lạ.</p>':dedOk()?'<p class="hint">Đã ghép đủ kết luận. Thư mục bí ẩn giờ có thể mở.</p>':waveNewHint()}`,'narrow');render();return}
+  if(opt===q.a&&cov){ro.disconnect();const lv0=waveOn()?waveLv():0;S.ded[q.id]=1;save();if(lv0&&waveLv()>lv0)window._wnew='Hồ sơ mới trên bàn: '+WAVES[waveLv()-1].f.map(id=>C[id].code+' · '+C[id].title).join(', ');sfx.ok();track('deduction',{q:q.id,tries:S.dtry[q.id]||0});openModal(`<p class="kick" style="color:var(--neon)">Ghép manh mối · chính xác</p><h2>${q.q}</h2><div class="dedok"><b>${esc(q.o[q.a])}</b><p>${q.ok}</p></div><p class="dsh">Thêm vào dòng thời gian</p><ol class="tline">${q.tl.map(t=>`<li class="new"><b>${t[0]}</b><span>${esc(t[1])}</span></li>`).join('')}</ol>${q.act===2?'<p class="hint">Đã gạt Anna Nguyễn ra khỏi danh sách nghi vấn. Giờ có thể gỡ thiết bị lạ.</p>':dedOk()?'<p class="hint">Đã ghép đủ kết luận. Thư mục bí ẩn giờ có thể mở.</p>':waveNewHint()}${q.act!==2&&!S.tipT?(S.tipT=1,save(),'<p class="hint">Mẹo: dùng <b>Bút dạ</b> để đánh dấu chi tiết đáng ngờ và <b>Chỉ đỏ</b> để nối hai tài liệu trên bàn. Không bắt buộc, nhưng giúp bạn nhớ manh mối.</p>'):''}`,'narrow');render();return}
   S.dtry[q.id]=(S.dtry[q.id]||0)+1;save();sfx.bad();penalize('kết luận chưa thuyết phục');m.className='msg bad';m.textContent='Chưa thuyết phục. Kết luận hoặc bằng chứng chưa khớp với nhau.';$('#dgo').classList.add('shake');setTimeout(()=>$('#dgo')&&$('#dgo').classList.remove('shake'),400);
   if(miss&&!$('#dlg .dedm')){const h=document.createElement('p');h.className='hint dedm';h.textContent=MISS;m.before(h)}
   if(S.dtry[q.id]>=3&&!$('#dlg .dedh')){const h=document.createElement('p');h.className='hint dedh';h.textContent='Gợi ý: '+q.h;m.before(h)}}}
@@ -3793,12 +3795,8 @@ const tourMark=k=>{try{const o=JSON.parse(localStorage.getItem(TOURK)||'{}');o[k
 const TOURS={
  a1:()=>[
   {sel:['.bleft .ftile','#bLP'],t:'Folder hồ sơ',d:el=>el.id==='bLP'?'Bấm Hồ sơ để mở danh sách folder. Mỗi folder là một nhóm manh mối, bấm vào để bày tài liệu ra bàn.':'Mỗi folder là một nhóm manh mối. Bấm vào folder để bày tài liệu ra bàn và đọc.'},
-  {sel:['.btbar'],t:'Bàn điều tra',d:'Kéo nền để di chuyển, cuộn chuột hoặc chụm hai ngón để phóng to. Bấm vào một tài liệu để xem rõ.'},
-  {sel:['[data-bm="hl"]'],t:'Bút dạ',d:'Bôi đen đoạn chữ quan trọng để đánh dấu. Những gì bạn đánh dấu được gom lại ở bảng Kết luận.'},
-  {sel:['.bside .dedl','#bSide'],t:'Ghép manh mối',d:el=>(el.id==='bSide'?'Bấm Kết luận để mở bảng câu hỏi. ':'')+'Trả lời từng câu hỏi và chỉ ra tài liệu làm bằng chứng. Đủ câu sẽ mở được Thư mục bí ẩn.'},
-  {sel:['#roleCtl'],t:solo()?'Hai góc nhìn':'Vai của bạn',d:solo()?'Bạn giữ cả hồ sơ của Trợ lý lẫn Thám tử tư. Bấm để chuyển qua lại giữa hai bộ manh mối.':'Mỗi người chỉ thấy manh mối của vai mình. Kể cho đồng đội nghe những gì bạn thấy.'},
-  {sel:['#bNB','#bMenu'],t:'Việc cần làm',d:el=>el.id==='bMenu'?'Bí thì mở menu này, chọn Việc cần làm để biết bước tiếp theo.':'Bí thì mở danh sách này để biết bước tiếp theo.'},
-  {sel:['#scoreB'],t:'Điểm điều tra',d:'Bạn bắt đầu với 100 điểm. Xem gợi ý hoặc trả lời sai sẽ bị trừ điểm.'}],
+  {sel:['.bside .dedl','#bSide'],t:'Ghép manh mối',d:el=>(el.id==='bSide'?'Bấm Kết luận để mở bảng câu hỏi. ':'')+'Trả lời từng câu hỏi và chỉ ra tài liệu làm bằng chứng. Không cần đọc hết hồ sơ, thấy manh mối khớp là thử được.'},
+  {sel:['#roleCtl'],t:solo()?'Hai góc nhìn':'Vai của bạn',d:solo()?'Bạn giữ cả hồ sơ của Trợ lý lẫn Thám tử tư. Bấm để chuyển qua lại giữa hai bộ manh mối.':'Mỗi người chỉ thấy manh mối của vai mình. Kể cho đồng đội nghe những gì bạn thấy.'},],
  a2:()=>[
   {sel:['#clk2'],t:'Đồng hồ đếm ngược',d:'Aurel họp lúc 9:00. Xem gợi ý hoặc làm sai sẽ tốn thêm phút.'},
   {sel:['.stgbar'],t:'Các bước điều tra',d:'Phần 2 chia thành từng bước. Làm lần lượt, xong bước này rồi sang bước sau.'}]
