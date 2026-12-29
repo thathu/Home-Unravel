@@ -2250,7 +2250,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 29.12b</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 29.12c</span></span></div>
  </div>
 </section>
 
@@ -3029,7 +3029,7 @@ function render(){if(S.ch1==='give')S.ch1='leak';if(S.solved&&S.solved[1]&&!S.ch
  $$('[data-clue]:not(.pc)').forEach(b=>b.onclick=()=>openClue(b.dataset.clue));
  bindBoard();bindStage();bindLock();bindAct3();$$('#view .a3tabs [data-hlt]').forEach(b=>b.onclick=e=>{e.stopPropagation();sfx.click();openHL2()});paintScore();
  $$('[data-cast]').forEach(b=>b.onclick=()=>{const B=BIO[b.dataset.cast];openModal(`<div class="evx"><img src="img/${b.dataset.cast}.jpg" alt=""><div><h2>${B[0]}</h2><p class="dsub">${B[1]}</p><p>${B[2]}</p></div></div>`)});
- if(n>1&&(!S.intro[n]||(window.__lastAct!=null&&window.__lastAct!==n))){S.intro[n]=1;save();actScene(n)}window.__lastAct=n;try{preFilm(n+1)}catch(e){}try{tourAuto()}catch(e){}
+ if(n>1&&!S.intro[n]&&!(S.solved&&S.solved[n])){S.intro[n]=1;save();actScene(n)}window.__lastAct=n;try{preFilm(n+1)}catch(e){}try{tourAuto()}catch(e){}
  $$('[data-brief]').forEach(b=>b.onclick=()=>actIntro(+b.dataset.brief));$$('[data-castm]').forEach(b=>b.onclick=openCast);$$('[data-ctx]').forEach(b=>b.onclick=e=>{e.stopPropagation();sfx.click();openCtx(+b.dataset.ctx)});
  $$('details[data-acc]').forEach(d=>d.ontoggle=()=>{ACC[d.dataset.acc]=d.open?1:0});
  $$('#view [data-ded]').forEach(b=>b.onclick=()=>openDed(b.dataset.ded));
