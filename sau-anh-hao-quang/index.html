@@ -2258,7 +2258,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 29.12f</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 29.12g</span></span></div>
  </div>
 </section>
 
@@ -3299,7 +3299,7 @@ function openDed(id){const q=DEDALL().find(x=>x.id===id),QL=q.act===2?DED2:DED1;
  openModal(`<p class="kick" style="color:var(--neon)">Ghép manh mối${q.act===2?' · Phần 2':` · ${QL.indexOf(q)+1}/${QL.length}`} · sai −${PEN} điểm</p><h2>${q.q}</h2>
  <p class="dsh">1 · Chọn kết luận</p><div class="dopts">${q.o.map((o,i)=>`<button class="dopt" data-do="${i}">${esc(o)}</button>`).join('')}</div>
  <p class="dsh">2 · Bấm vào 2 bằng chứng để căng chỉ đỏ tới kết luận <em id="dcnt">0/2</em></p>${body}
- ${miss&&S.dtry[q.id]>=1?`<p class="hint dedm">${MISS}</p>`:''}${S.dtry[q.id]>=2?`<p class="hint dedh">Gợi ý: ${q.h}</p>`:''}<div class="msg" id="dmsg"></div><div class="nextrow" style="margin-top:10px"><button class="btn primary" id="dgo">Chốt kết luận</button></div>`,'xwide');
+ ${miss&&S.dtry[q.id]>=1?`<p class="hint dedm">${MISS}</p>`:''}${S.dtry[q.id]>=3?`<p class="hint dedh">Gợi ý: ${q.h}</p>`:''}<div class="msg" id="dmsg"></div><div class="nextrow" style="margin-top:10px"><button class="btn primary" id="dgo">Chốt kết luận</button></div>`,'xwide');
  const draw=()=>{const svg=$('#dstr'),bd=$('#dlg .dboard'),cc=$('#dconc');if(!svg||!bd||!cc)return;const B=bd.getBoundingClientRect(),C0=cc.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${B.width} ${B.height}`);
   const cx=C0.left+C0.width/2-B.left,cy=C0.top+14-B.top;
   svg.innerHTML=pick.map(pid=>{const el=$(`#dlg .dcard[data-dp="${pid}"]`);if(!el)return'';const R=el.getBoundingClientRect(),x=R.left+R.width/2-B.left,y=R.top+10-B.top,mx=(cx+x)/2,my=Math.max(cy,y)+40;return `<path d="M${cx},${cy} Q${mx},${my} ${x},${y}" class="str"/><circle cx="${x}" cy="${y}" r="5" class="pinh"/>`}).join('')+(pick.length?`<circle cx="${cx}" cy="${cy}" r="6" class="pinh"/>`:'')};
@@ -3313,7 +3313,7 @@ function openDed(id){const q=DEDALL().find(x=>x.id===id),QL=q.act===2?DED2:DED1;
   if(opt===q.a&&cov){ro.disconnect();const lv0=waveOn()?waveLv():0;S.ded[q.id]=1;save();if(lv0&&waveLv()>lv0)window._wnew='Hồ sơ mới trên bàn: '+WAVES[waveLv()-1].f.map(id=>C[id].code+' · '+C[id].title).join(', ');sfx.ok();track('deduction',{q:q.id,tries:S.dtry[q.id]||0});openModal(`<p class="kick" style="color:var(--neon)">Ghép manh mối · chính xác</p><h2>${q.q}</h2><div class="dedok"><b>${esc(q.o[q.a])}</b><p>${q.ok}</p></div><p class="dsh">Thêm vào dòng thời gian</p><ol class="tline">${q.tl.map(t=>`<li class="new"><b>${t[0]}</b><span>${esc(t[1])}</span></li>`).join('')}</ol>${q.act===2?'<p class="hint">Đã gạt Anna Nguyễn ra khỏi danh sách nghi vấn. Giờ có thể gỡ thiết bị lạ.</p>':dedOk()?'<p class="hint">Đã ghép đủ kết luận. Thư mục bí ẩn giờ có thể mở.</p>':waveNewHint()}`,'narrow');render();return}
   S.dtry[q.id]=(S.dtry[q.id]||0)+1;save();sfx.bad();penalize('kết luận chưa thuyết phục');m.className='msg bad';m.textContent='Chưa thuyết phục. Kết luận hoặc bằng chứng chưa khớp với nhau.';$('#dgo').classList.add('shake');setTimeout(()=>$('#dgo')&&$('#dgo').classList.remove('shake'),400);
   if(miss&&!$('#dlg .dedm')){const h=document.createElement('p');h.className='hint dedm';h.textContent=MISS;m.before(h)}
-  if(S.dtry[q.id]===2&&!$('#dlg .dedh')){const h=document.createElement('p');h.className='hint dedh';h.textContent='Gợi ý: '+q.h;m.before(h)}}}
+  if(S.dtry[q.id]>=3&&!$('#dlg .dedh')){const h=document.createElement('p');h.className='hint dedh';h.textContent='Gợi ý: '+q.h;m.before(h)}}}
 /* ---- ACT 1 ---- */
 let ACC={task:1,lock:1,hl:0,recap:0,lctx:0,lppl:0,ldoc:1,ded:1,tline:0};
 function acc(k,t,body,extra=''){return `<details class="acc" data-acc="${k}" ${ACC[k]?'open':''}><summary><span>${t}</span>${extra}<i></i></summary><div class="accb">${body}</div></details>`}
