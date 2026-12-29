@@ -2258,7 +2258,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 29.12e</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 29.12f</span></span></div>
  </div>
 </section>
 
@@ -3373,7 +3373,7 @@ function lock1(){
  <p class="q">Mật mã 4 số. Gợi ý: ${solo()?'<b>hai nửa</b> mảnh giấy (T3, D2)':tl?'<b>nửa trái</b> mảnh giấy (T3)':'<b>nửa phải</b> mảnh giấy (D2)'}.</p>
  ${!solo()?`<p class="hint">${tl?'Ghép với nửa phải của thám tử.':'Ghép với nửa trái của trợ lý.'}</p>`:''}
  <div class="pin"><input id="pin1" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Mật mã 4 số"><button class="btn primary" id="go1">Mở thư mục</button></div>
- ${!S.tries[1]&&!S.bon1?'<p class="bonus">★ Nhập đúng mật mã ngay lần đầu: <b>+10 điểm</b></p>':''}${solo()||!tl?(S.h1?'<p class="hint">Gợi ý thêm: đọc kỹ lời bartender (D3).</p>':'<button class="btn ghost sm" id="h1Hint" type="button">Xem gợi ý (−5 điểm)</button>'):''}<div class="msg" id="msg1"></div>${S.tries[1]>=2&&solo()?`<p class="hint">Ghép hai nửa theo từng dòng. Ngày nằm trong danh bạ hợp đồng; dòng cuối nói thứ tự viết.</p>`:''}</div>`}
+ ${!S.tries[1]&&!S.bon1?'<p class="bonus">★ Nhập đúng mật mã ngay lần đầu: <b>+10 điểm</b></p>':''}${solo()||!tl?(S.h1?'<p class="hint">Gợi ý thêm: đọc kỹ lời bartender (D3).</p>':'<button class="btn ghost sm" id="h1Hint" type="button">Xem gợi ý (−10 điểm)</button>'):''}<div class="msg" id="msg1"></div>${S.tries[1]>=2&&solo()?`<p class="hint">Ghép hai nửa theo từng dòng. Ngày nằm trong danh bạ hợp đồng; dòng cuối nói thứ tự viết.</p>`:''}</div>`}
 function recap1(){return `<div class="cards" style="grid-template-columns:1fr">
  <div class="rcp"><p><i></i><span>23:13, Đan tự rời tiệc một mình, để điện thoại lại phát video lặp.</span></p><p><i></i><span>23:38, Hoàng Nam vào phòng VIP 3 và quẹt thẻ kênh 38,6 triệu.</span></p><p><i></i><span>23:47, Đan scan tập giấy gốc ra 2 USB ở tiệm photocopy, rồi hẹn ai đó 9 giờ sáng thứ Hai.</span></p></div></div>`}
 function alert1(){return `<div class="lock alrt" style="border-color:var(--neon);margin:0"><h3>${IC.live} 06:02 · Cảnh báo bảo mật</h3><p class="q" style="margin:0">Một thiết bị mới vừa đăng nhập @linhdan.official: <b>Nova Tab · Quận 1</b>. Không phải máy của bạn. Ngay sau đó, kênh bắt đầu một phiên live mới.</p><button class="btn primary" data-go="2" style="width:100%;margin-top:12px">Sang Phần 2 →</button></div>`}
@@ -3442,7 +3442,7 @@ const normTxt=v=>v.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'D').t
 function keypad(){return `<div class="kph" title="Di chuột để soi"><img src="img/oldphone.jpg" alt="Bàn phím điện thoại cũ" draggable="false"></div>`}
 function cipherPanel(){const tt=S.role==='tt',found=true;
  const paper=`<div class="kpw"><div class="torn knote flip"><div class="tp"><div class="nf"><span>Lọc máu · Mẹ</span><span>T2-T4-T6, 7:00 · khoa Thận</span><span>Thứ Hai 23/11:</span><span><u>ĐỪNG TRỄ.</u></span></div><div class="nb"><span>Gửi em.</span><span>3 88 66 4 · 55 999 · 4 444</span><span>6 444 66 44 · 222 44 444 66 44</span></div></div></div></div>`;
- if(S.ciph)return `<div class="lock"><h3>${IC.doc} Mật thư của Đan</h3><div class="cgrid csolv"><div>${paper}</div><div class="solved"><b>ĐỪNG KÝ GÌ · MINH CHÍNH</b><p style="margin:6px 0 0">Đan dặn trợ lý không ký bất cứ giấy tờ nào. Đọc manh mối mật 5 vừa mở phía trên.</p></div></div></div>`;
+ if(S.ciph)return `<div class="lock"><h3>${IC.doc} Mật thư của Đan</h3><div class="cgrid csolv"><div>${paper}</div><div class="solved"><b>ĐỪNG KÝ GÌ · MINH CHÍNH</b><p style="margin:6px 0 0">Đọc manh mối mật 5 vừa mở phía trên.</p></div></div></div>`;
  if(!found)return `<div class="lock"><h3>${IC.lock} Mật thư của Đan</h3><p class="hint" style="margin:0">Đan có để lại gì đó trong căn hộ. Khám kỹ két sắt (điểm 3) ở bước Khám hiện trường.</p></div>`;
  if(!solo()&&S.ciphMine){const mine=tt?'MINH CHÍNH':'ĐỪNG KÝ GÌ';return `<div class="lock" id="lkc"><h3>${IC.doc} Mật thư của Đan</h3><div class="cgrid"><div>${paper}</div><div class="solved"><b>${mine}</b><p style="margin:6px 0 0">Bạn đã giải xong dòng của mình. Chờ ${rmWho()} giải dòng còn lại để mở tin nhắn số 517.</p></div></div></div>`}
  const showP=solo()||tt,h=S.ciphH||0;
@@ -3759,7 +3759,7 @@ function bindVoice(){const v=$('#vmsg');if(!v)return;const au=v.querySelector('a
 const h2s=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
 const ANS={1:'1tyeenu',2:'yqneus'};
 function bindLock(){
- {const hb=$('#h1Hint');if(hb)hb.onclick=()=>{const v=($('#pin1')||{}).value||'';S.h1=1;save();sfx.click();penalize('xem gợi ý mật mã');render();const p=$('#pin1');if(p)p.value=v}}
+ {const hb=$('#h1Hint');if(hb)hb.onclick=()=>{const v=($('#pin1')||{}).value||'';S.h1=1;if(S.score==null)S.score=100;S.score=Math.max(0,S.score-10);save();paintScore(true);toast('−10 điểm · xem gợi ý mật mã');sfx.click();render();const p=$('#pin1');if(p)p.value=v}}
  const g1=$('#go1');if(g1){const inp=$('#pin1');inp.oninput=()=>inp.value=inp.value.replace(/\D/g,'');inp.onkeydown=e=>{if(e.key==='Enter')g1.click()};
   g1.onclick=()=>{if(Date.now()<S.lockUntil){$('#msg1').textContent='Tạm khóa, thử lại sau vài giây.';return}if(!mateDone(1)){$('#msg1').textContent=mateWait(1);return}const v=inp.value;if(v.length!==4){$('#msg1').textContent='Nhập đủ 4 số.';return}
    SCODE=v.split('').join(' ');scanRun($('#lk1'),'Đang quét mật mã',()=>{
