@@ -42,7 +42,7 @@ export default async function handler(req, res) {
     const now = Date.now();
     const st = b.st || {};
     const cid = clean(st.cid, 16);
-    const me = { cid, dn: clean(st.dn, 5), part: Math.max(0, Math.min(9, +st.part || 0)), step: clean(st.step, 80), ch1: clean(st.ch1, 8), ch2: clean(st.ch2, 8), pend: clean(st.pend, 4), sug1: clean(st.sug1, 8), sug2: clean(st.sug2, 8), ch3: clean(st.ch3, 8), sug3: clean(st.sug3, 8), sc: clean(st.sc, 24), at: now };
+    const me = { cid, dn: clean(st.dn, 5), part: Math.max(0, Math.min(9, +st.part || 0)), step: clean(st.step, 80), ch1: clean(st.ch1, 8), ch2: clean(st.ch2, 8), pend: clean(st.pend, 4), sug1: clean(st.sug1, 8), sug2: clean(st.sug2, 8), ch3: clean(st.ch3, 8), sug3: clean(st.sug3, 8), sc: clean(st.sc, 24), chh: clean(st.chh, 1), at: now };
     const evs = (Array.isArray(b.ev) ? b.ev : []).slice(0, 20)
       .map(e => ({ role, k: clean(e && e.k, 24), t: clean(e && e.t, 140), at: now }));
     let ending = null;

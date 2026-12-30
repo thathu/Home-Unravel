@@ -2262,7 +2262,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 30.12b</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 30.12c</span></span></div>
  </div>
 </section>
 
@@ -3670,7 +3670,8 @@ function rmSwap(r){if(S.role===r)return;S.role=r;RM.mate=null;RM.wasOn=true;RM.m
  if(document.body.classList.contains('game-on'))render();else if(document.body.classList.contains('pro-on')){try{proShow(ps)}catch(e){}}setTimeout(rmKick,300)}
 const SCF=[['bon1','1','giải mật mã phần 1 ngay lần đầu'],['bon2','2','gỡ đúng thiết bị ngay lần đầu'],['bonC','C','giải mật thư ngay lần đầu'],['bonRep','R','gửi Anna đúng ngay lần đầu'],['bonCall','L','gọi đúng luật sư của Đan']];
 function scSig(){return (S.og||0)+'.'+(S.oh||0)+'.'+SCF.filter(f=>S[f[0]]).map(f=>f[1]).join('')+(S.late2?'T':'')}
-function scSync(m){if(!m||typeof m.sc!=='string'||!/^\d+\.\d+\.[12CRLT]*$/.test(m.sc))return;const [g,h,fl]=m.sc.split('.'),G=+g,H=+h,who=rmWho();let ch=false;if(S.score==null)S.score=100;
+function ciphRepaint(){const b=document.getElementById('lkc');if(!b||!window.bindCipher)return;const i=document.getElementById('ciIn'),v=i?i.value:'',f=document.activeElement===i;const t=document.createElement('div');t.innerHTML=cipherPanel();b.replaceWith(t.firstElementChild);const n=document.getElementById('ciIn');if(n){n.value=v;if(f)n.focus()}bindCipher()}
+function scSync(m){if(m&&/^[0-2]$/.test(m.chh||'')&&+m.chh>(S.ciphH||0)){S.ciphH=+m.chh;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{ciphRepaint()}catch(e){}}if(!m||typeof m.sc!=='string'||!/^\d+\.\d+\.[12CRLT]*$/.test(m.sc))return;const [g,h,fl]=m.sc.split('.'),G=+g,H=+h,who=rmWho();let ch=false;if(S.score==null)S.score=100;
  const dg=G-(S.mg||0),dh=H-(S.mh||0);
  if(dg>0){S.score=Math.max(0,S.score-dg);S.lostP=lostPts()+dg;toast(`−${dg} điểm · ${who} trả lời sai`);ch=true}if(dg!==0)S.mg=G;
  if(dh>0){S.score=Math.max(0,S.score-dh);toast(`−${dh} điểm · ${who} xem gợi ý`);ch=true}if(dh!==0)S.mh=H;
@@ -3680,7 +3681,7 @@ function scSync(m){if(!m||typeof m.sc!=='string'||!/^\d+\.\d+\.[12CRLT]*$/.test(
 async function rmTick(){if(!rmOn()||RM.busy)return;RM.busy=true;RM.last=Date.now();
  try{S.rsent=S.rsent||[];const ms=rmMiles(),fresh_=ms.filter(x=>!S.rsent.includes(x[0]));
   const ev=RM.first&&!S.rsent.length?[]:fresh_.map(x=>({k:x[0],t:x[1]}));
-  const body={room:S.room,role:S.role,st:{cid:rmCid(),dn:rmDn(),part:S.ending?4:(S.view||1),step:rmStep(),ch1:S.role==='tl'?(S.ch1||''):'',ch2:S.role==='tl'?(S.ch2||''):'',pend:S.role==='tl'?rmPend():'',sug1:S.role==='tt'?(RM.sug.c1||''):'',sug2:S.role==='tt'?(RM.sug.c2||''):'',ch3:S.role==='tl'&&['took','no','call'].includes(S.bribe)?S.bribe:'',sug3:S.role==='tt'?(RM.sug.c3||''):'',sc:scSig()},ev,since:RM.n};
+  const body={room:S.room,role:S.role,st:{cid:rmCid(),dn:rmDn(),part:S.ending?4:(S.view||1),step:rmStep(),ch1:S.role==='tl'?(S.ch1||''):'',ch2:S.role==='tl'?(S.ch2||''):'',pend:S.role==='tl'?rmPend():'',sug1:S.role==='tt'?(RM.sug.c1||''):'',sug2:S.role==='tt'?(RM.sug.c2||''):'',ch3:S.role==='tl'&&['took','no','call'].includes(S.bribe)?S.bribe:'',sug3:S.role==='tt'?(RM.sug.c3||''):'',sc:scSig(),chh:String(Math.min(2,S.ciphH||0))},ev,since:RM.n};
   if(S.ending)body.ending={e:S.ending,ch1:S.ch1||'',ch2:S.ch2||'',bribe:S.bribe||'',signedHN:!!S.signedHN};
   const r=await fetch(RM_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});RM.errc=r.ok?0:r.status;const d=await r.json().catch(()=>({}));
   if(d.swap==='tl'||d.swap==='tt'){rmSwap(d.swap);return}
