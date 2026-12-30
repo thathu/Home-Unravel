@@ -2259,7 +2259,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 29.12i</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 30.12a</span></span></div>
  </div>
 </section>
 
@@ -3251,7 +3251,7 @@ function hlInit(id,re){re=re||(()=>openClue(id));const root=$('#dlg .hlroot');if
  root.onclick=e=>{const m=e.target.closest('mark.hl');if(!m||!HLON)return;const t=m.textContent;S.hl[id]=(S.hl[id]||[]).filter(x=>!x.includes(t)&&!t.includes(x));save();re()}}
 
 /* ---- ĐIỂM ĐIỀU TRA ---- */
-const PEN=5;const penAmt=()=>S.mode==='coop'?10:5;const lostPts=()=>S.lostP!=null?S.lostP:(S.lost||0)*5;
+const PEN=5;const penAmt=()=>5;const lostPts=()=>S.lostP!=null?S.lostP:(S.lost||0)*5;
 function reward(n,why){if(S.score==null)S.score=100;const from=S.score;S.score+=n;save();rewardFx(n,why,from)}
 function rewardFx(n,why,from){const wait=(window._flU||0)-Date.now();if(wait>0){paintScore(false);const el=$('#scoreB b');if(el)el.textContent=from;setTimeout(()=>rewardFx(n,why,from),wait);return}const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
  try{[784,988,1319,1568].forEach((f,i)=>setTimeout(()=>tone(f,.18,'sine',.07),i*85))}catch(_){}
@@ -3845,7 +3845,7 @@ const HELP=`<h2>Cách chơi</h2>
  <p class="hnote">Một mình bên nào cũng không đủ. Ghép thông tin của cả hai thì mới mở được khóa. Chơi 1 người thì bạn giữ cả hai vai, bấm <u>Trợ lý</u> / <u>Thám tử tư</u> trên đầu trang để đổi qua lại.</p>
  <h3 class="hh">3 phần</h3>
  <div class="hparts"><div><img src="img/a1.jpg" alt=""><span>1</span><b>Mất Tích</b><p>Mở folder ở bảng <u>Hồ sơ</u>, tô chi tiết đáng ngờ bằng <u>Bút dạ</u>, nối chúng bằng <u>Chỉ đỏ</u>, rồi nhập đáp án ở bảng <u>Kết luận</u>.</p></div><div><img src="img/a2.jpg?v=7" alt=""><span>2</span><b>Kẻ Đóng Thế</b><p>Làm lần lượt từng bước trước khi hết giờ. Xem gợi ý hay làm sai đều tốn thêm phút.</p></div><div><img src="img/a3.jpg" alt=""><span>3</span><b>Hạ Màn</b><p>Dùng bằng chứng trong <u>Hồ sơ điều tra</u> để vạch ra lời khai dối rồi kết luận.</p></div></div>
- <p class="hnote"><b>Điểm điều tra:</b> bắt đầu 100 điểm, sai trừ 5, giải đúng ngay lần đầu được cộng 10. Chơi 2 người thì điểm tính chung cả đội: một người sai hay xem gợi ý, cả hai cùng bị trừ 10; một người được cộng, cả hai cùng được cộng.</p>
+ <p class="hnote"><b>Điểm điều tra:</b> bắt đầu 100 điểm, sai trừ 5, giải đúng ngay lần đầu được cộng 10. Chơi 2 người thì điểm tính chung cả đội: một người sai hay xem gợi ý, cả hai cùng bị trừ; một người được cộng, cả hai cùng được cộng.</p>
  <p class="hnote warn">Cẩn thận với các câu trả lời của bạn. Chúng sẽ quyết định Linh Đan có còn tin bạn ở cuối vụ án hay không.</p>`;
 function copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg)).catch(()=>{prompt?toast(t):0})}
 function coopPick(){openModal(`<h2>Chơi 2 người</h2><p class="dsub">Mỗi người chọn một vai và thảo luận với nhau để ghép manh mối phá án.</p>
