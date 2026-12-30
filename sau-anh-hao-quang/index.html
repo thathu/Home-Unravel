@@ -198,6 +198,9 @@ img.avx{cursor:zoom-in}
 .invite .icopy{min-width:0;min-height:42px;padding:0 14px;font-size:15px;flex:none}
 @media(max-width:560px){.invite{flex-wrap:wrap}.invite .icopy{width:100%}}
 .card .rav,.invite .rav{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid var(--neon);flex:none;align-self:center}
+.card.rcard{flex-direction:row;align-items:center;gap:14px;padding:16px 14px;text-align:left}.card.rcard .rav{width:84px;height:84px;border-width:3px}.card.rcard b{font-size:24px;letter-spacing:.04em;text-transform:uppercase}.card.rcard small{margin-top:4px;font-size:14px}
+.dlg.narrow:has(.rcard){width:min(680px,100%)}@media(min-width:561px){.card.rcard small{white-space:nowrap}}
+@media(max-width:560px){.card.rcard{flex-direction:column;text-align:center;padding:18px 10px 14px;gap:10px}}
 .cmenu .bic{width:1.15em;height:1.15em;flex:none}.chelp{display:inline-flex;align-items:center;gap:6px}.chelp .bic{width:18px;height:18px}
 @media (max-width:420px) and (max-height:680px){.chook{font-size:13px;line-height:1.45}.ctitle{font-size:44px}}
 .chelp{background:none;border:0;padding:6px 4px;color:#d8d1c3;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:15px}
@@ -3849,8 +3852,8 @@ const HELP=`<h2>Cách chơi</h2>
  <p class="hnote warn">Cẩn thận với các câu trả lời của bạn. Chúng sẽ quyết định Linh Đan có còn tin bạn ở cuối vụ án hay không.</p>`;
 function copy(t,msg){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast(msg)).catch(()=>{prompt?toast(t):0})}
 function coopPick(){openModal(`<h2>Chơi 2 người</h2><p class="dsub">Mỗi người chọn một vai và thảo luận với nhau để ghép manh mối phá án.</p>
- <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">${['tl','tt'].map(r=>`<button class="card" data-pick="${r}"><img class="rav" src="img/${ROLE[r].img}.jpg" alt=""><span><b>${ROLE[r].name}${r==='tt'?' tư':''}</b></span></button>`).join('')}</div>
- <p class="note">Chọn vai của bạn trước, sau đó bạn sẽ nhận link vai còn lại để gửi cho đồng đội.</p>`);
+ <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">${['tl','tt'].map(r=>`<button class="card rcard" data-pick="${r}"><img class="rav" src="img/${ROLE[r].img}.jpg" alt=""><span><b>${ROLE[r].name}${r==='tt'?' tư':''}</b><small>${r==='tl'?'Người ra quyết định':'Người lần theo dấu vết'}</small></span></button>`).join('')}</div>
+ <p class="note">Chọn vai của bạn trước, sau đó bạn sẽ nhận link vai còn lại để gửi cho đồng đội.</p>`,'narrow');
  $$('#dlg [data-pick]').forEach(b=>b.onclick=()=>{const r=b.dataset.pick;S=fresh();S.mode='coop';S.role=r;S.room=Array.from({length:6},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.floor(Math.random()*31)]).join('');save();track('start',{mode:'coop',role:r});const other=location.href.split('#')[0]+(r==='tl'?'#thamtu-':'#troly-')+S.room;history.replaceState(null,'','#'+(r==='tl'?'troly-':'thamtu-')+S.room);const on=r==='tl'?'Thám tử tư':'Trợ lý',ot=r==='tl'?'tt':'tl';
   $('#dlg h2').parentNode.innerHTML=`<h2>Mời đồng đội</h2><p class="dsub">Bạn nhận vai <b>${ROLE[r].name}${r==='tt'?' tư':''}</b>. Gửi link dưới đây cho đồng đội để họ vào vai <b>${on}</b>.</p>
    <div class="invite"><img class="rav" src="img/${ROLE[ot].img}.jpg" alt=""><div class="ilink"><small>Link vai ${on}</small><input id="invUrl" readonly value="${other}" aria-label="Link mời đồng đội"></div><button class="btn ghost icopy" id="invCopy" aria-label="Sao chép link"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Sao chép</span></button></div>
