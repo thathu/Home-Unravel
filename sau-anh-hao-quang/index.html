@@ -2225,7 +2225,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 #actsc.film.vblk::after{content:'Chạm để phát video';white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:12px 20px;border:1px solid #fff6;background:#000a;color:#fff;font:700 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
 .dedq.nudge{animation:ndg 1.6s ease-in-out infinite;border-color:var(--lamp)!important}#bSide.nudge:not(.on){animation:ndg 1.6s ease-in-out infinite;color:var(--lamp)}@keyframes ndg{0%,100%{box-shadow:0 0 0 0 #e9b65c00}50%{box-shadow:0 0 0 4px #e9b65c66}}
-.btn.sugd,.btn:has(.sugtag){flex-direction:column;height:auto;min-height:44px;white-space:normal;gap:5px;padding-top:8px;padding-bottom:8px}.btn .sugtag{display:block;margin:0;width:max-content;align-self:center}[data-br].sugd{outline:2px solid var(--lamp);outline-offset:2px}
+.sugw{display:inline-flex;flex-direction:column;align-items:center;gap:6px}.sugw>.btn{width:100%}.sugw>.sugtag{margin:0}[data-br].sugd{outline:2px solid var(--lamp);outline-offset:2px}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -2263,7 +2263,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <button class="chelp hidden" id="cLB"><svg class="bic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Bảng xếp hạng</button>
    </div>
   </div>
-  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 30.12d</span></span></div>
+  <div class="cvfoot"><span>© 2026 All rights reserved · Nhân vật, thương hiệu và tình tiết đều là hư cấu. <span style="opacity:.55">· Bản 30.12f</span></span></div>
  </div>
 </section>
 
@@ -2354,13 +2354,13 @@ const ACTS={
 1:{name:'Mất Tích',img:'a1.jpg',lbl:'Sky Lounge · tầng 42',when:'07:30 · Thứ Bảy 21/11',
  brief:['Đan mất liên lạc từ 00:31, sau đêm tiệc ra mắt son Aurel tại Sky Lounge, tầng 42. Còn 24 giờ trước khi phải báo công an.'],
  q:'Chuyện gì đã xảy ra với Linh Đan sau đêm tiệc?'},
-2:{name:'Kẻ Đóng Thế',music:'man2_sound.mp3',img:'a2.jpg?v=7',pos:'47% 50%',lbl:'Căn hộ 21.07 · nhìn ra sông Sài Gòn',when:'08:15 · Thứ Bảy 21/11',
+2:{name:'Kẻ Đóng Thế',music:'man2_sound.mp3?v=2',img:'a2.jpg?v=7',pos:'47% 50%',lbl:'Căn hộ 21.07 · nhìn ra sông Sài Gòn',when:'08:15 · Thứ Bảy 21/11',
  brief:['06:02, một thiết bị lạ đăng nhập @linhdan.official và phát live từ căn hộ của Đan. Trên sóng, "Linh Đan" tuyên bố tạm dừng hợp tác với Aurel.',
  'Aurel họp khẩn lúc 9 giờ. Nếu đó không phải ý Đan, phải gỡ live và đưa bằng chứng trước giờ đó, không thì Aurel ra thông cáo theo điều 9.2.',
  'Trợ lý quản trị kênh nhưng cần xác nhận mới gỡ được thiết bị lạ. Thám tử đã ở căn hộ.'],
  sc:['06:02, một thiết bị lạ phát live từ căn hộ của Đan. Trên sóng, "Đan" tuyên bố dừng hợp tác với Aurel.','Aurel họp khẩn lúc 9 giờ. Nếu không phải Đan, phải gỡ live và có bằng chứng trước giờ đó.'],
  q:'Ai đang live bằng kênh của Đan? Gỡ live, gửi bằng chứng cho Anna trước 9 giờ.'},
-3:{name:'Hạ Màn',img:'a3.jpg',vid:'taxi.mp4?v=5',music:'man3_sound.mp3',titleAt:15200,poster:'taxi_f0.jpg',lbl:'Taxi · đường Lê Thánh Tôn, Q.1',when:'14:40 · Chủ nhật 22/11',
+3:{name:'Hạ Màn',img:'a3.jpg',vid:'taxi.mp4?v=5',music:'man3_sound.mp3?v=2',titleAt:15200,poster:'taxi_f0.jpg',lbl:'Taxi · đường Lê Thánh Tôn, Q.1',when:'14:40 · Chủ nhật 22/11',
  brief:['15:00, Hoàng Nam họp khủng hoảng ở Starline, muốn trợ lý ký xác nhận Đan "tự ý bỏ hợp đồng" để tiếp quản kênh. Minh Anh cũng có mặt.',
  'Còn 20 phút. Trong túi bạn: máy tính bảng STL-0347 thu từ căn hộ, vẫn đăng nhập hộp thư Starline, và tờ note Đan để lại với hai dòng số.'],
  film:[[500,3900,'14:40 · Chủ nhật 22/11','Đường Lê Thánh Tôn, Q.1'],[4400,7100,'Bạn đang trên taxi đến trụ sở Starline.'],[7600,11600,'Trong túi là vật chứng: chiếc máy tính bảng STL-0347 và tờ giấy note Đan để lại.'],[12100,14800,'Điều gì sẽ xảy ra ở cuộc họp khẩn lúc 15:00?']],
@@ -2602,7 +2602,7 @@ document.addEventListener('click',e=>{const w=e.target.closest('.vmemo .vwv');if
 /* ---- secret docs ---- */
 add({id:'x1',act:1,role:'all',code:'MẬT',title:'Thư mục bí ẩn',sub:'Một tệp ghi âm của Đan',icon:'lock',secret:true,render:()=>`
  <div class="docp" style="background:#1c1812;color:var(--ink)"><h4 style="color:var(--neon)">Ghi âm · 21:58 thứ Sáu</h4>
- ${vmemo('audio/dan3.mp3','0:21')}
+ ${vmemo('audio/dan3.mp3?v=2','0:21')}
  <p><span class="vs" data-t="0.3">"Em mở được thì chị biết chị không tin nhầm người. Thứ Hai, 9 giờ sáng, mọi chuyện sẽ rõ. Từ giờ tới lúc đó, người ta sẽ đồn chị bỏ đi theo ai đó, chị bùng kèo, chị ham tiền. Kệ họ đi.</span></p>
  <p><span class="vs" data-t="12.1">Chị chỉ nhờ em giữ chiếc điện thoại làm việc của chị, đừng đưa cho ai. Máy chính chị để lại ở tiệc. Ai cầm nó đi, ai đòi nó gấp, em càng phải cẩn thận với người đó."</span></p></div>`});
 add({id:'x2',act:2,role:'all',code:'MẬT',title:'Những gì còn mở trên máy tính bảng Starline',sub:'Drive và hộp thư công ty, đăng nhập sẵn trên thiết bị STL-0347',icon:'doc',secret:true,render:()=>`
@@ -2710,7 +2710,7 @@ const H=location.hash.replace('#','');
 
 /* ================= SOUND ================= */
 let AC=null,muted=false,musicOff=false,bgmVol=.8,sfxVol=.8;try{muted=localStorage.getItem('sahq-mute')==='1';musicOff=localStorage.getItem('sahq-bgm')==='0';const v1=localStorage.getItem('sahq-vbgm'),v2=localStorage.getItem('sahq-vsfx');if(v1!=null)bgmVol=+v1;if(v2!=null)sfxVol=+v2}catch(e){}
-function sfxOut(a){if(!a._sfx){a._sfx=a.createGain();a._sfx.connect(a.destination)}a._sfx.gain.value=sfxVol;return a._sfx}
+function sfxOut(a){if(!a._sfx){a._sfx=a.createGain();a._sfx.connect(a.destination)}a._sfx.gain.value=sfxVol*.55;return a._sfx}
 /* iPhone: phải đặt chế độ phát TRƯỚC khi tạo AudioContext, nếu không hiệu ứng bị câm khi máy gạt im lặng */
 try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 function ac(){if(!AC){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return AC}
@@ -2950,7 +2950,7 @@ function callVoice(){if(ps!==3)return;const call=$('#ph .call');call.classList.a
  const speak=()=>{let v=null;try{v=speechSynthesis.getVoices().find(x=>/^vi/i.test(x.lang))}catch(e){}
   if(!v||!window.speechSynthesis)return timed();
   const go=k=>{if(ps!==3)return;if(k>=SUBS.length){subOn(k);call.classList.remove('talk');return}subOn(k);const u=new SpeechSynthesisUtterance(SUBS[k]);u.voice=v;u.lang=v.lang;u.rate=1.02;u.pitch=.8;u.onend=()=>later(()=>go(k+1),180);u.onerror=()=>go(k+1);speechSynthesis.speak(u)};go(0)};
- const au=new Audio('audio/call.mp3?v=3');VO=au;let ok=false;
+ const au=new Audio('audio/call.mp3?v=4');VO=au;let ok=false;
  au.onplaying=()=>{ok=true};
  const AT=[0,2.4,6.7,10.6,13.15];// mốc bắt đầu từng câu trong file thu âm
  au.ontimeupdate=()=>{let k=0;while(k+1<AT.length&&au.currentTime>=AT[k+1])k++;subOn(k)};
@@ -3613,7 +3613,7 @@ function endScene(cb){const e=S.ending,took=S.bribe==='took'||S.signedHN;
  const ws=[...body.querySelectorAll('.w')],endb=ov.querySelector('.esend');let k=0;
  const fin=()=>{if(typed)return;typed=true;clearInterval(ty);ws.forEach(w=>w.classList.add('on'));endb.classList.add('on')};
  const story=()=>{if(phase)return;phase=1;clearTimeout(tm);ov.classList.add('story');ov.querySelector('.esin').remove();const st=ov.querySelector('.esstory');st.hidden=false;requestAnimationFrame(()=>st.classList.add('in'));if(rm){fin();return}setTimeout(()=>{ty=setInterval(()=>{for(let j=0;j<2&&k<ws.length;j++)ws[k++].classList.add('on');const last=ws[k-1];if(last&&k%12===0){const r=last.getBoundingClientRect();if(r.bottom>innerHeight-90)ov.scrollBy({top:r.bottom-innerHeight+120,behavior:'smooth'})}if(k>=ws.length)fin()},45)},700)};
- if(!muted&&!window._emu){try{bgmDuck(0)}catch(_){}try{const a=new Audio('img/end_sound.mp3');a.volume=Math.min(1,sfxVol);a.play().catch(()=>{});window._emu=a}catch(_){}}
+ if(!muted&&!window._emu){try{bgmDuck(0)}catch(_){}try{const a=new Audio('img/end_sound.mp3?v=2');a.volume=Math.min(1,sfxVol);a.play().catch(()=>{});window._emu=a}catch(_){}}
  const go=()=>{if(gone)return;gone=true;clearTimeout(tm);clearInterval(ty);ov.classList.add('out');setTimeout(()=>{ov.remove();cb()},550)};
  requestAnimationFrame(()=>ov.classList.add('in'));try{sfx.notif()}catch(_){}
  ov.querySelector('.asskip').onclick=ev=>{ev.stopPropagation();go()};endb.querySelector('button').onclick=ev=>{ev.stopPropagation();go()};ov.onclick=()=>{if(!phase)story();else if(!typed)fin()};tm=setTimeout(story,rm?1200:3600)}
@@ -3641,7 +3641,7 @@ const CH1_TXT={keep:'Dạ chị Đan đang nghỉ, có gì em báo anh ạ.',lea
 /* Thám tử phải chờ Trợ lý xử lý phong bì rồi mới ký biên bản */const TT_WAIT_BRIBE=true;const CH3_TXT={no:'Từ chối, đẩy phong bì lại',call:'Gọi luật sư Minh Chính',took:'Nhận phong bì và ký'};const CH2_TXT={reveal:'"Mình biết sáng nay cậu ở nhà chị Đan."',silent:'Không nhắn, giữ nguyên dấu vết'};
 function rmPend(){if(!S.ch1&&document.querySelector('#dlg [data-ch1]'))return 'c1';if(!S.ch2&&document.querySelector('#dlg [data-ch2]'))return 'c2';if(S.bribe==='open'&&document.querySelector('#dlg [data-br]'))return 'c3';return ''}
 function rmSugSync(){const m=RM.mate||{};
- if(S.role==='tl'){[['c1','sug1','ch1'],['c2','sug2','ch2'],['c3','sug3','br']].forEach(([k,f,a])=>{const v=m[f]||'';$$(`#dlg [data-${a}]`).forEach(b=>{const on=v&&b.dataset[a]===v;b.classList.toggle('sugd',on);let t=b.querySelector('.sugtag');if(on&&!t){t=document.createElement('em');t.className='sugtag';t.textContent='Thám tử gợi ý';b.appendChild(t)}else if(!on&&t)t.remove()})});return}
+ if(S.role==='tl'){[['c1','sug1','ch1'],['c2','sug2','ch2'],['c3','sug3','br']].forEach(([k,f,a])=>{const v=m[f]||'';$$(`#dlg [data-${a}]`).forEach(b=>{const on=v&&b.dataset[a]===v;b.classList.toggle('sugd',on);if(b.classList.contains('btn')){const w=b.parentElement&&b.parentElement.classList.contains('sugw')?b.parentElement:null;if(on&&!w){const W=document.createElement('span');W.className='sugw';b.replaceWith(W);W.appendChild(b);const t=document.createElement('em');t.className='sugtag';t.textContent='Thám tử gợi ý';W.appendChild(t)}else if(!on&&w){w.replaceWith(b)}return}let t=b.querySelector('.sugtag');if(on&&!t){t=document.createElement('em');t.className='sugtag';t.textContent='Thám tử gợi ý';b.appendChild(t)}else if(!on&&t)t.remove()})});return}
  const pend=m.pend||'';const open=document.querySelector('#dlg .sugm');
  if(open){const k=open.dataset.k,done=k==='c1'?(m.ch1||S.ch1):k==='c2'?(m.ch2||S.ch2):m.ch3;if(done){const txt=k==='c1'?CH1_TXT[done]:k==='c2'?CH2_TXT[done]:CH3_TXT[done];open.innerHTML=`<h2>Trợ lý đã quyết định</h2><p class="sugq">${esc(txt||'')}</p><div class="nextrow"><button class="btn primary" id="sugOk">Đã hiểu</button></div>`;$('#sugOk').onclick=closeModal}return}
  if((pend==='c1'&&!S.ch1&&!RM.sugShown.c1)||(pend==='c2'&&!S.ch2&&!RM.sugShown.c2)||(pend==='c3'&&!m.ch3&&!RM.sugShown.c3))rmSugAsk(pend)}
@@ -3758,7 +3758,7 @@ function showEnding(){const e=S.ending;let {k,t,b,hint,why}=endText();const sum=
  const sc=S.score==null?100:S.score,rk=S.bribe==='took'?['Người nhận phong bì','Bạn đã ký. Điểm điều tra không còn ý nghĩa.']:S.signedHN?['Người ký thay','Bạn đã ký giấy của Hoàng Nam. Điểm điều tra không còn ý nghĩa.']:e==='bad'?['Đi lạc hướng','Bạn tới rất gần, nhưng biên bản sai nên sự thật không tới được luật sư.']:rankOf(sc);
  const BON=[[S.bon1,'Mật mã Phần 1 đúng ngay lần đầu'],[S.bonRep,'Gửi Anna đúng ngay lần đầu'],[S.bon2,'Gỡ đúng thiết bị ngay lần đầu'],[S.bonC,'Giải mật thư không cần gợi ý'],[S.bonCall,'Gọi đúng luật sư của Đan']].filter(x=>x[0]),bsum=BON.length*10,minus=Math.max(0,100+bsum-sc);
  const scb=`<div class="escore2"><div class="es2top"><div class="es2sc"><small>Điểm điều tra</small><b>${sc}</b></div><div class="es2rk"><small>Danh hiệu</small><span class="es2stamp">${rk[0]}</span><p>${rk[1]}</p></div></div>${lbP().name?'':`<div class="lbcall" id="lbCall"><p class="lbct">Bạn được <b>${sc} điểm</b>. Nhập tên để lên bảng xếp hạng<span id="lbcN"></span>.</p><form class="lbcf" novalidate><input name="name" maxlength="24" autocomplete="nickname" placeholder="Tên hiển thị" aria-label="Tên hiển thị trên bảng xếp hạng"><input name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email (không bắt buộc)" aria-label="Email, không bắt buộc"><button class="btn primary" type="submit">Ghi danh</button><p class="err" aria-live="polite"></p></form></div>`}${true?`<details class="es2det"><summary>Chi tiết điểm</summary><ul class="es2bon"><li class="lbr" id="lbRow"><i>#</i>Thứ hạng của bạn<b>…</b></li>${BON.map(x=>`<li><i>★</i>${x[1]}<b>+10</b></li>`).join('')}${lostPts()?`<li class="mi"><i>✕</i>Trả lời sai${S.mode==='coop'?' (cả đội)':''}<b>−${lostPts()}</b></li>`:''}${minus>lostPts()?`<li class="mi"><i>✕</i>Gợi ý, trễ giờ và các lần trừ khác<b>−${minus-lostPts()}</b></li>`:''}</ul></details>`:''}</div>`;
- const more=e!=='bad'?`<details class="edet"><summary>Sự thật đằng sau</summary><ul class="timeline">${TRUTH.map(x=>`<li><b>${x[0]}</b><span>${esc(x[1])}</span></li>`).join('')}</ul><div class="docp" style="background:#1c1812;color:var(--ink);margin-top:14px"><h4 style="color:var(--neon)">Ghi âm Đan gửi trợ lý · 22:03 thứ Sáu</h4><div class="vmsg" id="vmsg"><button class="vplay" type="button" aria-label="Phát ghi âm"><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="vwave"><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:65%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:75%"></i><i style="height:95%"></i><i style="height:70%"></i><i style="height:40%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:55%"></i><i style="height:30%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:25%"></i></div><span class="vtime">0:00</span><audio preload="metadata" src="audio/dan_end.mp3"></audio></div>
+ const more=e!=='bad'?`<details class="edet"><summary>Sự thật đằng sau</summary><ul class="timeline">${TRUTH.map(x=>`<li><b>${x[0]}</b><span>${esc(x[1])}</span></li>`).join('')}</ul><div class="docp" style="background:#1c1812;color:var(--ink);margin-top:14px"><h4 style="color:var(--neon)">Ghi âm Đan gửi trợ lý · 22:03 thứ Sáu</h4><div class="vmsg" id="vmsg"><button class="vplay" type="button" aria-label="Phát ghi âm"><svg class="i-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="vwave"><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:65%"></i><i style="height:35%"></i><i style="height:50%"></i><i style="height:75%"></i><i style="height:95%"></i><i style="height:70%"></i><i style="height:40%"></i><i style="height:60%"></i><i style="height:85%"></i><i style="height:55%"></i><i style="height:30%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:80%"></i><i style="height:45%"></i><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:25%"></i></div><span class="vtime">0:00</span><audio preload="metadata" src="audio/dan_end.mp3?v=2"></audio></div>
  <p>"Mẹ chị chạy thận ba năm nay rồi, tuần ba buổi. Làm vlog bình thường thì không gánh nổi.</p>
  <p>Nên chị xây dựng hình ảnh này: đồ hiệu đi thuê, tiệc tùng sang chảnh, vài drama câu dẫn truyền thông. Bị chửi cũng kệ, miễn có hợp đồng, có fame, có tiền ra thật.</p>
  <p>Giờ ký Phụ lục 07 chả khác nào trắng tay: kênh về Starline, tiền thì qua tay anh Nam rồi mới tới chị. Mẹ chị không còn thời gian để chờ nữa."</p></div></details>`:'';
